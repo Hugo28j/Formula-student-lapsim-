@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "summary": "Voertuigformulier van 4 juni 2026 gecombineerd met aangeleverde CFD 2026. De gebruiker noemt de wedstrijdmap vorig seizoen; de bronbestanden zelf vermelden 2026. Recente tests zijn volgens gebruiker van dit jaar; hun RTC-datums bewijzen dit niet. Geen afstelling op de richtlijn van 100 s.",
+  "summary": "Bronindeling bevestigd door gebruiker:alle race-documenten in 2025-2026 en alle overige eerder aangeleverde bronnen horen bij de auto 2025/2026. Alleen Testing Data en de nieuwe aero-screenshots horen bij2026/2027. Bestandsdatums blijven broninformatie en bepalen de autojaargang niet. De nieuwe auto neemt onbevestigde oude waarden herkenbaar over. Geen afstelling op100 s.",
   "inputs": [
     {
       "key": "mass",
       "value": 243,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B16",
       "detail": "Zonder rijder. FR 54 + FL 51 + RR 68 + RL 70 = 243 kg. Vervangt opgegeven 270 kg. Actuele weegcontrole blijft nodig."
@@ -15,7 +15,7 @@
       "key": "frontWeight",
       "value": 43.20987654320987,
       "source": "derived",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B16",
       "detail": "(54 + 51) / 243 × 100 = 43,2099% voor; 56,7901% achter. Dit is zonder rijder; aandeel met rijder is nog niet gemeten."
@@ -24,7 +24,7 @@
       "key": "drive",
       "value": "rwd",
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Tractive System!D3",
       "detail": "Eén achterste EMRAX-motor met differentieel."
@@ -33,7 +33,7 @@
       "key": "gearRatio",
       "value": 4.8,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Tractive System!D5",
       "detail": "Kettingreductie 4,8. Oude lapsim 3,5 is geen actuele voertuigwaarde."
@@ -42,7 +42,7 @@
       "key": "batteryKwh",
       "value": 2.13,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Tractive System!B5",
       "detail": "Als bruikbare energie opgegeven. Komt vrijwel exact overeen met nominale 72 × 3,7 V × 8 Ah = 2,1312 kWh; werkelijk bruikbaar tot 3,25 V/cel moet nog worden gemeten."
@@ -51,7 +51,7 @@
       "key": "regenKw",
       "value": 0,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Tractive System!B6",
       "detail": "60 kW DC piek / 0 kW regeneratie."
@@ -60,7 +60,7 @@
       "key": "dcPowerKw",
       "value": 60,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Tractive System!B6",
       "detail": "Elektrisch piekvermogen, geen wielvermogen of bewezen continu vermogen. 90 A continu genoemd in ander document; conflict blijft zichtbaar."
@@ -69,7 +69,7 @@
       "key": "motorTorque",
       "value": 54,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "TVSD_technical_knowledge.docx",
       "locator": "motorsectie; EMRAX 208 datasheet p.2",
       "detail": "54 Nm continu voor luchtgekoelde variant. Fabrikants-/documentreferentie, geen gemeten koppelcurve. 150 Nm piek wordt niet continu gebruikt."
@@ -78,7 +78,7 @@
       "key": "maxRpm",
       "value": 6000,
       "source": "documented",
-      "season": "document 2026",
+      "season": "2025/2026",
       "file": "TVSD_technical_knowledge.docx",
       "locator": "motorsectie",
       "detail": "6000 rpm normaal, 7000 rpm kortstondig. Geen omzetting van ERPM naar mechanische rpm zonder poolparen."
@@ -87,7 +87,7 @@
       "key": "downforce60",
       "value": 207,
       "source": "cfd",
-      "season": "2026",
+      "season": "2026/2027",
       "file": "aero-analysis.png",
       "locator": "iteratie 26138 bij 60 km/u",
       "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
@@ -96,7 +96,7 @@
       "key": "drag60",
       "value": 89,
       "source": "cfd",
-      "season": "2026",
+      "season": "2026/2027",
       "file": "aero-analysis.png",
       "locator": "iteratie 26138 bij 60 km/u",
       "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
@@ -105,7 +105,7 @@
       "key": "cl",
       "value": 2.448,
       "source": "cfd",
-      "season": "2026",
+      "season": "2026/2027",
       "file": "aero-analysis.png",
       "locator": "iteratie 26138 bij 60 km/u",
       "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
@@ -114,7 +114,7 @@
       "key": "cd",
       "value": 1.054,
       "source": "cfd",
-      "season": "2026",
+      "season": "2026/2027",
       "file": "aero-analysis.png",
       "locator": "iteratie 26138 bij 60 km/u",
       "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
@@ -277,11 +277,11 @@
     },
     {
       "group": "aero",
-      "label": "Andere aerokaart",
+      "label": "Race-aerokaart 2025/2026",
       "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5:B6",
-      "effect": "Krachten niet gebruikt: conflicterende CFD-versie. Balans alleen expliciete scenarioaanname."
+      "effect": "Oude auto gebruikt deze krachten omgerekend naar60 km/u. Nieuwe auto gebruikt eigen CFD; alleen de oude balans is als overgenomen aanname behouden."
     },
     {
       "group": "elo",
@@ -372,11 +372,11 @@
     "calibrated": false
   },
   "conflicts": [
-    "Voertuigformulier en map noemen2026, gebruiker beschrijft wedstrijddata als vorigjaar; beide blijven vermeld.",
+    "Gebruiker heeft de indeling bevestigd:map2025-2026 en overige oude bronnen zijn de auto2025/2026; Testing Data en aero-screenshots zijn nieuw2026/2027.",
     "243 kg zonder rijder/43,2% voor versus opgegeven270 kg/51% voor: formulier gekozen, actuele weging nodig.",
     "Document90 A-fuse, ESF100 A-component/240 A-celclaim en60 kWDC-piek tegenover gelogde testinstellingen40/130 A: apart tonen, huidige configuratie nog te bevestigen.",
     "2,13 kWh als bruikbaar genoemd maar gelijk aan nominale energie: bruikbaar bereik nog te bevestigen.",
     "Oude lapsim367kg/60%voor/3,5reductie/30Nm is een model, geen actuele meting.",
-    "80-km/u-aerokaart verschilt van aangeleverde huidigeCFD; krachten niet gemengd."
+    "Oude80-km/u-racekaart en nieuwe60-km/u-CFD horen bij verschillende autojaargangen; ieder wordt uitsluitend in zijn eigen seizoensauto gebruikt."
   ]
 }

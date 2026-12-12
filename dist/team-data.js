@@ -2,7 +2,7 @@ import {FIELDS,clone,sanitizeSetup} from './model.js';
 
 // Every populated value comes from a reviewed input or a separately listed assumption.
 export function createTeamSetup(audit,{assumptions=false,mode='advanced',testCurrent=130}={}){
-  const setup=sanitizeSetup({name:assumptions?'Teamdata · indicatieve simulatie':'Teamdata · alleen bronwaarden',mode,values:{drive:'rwd'},sources:{drive:'documented'},periods:{aero:'2026',mech:'document 2026',elo:'document 2026 + recente tests'}});
+  const setup=sanitizeSetup({name:assumptions?'Teamdata · indicatieve simulatie':'Teamdata · alleen bronwaarden',mode,values:{drive:'rwd'},sources:{drive:'documented'},periods:{aero:'2026/2027',mech:'2025/2026',elo:'2025/2026 + nieuwe tests'}});
   setup.curves={};
   for(const entry of audit.inputs){
     if(!FIELDS.some(f=>f.key===entry.key)&&entry.key!=='drive')continue;
@@ -40,5 +40,5 @@ export function createLegacyModel(audit){
 }
 
 export function setupAssumptions(setup){
-  return FIELDS.filter(f=>setup.values[f.key]!=null&&['assumption','fictional','legacy'].includes(setup.sources[f.key])).map(f=>({key:f.key,label:f.label,value:setup.values[f.key],unit:f.unit,source:setup.sources[f.key],detail:setup.sourceDetails?.[f.key]?.detail??''}));
+  return FIELDS.filter(f=>setup.values[f.key]!=null&&['assumption','fictional','legacy','inherited'].includes(setup.sources[f.key])).map(f=>({key:f.key,label:f.label,value:setup.values[f.key],unit:f.unit,source:setup.sources[f.key],detail:setup.sourceDetails?.[f.key]?.detail??''}));
 }

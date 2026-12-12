@@ -1,5 +1,15 @@
 # LapLab · Formula Student
 
+De twee standaardauto's zijn nu **FS2025/2026 · volledige auto** en **FS2026/2027 · updated auto**. De gebruiker heeft de jaarindeling bevestigd: de volledige map2025-2026 en alle overige eerder aangeleverde bronnen horen bij de oude auto; alleen Testing Data en de nieuwe aero-screenshots horen bij2026/2027. Formulierdatums blijven broninformatie en veranderen die indeling niet.
+
+De oude auto gebruikt de race-documenten (243 kg zonder rijder,43,21% voor,reductie4,8,2,13 kWh,54 Nm continu,6000 rpm), de oude aero687/308 N bij80 km/u (omgerekend386,4375/173,25 N bij60 km/u,balans42,7%) en historische Elo-referenties293,02 V/17,05°C. De generieke oude367-kg-template is geen volledige race-auto.90 A uit het oude document is alleen een expliciete onzekere simaanname: zekeringwaarde is geen bewezen inverterinstelling. Conflicterende stroom- en inverterdocumenten blijven vermeld.
+
+De updated auto krijgt nieuwe CFD207/89 N bij60 km/u,−Cl2,448/Cd1,054 en gekozen nieuwe CAN-instelling130 A (standaard) of40 A. Overige bruikbare oude waarden, inclusief mechanica,motor/accu en historische startreferenties, krijgen **Overgenomen** en behouden hun bronperiode2025/2026. Het exacte nieuwe hardwaretype,rendement,koppel-/thermische curves en de nieuwe weging zijn onbekend. Geen naam of verbetering van een nieuw component is verzonnen. Afgeleid wielvermogen gebruikt het gekozen stroomprofiel en de overgenomen constante spanningsreferentie; dat is geen gemeten wielvermogen.
+
+Beide staan in Opgeslagen setups, kunnen direct worden gekozen boven de simulatie en worden standaard tegenover elkaar gezet. Bij Voertuigdata staat een volledige vergelijking van alle invoervelden. Bron-, aanname-, overname- en configuratiemetadata blijven na JSON-export/import behouden. Bestaande eigen snapshots blijven bewaard; alleen automatisch gemaakte gemengde presets worden door deze twee duidelijke standaardauto's vervangen. Oude diagnostische modellen blijven beschikbaar in een ingeklapte sectie. De circa100-s-ronde is niet als kalibratie gebruikt.
+
+Onderstaande eerdere ontwikkelnotities beschrijven ook de diagnostische scenario's; voor de huidige standaardauto's geldt de indeling hierboven en in `dist/season-cars.js`.
+
 Nederlandstalige, statische lapsim-website met drie datadisciplines (Aero, Mech en Elo), een berekende circuitheatmap en een vergelijking van opgeslagen setups. Geen framework, account of API-sleutel nodig.
 
 ## Starten
