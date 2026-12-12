@@ -18,6 +18,7 @@ export const FIELDS = [
   {key:'rolling',group:'mech',label:'Rolweerstandscoëfficiënt',unit:'',min:0,max:0.1,step:0.001,fallback:0.015,hint:'Leeg = modelaanname 0,015.'},
   {key:'brakeG',group:'mech',label:'Maximale remvertraging',unit:'g',min:0.2,max:4,step:0.05,hint:'Optionele remsysteemlimiet. Leeg = uitsluitend bandengrip.'},
   {key:'powerKw',group:'elo',label:'Maximaal vermogen aan de wielen',unit:'kW',required:true,min:1,max:200,step:0.5,hint:'Mechanisch wielvermogen; geen elektrisch ingangsvermogen.'},
+  {key:'maxAcCurrent',group:'elo',label:'Maximale AC-stroom (motor/inverter)',unit:'A',min:0,max:2000,step:'any',hint:'AC-limiet uit inverterinstelling. Alleen documentatie: zonder koppel-/stroomkaart en definitie van fasestroom kan deze niet betrouwbaar naar wielkracht worden omgerekend. Niet hetzelfde als DC-packstroom.'},
   {key:'dcPowerKw',group:'elo',label:'Elektrische DC-vermogenslimiet',unit:'kW',min:0.1,max:200,step:0.1,hint:'Optionele limiet vóór accu-naar-wiel rendement. Werkt ook in Basis. Een opgegeven elektrisch vermogen wordt zo geen wielvermogen.'},
   {key:'driveForce',group:'elo',label:'Maximale aandrijfkracht',unit:'N',required:true,min:100,max:20000,step:10,hint:'Som aan de aangedreven wielen bij lage snelheid.'},
   {key:'efficiency',group:'elo',label:'Accu-naar-wiel rendement',unit:'%',min:30,max:100,step:0.1,fallback:90,hint:'Leeg = modelaanname 90%; gebruikt voor energie per ronde.'},

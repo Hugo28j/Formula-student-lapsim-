@@ -44,6 +44,7 @@ export function simulate(setup,track,initialState={}){
   const openCircuit=advanced&&v.packVoltage!=null;
   const electrical=advanced&&(v.packVoltage!=null||v.busVoltage!=null);const thermalModel=electrical&&v.packResistance!=null&&v.heatCapacity!=null;
   const socModel=advanced&&v.batteryKwh!=null;const initialSoc=initialState.soc??(v.initialSoc??100)/100;const initialTemp=initialState.temp??v.initialTemp??v.ambientTemp??25;
+  if(v.maxAcCurrent!=null)warnings.push('AC-stroomlimiet '+v.maxAcCurrent+' A is documentatie; zonder stroom-koppelkaart is geen afzonderlijke AC-koppelbegrenzing gemodelleerd.');
   if(advanced){
     features.push('Frictie-ellips per as');if(longitudinal)features.push('Longitudinale lastoverdracht');else warnings.push('Lastoverdracht langsrichting uit: wielbasis en CG-hoogte nodig.');
     if(lateralTransfer)features.push('Laterale lastoverdracht');else warnings.push('Laterale lastoverdracht uit: CG, beide spoorbreedtes en rolstijfheidsaandeel nodig.');

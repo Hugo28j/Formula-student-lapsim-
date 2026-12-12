@@ -277,11 +277,11 @@
     },
     {
       "key": "powerKw",
-      "value": 34.283339999999995,
+      "value": 32.175,
       "source": "assumption",
-      "season": "2026/2027",
-      "file": "Afleiding uit gekozen configuratie",
-      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. min(60 kW DC, 130 A × 293.02 V) × aangenomen 90% = 34.283339999999995 kW wielplafond. Geen gemeten wielvermogen; constante klemreferentie."
+      "season": "2025/2026",
+      "file": "Afleiding uit gebruikerscorrectie",
+      "detail": "min(60 kW DC, 130 A × 275 V) × aangenomen 90% = wielplafond; geen gemeten wielvermogen."
     },
     {
       "key": "driveForce",
@@ -325,11 +325,11 @@
     },
     {
       "key": "busVoltage",
-      "value": 293.02,
-      "source": "inherited",
+      "value": 275,
+      "source": "provided",
       "season": "2025/2026",
-      "file": "LORA_dashboard.html",
-      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Mediaan van de som van de 3 BMS-segmentspanningen in 88.847 volledige dashboardrijen; alle 3 moeten eindig, niet-null en >0 V zijn. De HTML-as yaxis3 vermeldt Voltage [V]. Constante historische klemspanningsreferentie voor een benadering, geen OCV, fabrikantnominaal, actuele auto-eigenschap of veiligheidslimiet. BMS-kanalen bevatten artefacten; Vdc Bus wijkt typisch circa +12,4 af. Rijen bevatten herhaalde hele-seconde timestamps. Secondegebalanceerde mediaan is 292,90 V; gebruik ongeveer 293 V en schijnprecisie vermijden. Historische referentie, geen bewezen race-startconditie."
+      "file": "Gebruikerscorrectie 12 december 2026",
+      "detail": "Opgegeven maximale spanning 275 V; gebruikt als constante klemspanningsreferentie voor de oude auto. Werkelijke spanning onder belasting kan lager zijn. Geen OCV-curve."
     },
     {
       "key": "maxCurrent",
@@ -354,6 +354,14 @@
       "season": "gemeenschappelijk",
       "file": "Gemeenschappelijke siminvoer",
       "detail": "75 kg rijdermassa op verzoek overal gelijk; geen gemeten rijdermassa."
+    },
+    {
+      "key": "maxAcCurrent",
+      "value": 300,
+      "source": "provided",
+      "season": "2025/2026",
+      "file": "Gebruikerscorrectie 12 december 2026",
+      "detail": "Zelfde AC-stroomlimiet als nieuwe auto: 300 A. Documentatie, geen zelfstandig koppelmodel."
     }
   ],
   "missingFromFolder": [
@@ -386,7 +394,7 @@
   "missingRequired": [],
   "notes": [
     "Oorspronkelijke voertuigwaarden en de oude aero blijven behouden.",
-    "Aangevulde stroom, spanning, rendement, grip en wielkracht/-vermogen vormen een vergelijkingsscenario; geen reconstructie van de oude race-instellingen.",
+    "Oude spanning 275 V en AC-limiet 300 A op gebruikersopgave; DC-stroom, rendement, grip en wielkracht/-vermogen blijven een vergelijkingsscenario.",
     "Er is geen nieuwe geometrie, packweerstand, thermiek of motorcurve verzonnen."
   ]
 }

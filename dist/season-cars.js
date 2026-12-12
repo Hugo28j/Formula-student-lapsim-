@@ -58,6 +58,7 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
   const profile=audit.testProfiles.find(p=>p.current===testCurrent);
   if(!profile)throw new Error('Onbekende nieuwe testinstelling.');
   assign(s,'maxCurrent',profile.current,'measured',NEW_SEASON,profile.file,profile.detail+' Nieuwe Testing Data volgens gebruiker; geen universele endurance-instelling.');
+  assign(s,'maxAcCurrent',300,'measured',NEW_SEASON,'Testing Data · CAN 0x4A4','Geloggde inverter_max_ac_current = 300 A; door gebruiker bevestigd voor beide auto’s. Geen gemeten motorkoppel of DC-stroom.');
   wheelPower(s);
   s.notes=`Updated auto ${NEW_SEASON}. Nieuwe invoer:CFD sharp 9 december 2026: 335,7 N downforce / 131,8 N drag bij afgeleide 41,5 km/u; ClA 4,1154 m² / CdA 1,6163 m², balans 52,96% voor; referentieoppervlakte onbekend; DTI CAN-testinstelling${testCurrent} A DC. Rest van de voertuigdata is uit ${OLD_SEASON} overgenomen totdat actuele waarden beschikbaar zijn. Ook oude spanning/starttemperatuur zijn alleen overgenomen referenties. Nieuwe massa/aslasten, exact elektronica-type, rendement/koppel- en thermische curves ontbreken. De ${testCurrent} A hoort bij de gekozen test en is geen algemene hardwarelimiet. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
   return sanitizeSetup(applyCommonDriver(s));
@@ -108,7 +109,7 @@ function installAeroV4(state,audit,historical){
 }
 
 // Correct the reference speed of the built-in 2025/26 car; keep its numerical forces.
-export function installSeasonCars(state,audit,historical){
+function installAeroV5(state,audit,historical){
   if(state.carSeasonsVersion===5)return state;
   const s=clone(installAeroV4(state,audit,historical));
   const fresh=createSeasonCar(audit,{season:'old',historical});
@@ -124,4 +125,29 @@ export function installSeasonCars(state,audit,historical){
   s.saved=(s.saved??[]).map(car=>car.id===OLD_CAR_ID?correct(car):car);
   if(s.draft?.configuration?.kind==='season-old'&&s.draft.values.downforce60===386.4375&&s.draft.values.drag60===173.25)correct(s.draft);
   s.carSeasonsVersion=5;return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+  if(state.carSeasonsVersion===6)return state;
+  const s=clone(installAeroV5(state,audit,historical));
+  function refreshElo(car,old){
+    const fresh=createSeasonCar(audit,{season:old?'old':'new',historical,testCurrent:car.configuration?.testCurrent??130});
+    car.sourceDetails??={};
+    const copy=key=>{car.values[key]=fresh.values[key];car.sources[key]=fresh.sources[key];car.sourceDetails[key]=fresh.sourceDetails[key];};
+    if(car.values.maxAcCurrent!==300)copy('maxAcCurrent');
+    if(old&&car.values.busVoltage!==275){
+      copy('busVoltage');
+      const v=car.values;
+      if(Number.isFinite(v.maxCurrent)&&Number.isFinite(v.efficiency)){
+        const power=Math.min(v.dcPowerKw??Infinity,v.maxCurrent*275/1000)*v.efficiency/100;
+        v.powerKw=car.sources.powerKw==='manual'&&Number.isFinite(v.powerKw)?Math.min(v.powerKw,power):power;
+        car.sources.powerKw='assumption';
+        car.sourceDetails.powerKw={season:OLD_SEASON,file:'Afleiding uit gebruikerscorrectie',detail:'Wielplafond met 275 V, gekozen DC-limiet en aangenomen rendement; geen gemeten wielvermogen.'};
+      }
+    }
+    return car;
+  }
+  s.saved=(s.saved??[]).map(car=>car.id===OLD_CAR_ID?refreshElo(car,true):car.id===NEW_CAR_ID?refreshElo(car,false):car);
+  if(['season-old','season-new'].includes(s.draft?.configuration?.kind))refreshElo(s.draft,s.draft.configuration.kind==='season-old');
+  s.carSeasonsVersion=6;return s;
 }
