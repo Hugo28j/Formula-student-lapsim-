@@ -64,5 +64,27 @@
     "videoSource": "https://www.youtube.com/watch?v=y27TfrV3kEA&t=2701s",
     "traceFile": "data/tracks/fsg-endurance-germany-2026-v1-trace.json",
     "quality": "Voorlopig; schaal en lokale geometrie niet geverifieerd"
+  },
+  {
+    "id": "fsg-endurance-germany-2026-v2",
+    "title": "FSG Germany 2026 · Endurance (updated V2)",
+    "file": "data/tracks/fsg-endurance-germany-2026-v2.csv",
+    "closed": true,
+    "source": "https://www.formulastudent.de/fileadmin/user_upload/all/2026/map/FSG26_map_v20260726_main.pdf",
+    "event": "Formula Student Germany",
+    "year": 2026,
+    "driverless": false,
+    "kind": "Voorlopige reconstructie V2",
+    "description": "V2: Nordkurve bij de tribunes aangepast, S-knik in het infield voorlopig bij Cone Killer Chicane, ontbrekende zigzag bij The Kink en start/finish volgens rode gebruikersmarkering. Zelfde geschatte schaal als V1; circa 1227,3 m, niet officieel gemeten. Infield-locatie en bochtstralen voorlopig; rijrichting niet geverifieerd. Gemelde snelste ronde 25/26 circa 100 s is alleen een validatiereferentie, geen kalibratiedoel.",
+    "conversion": "Lokale wijzigingen van controlepunten op V1; periodieke koordlengtegewogen kubische Hermite-interpolatie. V1-schaal behouden. CSV begint bij aangeduide startlijn. Geen kalibratie op rondetijd.",
+    "assumedLengthMeters": 1222,
+    "lengthMetersDerived": 1227.3187809610408,
+    "sourceLengthMeters": null,
+    "pointCount": 3924,
+    "videoSource": "https://www.youtube.com/watch?v=y27TfrV3kEA&t=2701s",
+    "traceFile": "data/tracks/fsg-endurance-germany-2026-v2-trace.json",
+    "quality": "Voorlopig · V2 · start volgens gebruikersmarkering · infield-locatie onzeker",
+    "parentTrack": "fsg-endurance-germany-2026-v1",
+    "referenceLapSeconds": 100
   }
 ]
