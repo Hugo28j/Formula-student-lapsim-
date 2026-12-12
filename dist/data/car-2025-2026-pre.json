@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "name": "FS 2025/2026 · pre",
+  "sourceRoot": "2025-2026",
+  "policy": "Uitsluitend beoordeelde documenten uit de map2025-2026. Geen waarden uit LORA, losse invertertests, oude lapsimtemplates, nieuwe Testing Data of nieuwe CFD. Geen aanvullende getallen verzonnen.",
+  "inputs": [
+    {
+      "key": "mass",
+      "value": 243,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "detail": "Zonder rijder. FR 54 + FL 51 + RR 68 + RL 70 = 243 kg. Vervangt opgegeven 270 kg. Actuele weegcontrole blijft nodig."
+    },
+    {
+      "key": "frontWeight",
+      "value": 43.20987654320987,
+      "source": "derived",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "detail": "(54 + 51) / 243 × 100 = 43,2099% voor; 56,7901% achter. Dit is zonder rijder; aandeel met rijder is nog niet gemeten."
+    },
+    {
+      "key": "drive",
+      "value": "rwd",
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!D3",
+      "detail": "Eén achterste EMRAX-motor met differentieel."
+    },
+    {
+      "key": "gearRatio",
+      "value": 4.8,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!D5",
+      "detail": "Kettingreductie 4,8. Oude lapsim 3,5 is geen actuele voertuigwaarde."
+    },
+    {
+      "key": "batteryKwh",
+      "value": 2.13,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B5",
+      "detail": "Als bruikbare energie opgegeven. Komt vrijwel exact overeen met nominale 72 × 3,7 V × 8 Ah = 2,1312 kWh; werkelijk bruikbaar tot 3,25 V/cel moet nog worden gemeten."
+    },
+    {
+      "key": "regenKw",
+      "value": 0,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B6",
+      "detail": "60 kW DC piek / 0 kW regeneratie."
+    },
+    {
+      "key": "dcPowerKw",
+      "value": 60,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B6",
+      "detail": "Elektrisch piekvermogen, geen wielvermogen of bewezen continu vermogen. 90 A continu genoemd in ander document; conflict blijft zichtbaar."
+    },
+    {
+      "key": "motorTorque",
+      "value": 54,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/TVSD_technical_knowledge.docx",
+      "locator": "motorsectie; EMRAX 208 datasheet p.2",
+      "detail": "54 Nm continu voor luchtgekoelde variant. Fabrikants-/documentreferentie, geen gemeten koppelcurve. 150 Nm piek wordt niet continu gebruikt."
+    },
+    {
+      "key": "maxRpm",
+      "value": 6000,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/TVSD_technical_knowledge.docx",
+      "locator": "motorsectie",
+      "detail": "6000 rpm normaal, 7000 rpm kortstondig. Geen omzetting van ERPM naar mechanische rpm zonder poolparen."
+    },
+    {
+      "key": "downforce60",
+      "value": 386.4375,
+      "source": "derived",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B5",
+      "detail": "687 N bij80 km/u × (60/80)² =386,4375 N bij60 km/u. Alleen de oude aerokaart; v²-omrekening is een zichtbare modelrelatie."
+    },
+    {
+      "key": "drag60",
+      "value": 173.25,
+      "source": "derived",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B5",
+      "detail": "308 N bij80 km/u × (60/80)² =173,25 N bij60 km/u. Alleen de oude aerokaart."
+    },
+    {
+      "key": "aeroBalance",
+      "value": 42.7,
+      "source": "documented",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B6",
+      "detail": "42,7% voor, bij de oude80-km/u-aerokaart."
+    }
+  ],
+  "context": [
+    {
+      "group": "mech",
+      "label": "Hoekgewichten zonder rijder",
+      "value": "FR54 / FL51 / RR68 / RL70 kg",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "effect": "Massa en asbalans actief; asymmetrie niet gemodelleerd.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "mech",
+      "label": "Banden",
+      "value": "Hoosier 16×7.5–10; drukdoel1,0/1,0 bar",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!D15:D16",
+      "effect": "Nominale straal uitsluitend scenario; druk heeft geen eigen bandenmodel.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "mech",
+      "label": "Ongeveerde massa",
+      "value": "7,5 kg per hoek voor/achter",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B15",
+      "effect": "In totaalmassa inbegrepen; niet opnieuw opgeteld. Geen verticale voertuigdynamica.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "mech",
+      "label": "Rijfrequentiedoelen",
+      "value": "3,8 Hz voor / 4,1 Hz achter",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B12",
+      "effect": "Documentatie; niet omgezet naar veerstijfheden zonder motion ratio en afgeveerde massa.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "mech",
+      "label": "Torsiestijfheid chassis",
+      "value": "5636 Nm/deg",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Mechanical & Structural!B5",
+      "effect": "Documentatie; geen chassiscompliancemodel.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "mech",
+      "label": "Remschijven",
+      "value": "Massief staal192 mm voor/achter; verstelbare balancebar",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!D12:D13",
+      "effect": "Geen Nm-remkracht afgeleid zonder zuigers, padwrijving, pedaaldruk en actuele balans.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "aero",
+      "label": "Aeropakketmassa",
+      "value": "20 kg",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Mechanical & Structural!D3",
+      "effect": "In voertuiggewicht inbegrepen; niet opnieuw toegevoegd.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "aero",
+      "label": "Race-aerokaart 2025/2026",
+      "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B5:B6",
+      "effect": "Oude auto gebruikt deze krachten omgerekend naar60 km/u. Nieuwe auto gebruikt eigen CFD; alleen de oude balans is als overgenomen aanname behouden.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "Accuconfiguratie",
+      "value": "Melasta SLPB9095100;72s1p;8 Ah;266,4 V nominaal;302,4 V maximaal",
+      "file": "2025-2026/ESF/ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B2,B6:B9,C23:C24,B25:B26",
+      "effect": "Spanningen als documentreferenties. 302,4 V niet automatisch als OCV/startspanning.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "Cel/pack stroomreferenties",
+      "value": "240 A continu;280 A maximaal3 s;laden8 A continu/12 A3 s",
+      "file": "2025-2026/ESF/ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B29:B33,B12,B16",
+      "effect": "Conflicteert met90 A-document. 280 A niet onbeperkt beschikbaar; geen automatische hardwareregel.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "AMS-afschakeling",
+      "value": "3,25 V minimum/4,2 V maximum percel;60 °C ontladen/45 °C laden",
+      "file": "2025-2026/ESF/ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B54,B56,B70:B71",
+      "effect": "Geen OCV/SOC-eindpunt of gemiddelde-pack-derating: thermisch en celmodel ontbreken.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "Motor en inverter",
+      "value": "EMRAX208 MV;DTI HV-550;150 Nm piek/54 Nm continu;6000 rpm normaal/7000 kort",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx; 2025-2026/EDE/TVSD_technical_knowledge.docx",
+      "locator": "Tractive System!D3:D6;motorsectie",
+      "effect": "Continu koppel/toerental gebruikt als documentplafond. 86 kW bij420 V niet als wielvermogen op266 V.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "Inverterkoeling",
+      "value": "5,5 L/min gedestilleerd water",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B7:B8",
+      "effect": "Geen packkoelingscoëfficiënt of motorkoeling afgeleid uit inverterdebiet.",
+      "season": "2025/2026"
+    },
+    {
+      "group": "elo",
+      "label": "LV",
+      "value": "12,8 V12 Ah;134 W piek",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "LV Electrics & Electronics!B3,B7",
+      "effect": "Eigen LV-accu:134 W niet automatisch als tractiepack-hulpverbruik.",
+      "season": "2025/2026"
+    }
+  ],
+  "missingRequired": [
+    {
+      "key": "driverMass",
+      "label": "Massa rijder",
+      "unit": "kg"
+    },
+    {
+      "key": "mu",
+      "label": "Bandengrip μ",
+      "unit": ""
+    },
+    {
+      "key": "maxSpeed",
+      "label": "Snelheidslimiet auto",
+      "unit": "km/u"
+    },
+    {
+      "key": "powerKw",
+      "label": "Maximaal vermogen aan de wielen",
+      "unit": "kW"
+    },
+    {
+      "key": "driveForce",
+      "label": "Maximale aandrijfkracht",
+      "unit": "N"
+    }
+  ],
+  "notes": [
+    "Nominale packspanning266,4 V is documentcontext, geen gemeten klemspanning of OCV.",
+    "90 A zekeringopgave en ESF-stroomratings bewijzen geen ingestelde DC-stroomlimiet; maxCurrent blijft leeg.",
+    "Band16inch geeft een onbelaste nominale straal0,2032 m, geen gemeten dynamische rolstraal; wheelRadius blijft leeg.",
+    "Rendement, rijdermassa, grip, wielkracht/-vermogen en rolweerstand zijn niet uit andere bronnen aangevuld."
+  ]
+}
