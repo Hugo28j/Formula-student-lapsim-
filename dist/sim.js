@@ -50,8 +50,8 @@ export function simulate(setup,track,initialState={}){
     if(lateralTransfer)features.push('Laterale lastoverdracht');else warnings.push('Laterale lastoverdracht uit: CG, beide spoorbreedtes en rolstijfheidsaandeel nodig.');
     if(v.loadSensitivity!=null)features.push('Bandenlastgevoeligheid');
     if(geared)features.push('Koppel-/toerentalbegrenzing');else if(v.motorTorque||v.maxRpm||curves.torqueCurve)warnings.push('Motorkoppel/toerental genegeerd: wielstraal en reductie ontbreken.');
-    if(electrical)features.push(openCircuit?'Packstroom en I²R-spanningsval':'Constante gemeten klemspanningsbenadering');else warnings.push('Elektrisch packmodel uit: packspanning ontbreekt.');
-    if(electrical&&!openCircuit)warnings.push('Gemeten referentiespanning is geen openklemspanning: geen OCV/SOC-spanningsafname of berekende belastingsafhankelijke spanningsval.');
+    if(electrical)features.push(openCircuit?'Packstroom en I²R-spanningsval':'Constante klemspanningsbenadering');else warnings.push('Elektrisch packmodel uit: packspanning ontbreekt.');
+    if(electrical&&!openCircuit)warnings.push('Referentiespanning is geen openklemspanning: geen OCV/SOC-spanningsafname of berekende belastingsafhankelijke spanningsval.');
     if(socModel)features.push('SOC-terugkoppeling');else warnings.push('SOC niet berekend: bruikbare accucapaciteit ontbreekt.');
     if(thermalModel)features.push('Geconcentreerd thermisch packmodel');else warnings.push('Thermiek uit: packspanning, elektrische weerstand en warmtecapaciteit nodig.');
     if(thermalModel&&v.cooling!=null&&v.ambientTemp==null)warnings.push('Koeling uit: omgevingstemperatuur ontbreekt.');
@@ -77,9 +77,10 @@ export function simulate(setup,track,initialState={}){
     return {down,drag,normal,lat,drive:driven,frontLong,rearLong,frontLat,rearLat,rolling:v.rolling*normal};
   }
   function lateralLimit(k){if(Math.abs(k)<1e-8)return maxV;let lo=0,hi=maxV;for(let j=0;j<35;j++){const m=(lo+hi)/2;if(mass*m*m*Math.abs(k)<=forces(m,k).lat)lo=m;else hi=m;}return lo;}
-  const caps=track.points.map(p=>lateralLimit(p.k));let speeds=[...caps];const available=Array(n).fill(v.powerKw*1000);
+  const wheelPower=Math.min(v.powerKw,Math.max(0,(v.dcPowerKw??Infinity)-v.auxKw)*v.efficiency/100)*1000;
+  const caps=track.points.map(p=>lateralLimit(p.k));let speeds=[...caps];const available=Array(n).fill(wheelPower);
   function voltage(soc){return electrical?(openCircuit?(v.emptyVoltage!=null&&socModel?v.emptyVoltage+(v.packVoltage-v.emptyVoltage)*Math.max(0,soc)/((v.initialSoc??100)/100):v.packVoltage):v.busVoltage):null;}
-  function batteryLimit(soc,temp){if(socModel&&soc<=0)return 0;let power=v.powerKw*1000;if(electrical){const volts=voltage(soc),res=openCircuit?(v.packResistance??0):0;const current=Math.min(v.maxCurrent??Infinity,res>0?volts/(2*res):Infinity);if(Number.isFinite(current))power=Math.min(power,Math.max(0,current*(volts-current*res)-v.auxKw*1000)*v.efficiency/100);}if(advanced&&v.derateStart!=null&&v.derateEnd!=null&&(thermalModel||v.initialTemp!=null)){power*=Math.min(1,Math.max(0,(v.derateEnd-temp)/(v.derateEnd-v.derateStart)));}return power;}
+  function batteryLimit(soc,temp){if(socModel&&soc<=0)return 0;let power=wheelPower;if(electrical){const volts=voltage(soc),res=openCircuit?(v.packResistance??0):0;const current=Math.min(v.maxCurrent??Infinity,res>0?volts/(2*res):Infinity);if(Number.isFinite(current))power=Math.min(power,Math.max(0,current*(volts-current*res)-v.auxKw*1000)*v.efficiency/100);}if(advanced&&v.derateStart!=null&&v.derateEnd!=null&&(thermalModel||v.initialTemp!=null)){power*=Math.min(1,Math.max(0,(v.derateEnd-temp)/(v.derateEnd-v.derateStart)));}return power;}
   function acceleration(speed,k,braking,index){let estimate=0;for(let it=0;it<(longitudinal?8:1);it++){
     const f=forces(speed,k,estimate);const lateral=mass*speed*speed*Math.abs(k);const combined=Math.sqrt(Math.max(0,1-(lateral/Math.max(1,f.lat))**2));
     let accel;
@@ -100,8 +101,7 @@ export function simulate(setup,track,initialState={}){
     let innerConverged=false;
     for(let iteration=0;iteration<250;iteration++){iterations++;let change=0;
       for(let i=0;i<(track.closed?n:n-1);i++){const j=(i+1)%n;let allowed;
-        if(advanced){let low=0,high=caps[j];const k=(track.points[i].k+track.points[j].k)/2;for(let solve=0;solve<19;solve++){const candidate=(low+high)/2;const mid=(speeds[i]+candidate)/2;const required=(candidate*candidate-speeds[i]*speeds[i])/(2*ds);if(required<=acceleration(mid,k,false,i))low=candidate;else high=candidate;}allowed=low;
-        }else{const a=acceleration(speeds[i],track.points[i].k,false,i);allowed=Math.sqrt(Math.max(0,speeds[i]**2+2*a*ds));}
+        {let low=0,high=caps[j];const k=(track.points[i].k+track.points[j].k)/2;for(let solve=0;solve<28;solve++){const candidate=(low+high)/2;const mid=(speeds[i]+candidate)/2;const required=(candidate*candidate-speeds[i]*speeds[i])/(2*ds);if(required<=acceleration(mid,k,false,i))low=candidate;else high=candidate;}allowed=low;}
         const next=Math.min(speeds[j],allowed,caps[j]);change=Math.max(change,speeds[j]-next);speeds[j]=next;}
       for(let count=0;count<(track.closed?n:n-1);count++){const i=track.closed?(n-1-count):(n-2-count);const j=(i+1)%n;const b=acceleration(speeds[j],track.points[j].k,true,j);const allowed=Math.sqrt(Math.max(0,speeds[j]**2+2*b*ds));const next=Math.min(speeds[i],allowed,caps[i]);change=Math.max(change,speeds[i]-next);speeds[i]=next;}
       if(change<1e-6){innerConverged=true;break;}

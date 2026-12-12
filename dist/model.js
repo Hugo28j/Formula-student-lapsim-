@@ -1,4 +1,4 @@
-export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten', derived:'Afgeleid' };
+export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten', derived:'Afgeleid', documented:'Document', legacy:'Oud model' };
 export const FIELDS = [
   {key:'downforce60',group:'aero',label:'Downforce bij 60 km/u',unit:'N',min:0,max:20000,step:1,fallback:0,hint:'Totale neerwaartse kracht. Leeg = geen downforce.'},
   {key:'drag60',group:'aero',label:'Drag bij 60 km/u',unit:'N',min:0,max:10000,step:1,fallback:0,hint:'Totale luchtweerstand. Leeg = geen luchtweerstand.'},
@@ -6,14 +6,15 @@ export const FIELDS = [
   {key:'density',group:'aero',label:'Luchtdichtheid',unit:'kg/m³',min:0.5,max:2,step:0.001,fallback:1.225,hint:'Leeg = 1,225 kg/m³; referentiedichtheid voor de CFD-krachten.'},
   {key:'cl',group:'aero',label:'−Cl (downforce-coëfficiënt)',unit:'',min:0,max:20,step:0.001,hint:'Documentatie van CFD. Krachten hierboven sturen de simulatie.'},
   {key:'cd',group:'aero',label:'Cd (dragcoëfficiënt)',unit:'',min:0,max:10,step:0.001,hint:'Documentatie van CFD; wordt niet dubbel meegerekend.'},
-  {key:'mass',group:'mech',label:'Autogewicht zonder rijder',unit:'kg',required:true,min:50,max:1000,step:0.1,hint:'270 kg is je opgegeven autogewicht; rijder wordt apart toegevoegd.'},
+  {key:'mass',group:'mech',label:'Autogewicht zonder rijder',unit:'kg',required:true,min:50,max:1000,step:0.1,hint:'Document: 243 kg zonder rijder. Actuele weegcontrole nodig; rijder apart toevoegen.'},
   {key:'driverMass',group:'mech',label:'Massa rijder',unit:'kg',required:true,min:0,max:200,step:0.1,hint:'Vul 0 in wanneer de rijder al in het autogewicht zit.'},
-  {key:'frontWeight',group:'mech',label:'Gewichtsverdeling vooraan',unit:'%',required:true,min:10,max:90,step:0.1,hint:'Achteraan = 100% − vooraan. Je 51/49 is nog een aanname.'},
+  {key:'frontWeight',group:'mech',label:'Gewichtsverdeling vooraan',unit:'%',required:true,min:10,max:90,step:0.1,hint:'Document zonder rijder: (54+51)/243 = 43,21% voor. Zelfde aandeel met rijder is nog een aanname.'},
   {key:'mu',group:'mech',label:'Bandengrip μ',unit:'',required:true,min:0.2,max:3,step:0.01,hint:'Constante wrijvingscoëfficiënt voor het vereenvoudigde bandenmodel.'},
   {key:'maxSpeed',group:'mech',label:'Snelheidslimiet auto',unit:'km/u',required:true,min:10,max:250,step:1,hint:'Begrenzing door overbrenging, toerental of ingestelde limiter.'},
   {key:'rolling',group:'mech',label:'Rolweerstandscoëfficiënt',unit:'',min:0,max:0.1,step:0.001,fallback:0.015,hint:'Leeg = modelaanname 0,015.'},
   {key:'brakeG',group:'mech',label:'Maximale remvertraging',unit:'g',min:0.2,max:4,step:0.05,hint:'Optionele remsysteemlimiet. Leeg = uitsluitend bandengrip.'},
   {key:'powerKw',group:'elo',label:'Maximaal vermogen aan de wielen',unit:'kW',required:true,min:1,max:200,step:0.5,hint:'Mechanisch wielvermogen; geen elektrisch ingangsvermogen.'},
+  {key:'dcPowerKw',group:'elo',label:'Elektrische DC-vermogenslimiet',unit:'kW',min:0.1,max:200,step:0.1,hint:'Optionele limiet vóór accu-naar-wiel rendement. Werkt ook in Basis. Een opgegeven elektrisch vermogen wordt zo geen wielvermogen.'},
   {key:'driveForce',group:'elo',label:'Maximale aandrijfkracht',unit:'N',required:true,min:100,max:20000,step:10,hint:'Som aan de aangedreven wielen bij lage snelheid.'},
   {key:'efficiency',group:'elo',label:'Accu-naar-wiel rendement',unit:'%',min:30,max:100,step:0.1,fallback:90,hint:'Leeg = modelaanname 90%; gebruikt voor energie per ronde.'},
   {key:'regenKw',group:'elo',label:'Regeneratie naar de accu',unit:'kW',min:0,max:100,step:0.5,fallback:0,hint:'Leeg = geen regeneratie. Beperkt door het beschikbare remvermogen.'},
@@ -37,7 +38,7 @@ export const FIELDS = [
     ['maxRpm','elo','Maximaal motortoerental','rpm',100,40000,100,'Samen met reductie en wielstraal begrenst dit de topsnelheid.'],
     ['gearEfficiency','elo','Mechanisch transmissierendement','%',40,100,.1,'Voor omrekening motorkoppel naar wielkracht. Leeg = 100% (expliciete aanname).'],
     ['packVoltage','elo','Pack-openklemspanning bij start','V',20,1000,1,'Voor stroom-/vermogenslimiet en I²R-verlies. Geen Arduino-sensorspanning.'],
-    ['busVoltage','elo','Gemeten klemspanning als referentie','V',20,1000,.01,'Als openklemspanning ontbreekt: constante klemspanningsbenadering. Geen nominale waarde of veiligheidsgrens. OCV-invoer heeft voorrang.'],
+    ['busVoltage','elo','Klemspanning als constante referentie','V',20,1000,.01,'Als openklemspanning ontbreekt: constante klemspanningsbenadering. Geen nominale waarde of veiligheidsgrens. OCV-invoer heeft voorrang.'],
     ['emptyVoltage','elo','Openklemspanning bij 0% SOC','V',10,1000,1,'Met startspanning en accucapaciteit: lineaire OCV-benadering. Leeg = constante spanning.'],
     ['packResistance','elo','Elektrische packweerstand','Ω',0,2,.001,'Elektrochemische packweerstand, NIET resistance_ohm uit de NTC-logs.'],
     ['maxCurrent','elo','Maximale ontlaadstroom','A',1,1000,1,'BMS-/packlimiet; samen met packspanning voor beschikbaar wielvermogen.'],
@@ -94,8 +95,8 @@ export function sanitizeSetup(input){
   for(const f of FIELDS){values[f.key]=input?.values?.[f.key]??null;sources[f.key]=Object.hasOwn(SOURCE_LABELS,input?.sources?.[f.key])?input.sources[f.key]:'manual';}
   values.drive=input?.values?.drive??'rwd';sources.drive=Object.hasOwn(SOURCE_LABELS,input?.sources?.drive)?input.sources.drive:'manual';
   const curves={};for(const c of CURVES)curves[c.key]=String(input?.curves?.[c.key]??'').slice(0,20001);
-  const sourceDetails={};for(const f of FIELDS){const d=input?.sourceDetails?.[f.key];if(d&&typeof d==='object')sourceDetails[f.key]={season:String(d.season??'').slice(0,40),file:String(d.file??'').slice(0,200),detail:String(d.detail??'').slice(0,1000)};}
-  const periods={};for(const key of ['elo','aero'])if(input?.periods?.[key])periods[key]=String(input.periods[key]).slice(0,40);
+  const sourceDetails={};for(const f of [...FIELDS,{key:'drive'}]){const d=input?.sourceDetails?.[f.key];if(d&&typeof d==='object')sourceDetails[f.key]={season:String(d.season??'').slice(0,40),file:String(d.file??'').slice(0,200),detail:String(d.detail??'').slice(0,1000)};}
+  const periods={};for(const key of ['elo','aero','mech'])if(input?.periods?.[key])periods[key]=String(input.periods[key]).slice(0,40);
   return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,sourceDetails,periods,values,sources,notes:String(input?.notes??'').slice(0,4000)};
 }
 export function effectiveValues(setup){

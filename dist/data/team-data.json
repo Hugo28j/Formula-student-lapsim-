@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "summary": "Voertuigformulier van 4 juni 2026 gecombineerd met aangeleverde CFD 2026. De gebruiker noemt de wedstrijdmap vorig seizoen; de bronbestanden zelf vermelden 2026. Recente tests zijn volgens gebruiker van dit jaar; hun RTC-datums bewijzen dit niet. Geen afstelling op de richtlijn van 100 s.",
+  "inputs": [
+    {
+      "key": "mass",
+      "value": 243,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "detail": "Zonder rijder. FR 54 + FL 51 + RR 68 + RL 70 = 243 kg. Vervangt opgegeven 270 kg. Actuele weegcontrole blijft nodig."
+    },
+    {
+      "key": "frontWeight",
+      "value": 43.20987654320987,
+      "source": "derived",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "detail": "(54 + 51) / 243 × 100 = 43,2099% voor; 56,7901% achter. Dit is zonder rijder; aandeel met rijder is nog niet gemeten."
+    },
+    {
+      "key": "drive",
+      "value": "rwd",
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!D3",
+      "detail": "Eén achterste EMRAX-motor met differentieel."
+    },
+    {
+      "key": "gearRatio",
+      "value": 4.8,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!D5",
+      "detail": "Kettingreductie 4,8. Oude lapsim 3,5 is geen actuele voertuigwaarde."
+    },
+    {
+      "key": "batteryKwh",
+      "value": 2.13,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B5",
+      "detail": "Als bruikbare energie opgegeven. Komt vrijwel exact overeen met nominale 72 × 3,7 V × 8 Ah = 2,1312 kWh; werkelijk bruikbaar tot 3,25 V/cel moet nog worden gemeten."
+    },
+    {
+      "key": "regenKw",
+      "value": 0,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B6",
+      "detail": "60 kW DC piek / 0 kW regeneratie."
+    },
+    {
+      "key": "dcPowerKw",
+      "value": 60,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B6",
+      "detail": "Elektrisch piekvermogen, geen wielvermogen of bewezen continu vermogen. 90 A continu genoemd in ander document; conflict blijft zichtbaar."
+    },
+    {
+      "key": "motorTorque",
+      "value": 54,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "TVSD_technical_knowledge.docx",
+      "locator": "motorsectie; EMRAX 208 datasheet p.2",
+      "detail": "54 Nm continu voor luchtgekoelde variant. Fabrikants-/documentreferentie, geen gemeten koppelcurve. 150 Nm piek wordt niet continu gebruikt."
+    },
+    {
+      "key": "maxRpm",
+      "value": 6000,
+      "source": "documented",
+      "season": "document 2026",
+      "file": "TVSD_technical_knowledge.docx",
+      "locator": "motorsectie",
+      "detail": "6000 rpm normaal, 7000 rpm kortstondig. Geen omzetting van ERPM naar mechanische rpm zonder poolparen."
+    },
+    {
+      "key": "downforce60",
+      "value": 207,
+      "source": "cfd",
+      "season": "2026",
+      "file": "aero-analysis.png",
+      "locator": "iteratie 26138 bij 60 km/u",
+      "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
+    },
+    {
+      "key": "drag60",
+      "value": 89,
+      "source": "cfd",
+      "season": "2026",
+      "file": "aero-analysis.png",
+      "locator": "iteratie 26138 bij 60 km/u",
+      "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
+    },
+    {
+      "key": "cl",
+      "value": 2.448,
+      "source": "cfd",
+      "season": "2026",
+      "file": "aero-analysis.png",
+      "locator": "iteratie 26138 bij 60 km/u",
+      "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
+    },
+    {
+      "key": "cd",
+      "value": 1.054,
+      "source": "cfd",
+      "season": "2026",
+      "file": "aero-analysis.png",
+      "locator": "iteratie 26138 bij 60 km/u",
+      "detail": "Aangeleverde huidige CFD, behouden. Andere kaart 687/308 N bij 80 km/u niet samengevoegd."
+    }
+  ],
+  "assumptions": [
+    {
+      "key": "driverMass",
+      "value": 75,
+      "file": "Geen rijderweging aangeleverd",
+      "detail": "Noodzakelijke tijdelijke rijdermassa van 75 kg. Niet gemeten. Ook dezelfde asverdeling als de auto aangenomen; weeg rijklaar voor correcte aslasten."
+    },
+    {
+      "key": "mu",
+      "value": 1.44,
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Oud model: laterale μ 1,8 × gripfactor 0,8 = 1,44. Ongekalibreerde modelaanname, geen bandmeting."
+    },
+    {
+      "key": "muLong",
+      "value": 1.28,
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Oud model: longitudinale μ 1,6 × gripfactor 0,8 = 1,28. Ongekalibreerde modelaanname."
+    },
+    {
+      "key": "rolling",
+      "value": 0.001,
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Absolute waarde van oude model-Crr −0,001; onze tekenconventie gebruikt positieve weerstand. Geen coastdownmeting."
+    },
+    {
+      "key": "efficiency",
+      "value": 90,
+      "file": "Modelaanname",
+      "detail": "90% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt."
+    },
+    {
+      "key": "gearEfficiency",
+      "value": 95,
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "95% voor één kettingoverbrenging aangenomen, ontleend aan oude modeltrap. Geen gemeten transmissierendement."
+    },
+    {
+      "key": "wheelRadius",
+      "value": 0.2032,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "detail": "16 inch buitendiameter / 2 = 0,2032 m onbelast nominaal uit Vehicle Performance!D15. Dynamische rolstraal ontbreekt."
+    },
+    {
+      "key": "maxSpeed",
+      "value": 95.7557440814169,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + TVSD_technical_knowledge.docx",
+      "detail": "Afgeleid uit 6000 rpm, 4,8 en nominale straal 0,2032 m. Geometrisch plafond, geen voorspelde werkelijk haalbare topsnelheid."
+    },
+    {
+      "key": "busVoltage",
+      "value": 266.4,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "detail": "Nominale 72s-spanning als constante klemspanningsbenadering. Geen gemeten startspanning of OCV; geen spanningsval zonder packweerstand."
+    },
+    {
+      "key": "powerKw",
+      "value": 31.168799999999997,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + CAN-teststatus",
+      "detail": "min(60 kW DC,130 A ×266,4 V) × aangenomen90% =31,1688 kW. Afgeleid scenario bij constante nominale spanning; geen gemeten wielvermogen. Ook Basis gebruikt dit plafond."
+    },
+    {
+      "key": "driveForce",
+      "value": 1211.8110236220473,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + TVSD_technical_knowledge.docx",
+      "detail": "54 Nm continu × 4,8 × aangenomen 95% / nominale 0,2032 m. Geen gemeten wielkracht."
+    },
+    {
+      "key": "aeroBalance",
+      "value": 42.7,
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "detail": "Vehicle Performance!B6: 42,7% voor op de andere 80-km/u-aerokaart. Alleen als aanname in dit gemengde scenario, niet bewezen bij de huidige CFD."
+    }
+  ],
+  "legacy": {
+    "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+    "detail": "Historisch modelbestand van de gebruiker: totale massa367 kg (rijderinclusie onbekend),60% voor,wielbasis1,55 m,straal0,265 m,reductie3,5,vlak30 Nm t/m4300rpm,gripfactor0,8,μy1,8/μx1,6,Crr0,001. Rendement0,94×0,95³. Hier totale massa in mass gezet en driverMass0 om dubbeltelling te voorkomen. Geen actuele voertuigmeting. Standaard aero behouden als expliciete vergelijkingskeuze; geen reconstructie van de oude auto.",
+    "values": {
+      "mass": 367,
+      "driverMass": 0,
+      "frontWeight": 60,
+      "mu": 1.44,
+      "muLong": 1.28,
+      "wheelbase": 1.55,
+      "wheelRadius": 0.265,
+      "gearRatio": 3.5,
+      "motorTorque": 30,
+      "maxRpm": 4300,
+      "gearEfficiency": 85.73749999999998,
+      "efficiency": 80.59324999999998,
+      "rolling": 0.001,
+      "regenKw": 0,
+      "drive": "rwd",
+      "driveForce": 339.7146226415094,
+      "powerKw": 11.58214890589766,
+      "maxSpeed": 122.73753698624813
+    }
+  },
+  "context": [
+    {
+      "group": "mech",
+      "label": "Hoekgewichten zonder rijder",
+      "value": "FR54 / FL51 / RR68 / RL70 kg",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B16",
+      "effect": "Massa en asbalans actief; asymmetrie niet gemodelleerd."
+    },
+    {
+      "group": "mech",
+      "label": "Banden",
+      "value": "Hoosier 16×7.5–10; drukdoel1,0/1,0 bar",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!D15:D16",
+      "effect": "Nominale straal uitsluitend scenario; druk heeft geen eigen bandenmodel."
+    },
+    {
+      "group": "mech",
+      "label": "Ongeveerde massa",
+      "value": "7,5 kg per hoek voor/achter",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B15",
+      "effect": "In totaalmassa inbegrepen; niet opnieuw opgeteld. Geen verticale voertuigdynamica."
+    },
+    {
+      "group": "mech",
+      "label": "Rijfrequentiedoelen",
+      "value": "3,8 Hz voor / 4,1 Hz achter",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B12",
+      "effect": "Documentatie; niet omgezet naar veerstijfheden zonder motion ratio en afgeveerde massa."
+    },
+    {
+      "group": "mech",
+      "label": "Torsiestijfheid chassis",
+      "value": "5636 Nm/deg",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Mechanical & Structural!B5",
+      "effect": "Documentatie; geen chassiscompliancemodel."
+    },
+    {
+      "group": "mech",
+      "label": "Remschijven",
+      "value": "Massief staal192 mm voor/achter; verstelbare balancebar",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!D12:D13",
+      "effect": "Geen Nm-remkracht afgeleid zonder zuigers, padwrijving, pedaaldruk en actuele balans."
+    },
+    {
+      "group": "aero",
+      "label": "Aeropakketmassa",
+      "value": "20 kg",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Mechanical & Structural!D3",
+      "effect": "In voertuiggewicht inbegrepen; niet opnieuw toegevoegd."
+    },
+    {
+      "group": "aero",
+      "label": "Andere aerokaart",
+      "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Vehicle Performance!B5:B6",
+      "effect": "Krachten niet gebruikt: conflicterende CFD-versie. Balans alleen expliciete scenarioaanname."
+    },
+    {
+      "group": "elo",
+      "label": "Accuconfiguratie",
+      "value": "Melasta SLPB9095100;72s1p;8 Ah;266,4 V nominaal;302,4 V maximaal",
+      "file": "ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B2,B6:B9,C23:C24,B25:B26",
+      "effect": "Spanningen als documentreferenties. 302,4 V niet automatisch als OCV/startspanning."
+    },
+    {
+      "group": "elo",
+      "label": "Cel/pack stroomreferenties",
+      "value": "240 A continu;280 A maximaal3 s;laden8 A continu/12 A3 s",
+      "file": "ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B29:B33,B12,B16",
+      "effect": "Conflicteert met90 A-document. 280 A niet onbeperkt beschikbaar; geen automatische hardwareregel."
+    },
+    {
+      "group": "elo",
+      "label": "AMS-afschakeling",
+      "value": "3,25 V minimum/4,2 V maximum percel;60 °C ontladen/45 °C laden",
+      "file": "ESF_tijdelijk.xlsx",
+      "locator": "TS accumulator!B54,B56,B70:B71",
+      "effect": "Geen OCV/SOC-eindpunt of gemiddelde-pack-derating: thermisch en celmodel ontbreken."
+    },
+    {
+      "group": "elo",
+      "label": "Motor en inverter",
+      "value": "EMRAX208 MV;DTI HV-550;150 Nm piek/54 Nm continu;6000 rpm normaal/7000 kort",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx; TVSD_technical_knowledge.docx",
+      "locator": "Tractive System!D3:D6;motorsectie",
+      "effect": "Continu koppel/toerental gebruikt als documentplafond. 86 kW bij420 V niet als wielvermogen op266 V."
+    },
+    {
+      "group": "elo",
+      "label": "Inverterkoeling",
+      "value": "5,5 L/min gedestilleerd water",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Tractive System!B7:B8",
+      "effect": "Geen packkoelingscoëfficiënt of motorkoeling afgeleid uit inverterdebiet."
+    },
+    {
+      "group": "elo",
+      "label": "LV",
+      "value": "12,8 V12 Ah;134 W piek",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "LV Electrics & Electronics!B3,B7",
+      "effect": "Eigen LV-accu:134 W niet automatisch als tractiepack-hulpverbruik."
+    }
+  ],
+  "missing": {
+    "basic": [
+      "Actuele massa en aslasten mét de gekozen rijder; rijdermassa ontbreekt.",
+      "Gemeten bandengrip op relevant asfalt, banddruk en temperatuur.",
+      "Dynamische rolstraal en actuele topsnelheid/limiter.",
+      "Werkelijke continue DC-stroom-/vermogensinstellingen:90 A tegenover240 A en60 kW is onopgelost.",
+      "Gemeten wielvermogen/wielkracht en DC-naar-wiel rendement; geldige duur van piekbedrijf.",
+      "Exact circuit en jaar van de circa100-s-ronde, plus gemeten snelheid/sectoren voor correlatie."
+    ],
+    "advanced": [
+      "Wielbasis, CG-hoogte en beide spoorbreedtes.",
+      "Rolstijfheidsverdeling en bandenlastgevoeligheid/slipdata met referentiebelasting.",
+      "Actuele rembalans, remsysteemlimiet en roterende inertie.",
+      "Motorkoppel-/wielvermogenscurves als functie van rpm,snelheid,spanning en temperatuur; mechanische rpm/ERPM-poolparen.",
+      "OCV-SOC-curve, gemeten bruikbare packenergie, DC-weerstand versus SOC/temperatuur en start-SOC.",
+      "Thermische capaciteit, koelprestaties onder belasting, werkelijke BMS/inverter-deratingcurves.",
+      "Huidige aero-balans en aero-map versus rijhoogte/pitch/yaw; referentiedichtheid.",
+      "Racelijn, baanhoogte/banking, gripkaart en rijdersgedrag voor meer dan het huidige QSS-model."
+    ]
+  },
+  "testProfiles": [
+    {
+      "current": 40,
+      "file": "Testing Data/Data/test_ac/test1enduranceec(in).csv",
+      "detail": "DtiMinMaxDcCurrent0x4C4:maxDC en availableMaxDC40 A in46405 statusframes van de endurancetest. Geldt voor deze testconfiguratie; geen toekomstige hardwarelimiet."
+    },
+    {
+      "current": 130,
+      "file": "Testing Data/Data/test_ac/test remtest1(in).csv",
+      "detail": "DtiMinMaxDcCurrent0x4C4:maxDC en availableMaxDC130 A in4154 statusframes. Ook130 A in droneport/fablab. Testconfiguratie, geen bewijs dat dit huidige endurance-instelling is."
+    }
+  ],
+  "reference": {
+    "timeSeconds": 100,
+    "location": "Duitsland",
+    "source": "Gebruiker:vorig jaar circa100 s/ronde",
+    "matchedTrack": false,
+    "calibrated": false
+  },
+  "conflicts": [
+    "Voertuigformulier en map noemen2026, gebruiker beschrijft wedstrijddata als vorigjaar; beide blijven vermeld.",
+    "243 kg zonder rijder/43,2% voor versus opgegeven270 kg/51% voor: formulier gekozen, actuele weging nodig.",
+    "Document90 A-fuse, ESF100 A-component/240 A-celclaim en60 kWDC-piek tegenover gelogde testinstellingen40/130 A: apart tonen, huidige configuratie nog te bevestigen.",
+    "2,13 kWh als bruikbaar genoemd maar gelijk aan nominale energie: bruikbaar bereik nog te bevestigen.",
+    "Oude lapsim367kg/60%voor/3,5reductie/30Nm is een model, geen actuele meting.",
+    "80-km/u-aerokaart verschilt van aangeleverde huidigeCFD; krachten niet gemengd."
+  ]
+}

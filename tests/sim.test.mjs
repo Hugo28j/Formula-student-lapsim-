@@ -26,8 +26,8 @@ test('elk verplicht veld blokkeert leeg en ongeldige invoer',()=>{
   for(const f of FIELDS.filter(f=>f.required)){const setup=clone(BASELINE);setup.values[f.key]=null;assert.ok(validateSetup(setup).some(e=>e.key===f.key));setup.values[f.key]=-1;assert.ok(validateSetup(setup).some(e=>e.key===f.key));}
   const s=clone(BASELINE);s.values.downforce60=-20;assert.ok(validateSetup(s).length);s.values.downforce60=207;s.values.powerKw=NaN;assert.ok(validateSetup(s).length);
 });
-test('alle zes gebundelde banen geven eindige, cyclisch continue resultaten',async()=>{
-  for(const id of ['fsg19','fsg23','fsds_competition_1','fsds_competition_2','fsds_competition_3','fsds_default']){
+test('de drie gebundelde driverless-banen geven eindige, cyclisch continue resultaten',async()=>{
+  for(const id of ['fsg19','fsg23','fsds_default']){
     const track=await fileTrack(id),r=simulate(BASELINE,track);
     assert.ok(r.converged,id+' moet convergeren');assert.ok(r.time>0&&r.energy>=0,id);
     assert.ok(r.maxSpeed<=BASELINE.values.maxSpeed+.001,id);assert.ok(r.samples.every(p=>Number.isFinite(p.speed)&&Number.isFinite(p.power)),id);
@@ -35,7 +35,7 @@ test('alle zes gebundelde banen geven eindige, cyclisch continue resultaten',asy
   }
 });
 test('minder wielvermogen maakt dezelfde baan niet sneller',async()=>{
-  const t=await fileTrack('fsds_competition_2');const low=clone(BASELINE);low.values.powerKw=15;
+  const t=await fileTrack('fsg23');const low=clone(BASELINE);low.values.powerKw=15;
   assert.ok(simulate(low,t).time>=simulate(BASELINE,t).time);
 });
 test('meer downforce verhoogt de gripgrens op een cirkel',()=>{

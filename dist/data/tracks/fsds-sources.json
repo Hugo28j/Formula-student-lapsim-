@@ -5,27 +5,6 @@
   "license": "MIT",
   "tracks": [
     {
-      "id": "fsds_competition_1",
-      "file": "fsds_competition_1.csv",
-      "source": "https://github.com/EPFL-RT/track_database/blob/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data/fsds_competition_1/center_line.csv",
-      "kind": "Virtual FSDS track",
-      "conversion": "Original CSV unchanged; resampled at runtime."
-    },
-    {
-      "id": "fsds_competition_2",
-      "file": "fsds_competition_2.csv",
-      "source": "https://github.com/EPFL-RT/track_database/blob/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data/fsds_competition_2/center_line.csv",
-      "kind": "Virtual FSDS track",
-      "conversion": "Original CSV unchanged; resampled at runtime."
-    },
-    {
-      "id": "fsds_competition_3",
-      "file": "fsds_competition_3.csv",
-      "source": "https://github.com/EPFL-RT/track_database/blob/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data/fsds_competition_3/center_line.csv",
-      "kind": "Virtual FSDS track",
-      "conversion": "Original CSV unchanged; resampled at runtime."
-    },
-    {
       "id": "fsds_default",
       "file": "fsds_default.csv",
       "source": "https://github.com/EPFL-RT/track_database/blob/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data/fsds_default/center_line.csv",

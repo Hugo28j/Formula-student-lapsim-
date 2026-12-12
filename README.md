@@ -23,11 +23,13 @@ De website staat volledig in `dist/`. Deze map kan op statische hosting of GitHu
 
 Verplichte velden hebben een ster: autogewicht, rijdermassa, gewichtsverdeling voor, bandengrip μ, snelheidslimiet, wielvermogen en maximale wielkracht. Elk ontbrekend verplicht veld blokkeert de simulatie. Alle optionele velden mogen leeg blijven; hun terugvalwaarden staan in de app.
 
-- 270 kg autogewicht: opgegeven door gebruiker. Aangenomen exclusief rijder; zet rijdermassa op 0 indien inclusief.
-- 51% voor / 49% achter: onzekere schatting van gebruiker, label **Aanname**.
+- 243 kg zonder rijder: voertuigformulier `Vehicle Performance!B16`, FR54/FL51/RR68/RL70 kg. Vervangt de aanvankelijk opgegeven 270 kg.
+- 43,21% voor / 56,79% achter: uit deze hoekgewichten afgeleid. Vervangt de aanvankelijke schatting 51/49. Rijklaar wegen is nog nodig.
 - Bij 60 km/u: downforce 207 N, drag 89 N, −Cl 2,448, Cd 1,054, iteratie 26138: uit aangeleverde aero-afbeelding. CFD is geen windtunnelmeting.
-- 75 kg rijder, μ 1,65, 120 km/u, 60 kW wielvermogen, 3200 N maximale wielkracht: **Verzonnen** startwaarden.
-- RWD is een zichtbare aanname. Modeldefaults: rolweerstand 0,015, rendement 90%, dichtheid 1,225 kg/m³, geen regeneratie en hulpverbruik. Lege aero-balans volgt de statische gewichtsverdeling.
+- De startsetup combineert documentvoertuig, huidige CFD en de werkelijk gelogde testinstelling130 A DC; een40-A-endurancetestscenario staat als referentie klaar. Dit zijn samengestelde scenario's, geen gemeten volledige configuraties. De huidige endurance-instelling is nog te bevestigen.
+- Alleen-bronwaarden laat ontbrekende verplichte data leeg. De direct simuleerbare scenario's gebruiken zichtbare aannames:75 kg rijder; μy1,44/μx1,28 en Crr0,001 uit het oude model; nominale straal0,2032 m;95% transmissie- en90% DC-naar-wiel rendement;266,4 V constante nominale klemreferentie;42,7% aero-balans uit een andere kaart. Geen willekeurige nieuwe voertuiggetallen.
+- RWD, reductie4,8,2,13 kWh opgegeven bruikbaar,0 kW regen,60 kW DC-piek,54 Nm continu en6000 rpm komen uit bronstukken.60 kW is geen wielvermogen. Afgeleide wielplafonds:9,5904 kW bij40 A en31,1688 kW bij130 A, beide bij de aangenomen constante nominale spanning/rendement. Wielkracht≈1212 N en geometrisch snelheidsplafond≈95,76 km/u hangen af van nominale bandstraal en transmissierendement.
+- Lege optionele data blijft leeg; expliciete modelterugval wordt getoond. Geen lastoverdracht zonder geometrie, geen thermiek zonder weerstand/warmtecapaciteit, geen OCV/SOC-spanningscurve uit nominale spanning. Opgegeven2,13 kWh is vrijwel gelijk aan nominale energie; werkelijk bruikbaar bereik is nog niet gemeten.
 
 `dist/data/aero-analysis.png` bevat de bronafbeelding. De aangeleverde `animatie.mp4` is bekeken als CFD-context: stroomlijnen met snelheid in m/s, geen extra numerieke voertuiginput. Video en screenshots met voorbeeldresultaten zijn niet als berekende rondetijdsdata gebruikt.
 
@@ -52,9 +54,21 @@ Het basismodel bevat geen lastoverdracht of dynamisch packmodel. Geavanceerd kan
 ## Circuitbronnen
 
 1. **FSG 2019 en FSG 2023 Driverless**: [papalotis/layout-merchant](https://github.com/papalotis/layout-merchant/tree/9395a998462fdc7511d31af2b59c0a5bb108d80b), MIT. Onofficiële reconstructies uit wedstrijdvideo, schaal geschat. Afgeleide middenlijnen; conversie en ruwe kegels in `dist/data/tracks/event-sources.json` en `*-cones.json`. Geen officiële geometrie.
-2. **FSDS Competition 1/2/3 en Default**: [EPFL-RT/track_database v3.0.0](https://github.com/EPFL-RT/track_database/tree/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data), MIT. Virtuele banen; upstream CSV's lokaal gebundeld. Bronmanifest: `dist/data/tracks/fsds-sources.json`.
+2. **FSDS Default**: [EPFL-RT/track_database v3.0.0](https://github.com/EPFL-RT/track_database/tree/9f23eb3d6511406f4fdd8a1c5347f2f5b09ff59a/track_database/data/fsds_default), MIT. Virtuele baan; upstream CSV lokaal gebundeld. Bronmanifest: `dist/data/tracks/fsds-sources.json`. De drie Competition-banen zijn op verzoek verwijderd.
 
 Licenties staan onder `dist/data/licenses/`. Eigen import: CSV `x,y` of `x_m,y_m`, meters, geordende gesloten middenlijn, 8–20.000 punten, maximaal 2 MB. Extra kolommen worden genegeerd; sprongen >80 m worden geweigerd.
+
+## Nieuwe brondata en ontbrekende invoer
+
+`dist/data/team-data.json` bevat alle nieuwe invoer, broncellen, jaartallen, aannames, documentcontext, bronconflicten en ontbrekende data. De website toont dit bij Voertuigdata met vier laadknoppen. `scripts/build-team-data.mjs` bouwt dit manifest uit beoordeelde bronwaarden; de originele teamdocumenten worden niet gepubliceerd.
+
+`dist/data/current-testing.json` bevat geselecteerde statistieken uit2.547.629 unieke CAN-frames, DBC-definities, bronhashes en tijdsdekking. De instellingen40/130 A komen uit0x4C4-limitstatus;300 A AC is fasestroom. Temperatuur is×0,1°C, snelheid isERPM. Geen omzetting naar mechanisch rpm zonder bevestigde poolparen; de samengestelde teamfactorERPM/1785,794 m/s staat als referentie bewaard. Verdachte Vdc666 V wordt niet als nominale spanning overgenomen. Inverter-DC-energie1,842 kWh uit de endurancetest dekt slechts1029,471 van1416,554 s en is geen volledige ritenergie of capaciteitsmeting. Het optionele script `scripts/prepare-testing-summary.mjs <beoordeeld-auditpad>` bouwt deze samenvatting; ruwe logs en tokens blijven buiten de repository.
+
+Overige documentdata staat als context bij Aero/Mech/Elo:7,5 kg ongeveerd per hoek,3,8/4,1 Hz rijfrequentiedoelen,5636 Nm/deg chassis,192 mm remschijven,1,0 bar banddruk,20 kg aeropakketmassa,72s1p8 Ah,266,4/302,4 V,240 A celcontinu/280 A3s,8 A laden,3,25/4,2 V celgrenzen,60/45°C ontlaad/laadafschakeling,5,5 L/min inverterkoeling en134 W LV-piek op eigen LV-accu. Deze krijgen alleen een rekenwerking wanneer het bestaande model en de gegevens dat ondersteunen; massa wordt niet dubbel geteld.
+
+Normaal nog nodig:rijklare weging/rijdermassa, gemeten grip, rolstraal en limiter, actuele stroom-/vermogensinstellingen, werkelijk wielvermogen/rendement en het exacte circuit van de circa100-s-ronde. Complexer nog nodig:wielbasis, sporen, CG, rolstijfheidsaandeel, bandenlast-/slipdata, rembalans/inertie, motor-/wielcurves, OCV/SOC en weerstand, bruikbare energie, thermiek/derating en huidige aero-balans/rijhoogtekaart. Documenten noemen2026 en het vorige model noemt2025; de gebruiker beschrijft de wedstrijdmap als vorigjaar. Dat verschil is zichtbaar gehouden. Geen100-s-kalibratie.
+
+Nieuwe tests verifiëren dat bronzuivere invoer geen onbekende kritieke waarden invult, testscenario's alleen in stroom/afgeleid vermogen verschillen, DC-limieten vóór rendement werken en herkomst na export/import behouden blijft. De voorwaartse solver controleert nu het vermogen op de segmentmiddens, zodat ook Basis bij acceleratie het DC-plafond respecteert.
 
 ## Thermische testdata
 
