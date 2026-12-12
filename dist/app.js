@@ -45,7 +45,13 @@ function loadSeasonCar(season,testCurrent=130){
 }
 function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,5500);}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function markDirty(){dirty=true;$('#dirty-note').hidden=false;$('#result-state').textContent='Resultaat van vorige berekening';persist();}
+function markDirty(){dirty=true;$('#dirty-note').hidden=false;$('#result-state').textContent='Resultaat van vorige berekening';renderActiveSetup();persist();}
+function renderActiveSetup(){
+  const draft=JSON.stringify(sanitizeSetup(state.draft));
+  const active=state.saved.find(s=>JSON.stringify(sanitizeSetup(s))===draft);
+  $('#setup-name').innerHTML=(active?'':`<option value="">${esc(state.draft.name)} · werksetup</option>`)+state.saved.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  $('#setup-name').value=active?.id??'';
+}
 function sourceTag(source){return `<span class="source ${esc(source)}">${esc(SOURCE_LABELS[source]??'Ingevoerd')}</span>`;}
 function sourceOptions(source){return Object.entries(SOURCE_LABELS).map(([v,label])=>`<option value="${v}" ${v===source?'selected':''}>${label}</option>`).join('');}
 function groupFields(){
@@ -58,7 +64,7 @@ function groupFields(){
     if(group==='elo')html+=`<div class="field"><label class="field-label" for="drive">Aandrijving</label><select id="drive"><option value="rwd">Achterwielaandrijving</option><option value="fwd">Voorwielaandrijving</option><option value="awd">Vierwielaandrijving</option></select><p class="field-hint">Bepaalt de statische aslast die beschikbaar is voor aandrijfgrip.</p><label class="field-source">Herkomst<select data-source="drive" aria-label="Herkomst aandrijving">${sourceOptions(state.draft.sources.drive)}</select></label></div>`;
     $(`#fields-${group}`).innerHTML=html+'</div>';
   }
-  $('#season-car-select').value=state.draft.configuration?.kind==='season-old'?'old':state.draft.configuration?.kind==='season-new'?'new':'custom';$('#drive').value=state.draft.values.drive;$('#setup-notes').value=state.draft.notes;$('#setup-name').value=state.draft.name;
+  $('#season-car-select').value=state.draft.configuration?.kind==='season-old'?'old':state.draft.configuration?.kind==='season-new'?'new':'custom';$('#drive').value=state.draft.values.drive;$('#setup-notes').value=state.draft.notes;renderActiveSetup();
   for(const [key,d] of Object.entries(state.draft.sourceDetails??{})){const input=$(`#field-${key}`);if(input)input.closest('.field').insertAdjacentHTML('beforeend',`<details class="field-evidence"><summary>Bron · seizoen ${esc(d.season)}</summary><p>${esc(d.file)}</p><p>${esc(d.detail)}</p></details>`);}
   syncMode();
   $$('[data-curve]').forEach(input=>input.addEventListener('input',()=>{state.draft.curves??={};state.draft.curves[input.dataset.curve]=input.value;showValidation(validateSetup(state.draft));markDirty();}));
@@ -82,7 +88,7 @@ function selectOptions(){
   $('#track-select').innerHTML=tracks.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${driverLabel(t)}</option>`).join('');if(!tracks.some(t=>t.id===state.trackId))state.trackId=tracks[0]?.id;$('#track-select').value=state.trackId;
   renderCompare();
 }
-function renderCompare(){if(state.compareId&&!state.saved.some(s=>s.id===state.compareId))state.compareId='';$('#compare-select').innerHTML='<option value="">Geen vergelijking</option>'+state.saved.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');$('#compare-select').value=state.compareId;}
+function renderCompare(){if(state.compareId&&!state.saved.some(s=>s.id===state.compareId))state.compareId='';$('#compare-select').innerHTML='<option value="">Geen vergelijking</option>'+state.saved.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');$('#compare-select').value=state.compareId;renderActiveSetup();}
 function pathFor(points,width,height,pad=30){const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const minX=Math.min(...xs),minY=Math.min(...ys);const dx=Math.max(1,Math.max(...xs)-minX),dy=Math.max(1,Math.max(...ys)-minY);const scale=Math.min((width-2*pad)/dx,(height-2*pad)/dy);const ox=(width-dx*scale)/2,oy=(height-dy*scale)/2;return {coords:points.map(p=>({x:ox+(p.x-minX)*scale,y:height-(oy+(p.y-minY)*scale)})),scale};}
 function linePath(coords,closed=false){return coords.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ')+(closed?' Z':'');}
 function renderTrackCards(){
@@ -197,7 +203,7 @@ window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0,behavio
 $$('[data-mode]').forEach(el=>el.addEventListener('change',()=>{state.draft.mode=el.value;syncMode();showValidation(validateSetup(state.draft));markDirty();}));
 $('#project-endurance').addEventListener('click',projectEndurance);
 $$('[data-group]').forEach(b=>b.addEventListener('click',()=>setGroup(b.dataset.group)));
-$('#setup-name').addEventListener('input',()=>{state.draft.name=$('#setup-name').value;markDirty();});
+$('#setup-name').addEventListener('change',()=>{const saved=state.saved.find(s=>s.id===$('#setup-name').value);if(!saved)return;state.draft=sanitizeSetup(saved);groupFields();markDirty();runSimulation();toast('Actieve setup geladen: '+saved.name);});
 $('#setup-notes').addEventListener('input',()=>{state.draft.notes=$('#setup-notes').value;persist();});
 $('#track-select').addEventListener('change',()=>{state.trackId=$('#track-select').value;renderTrackCards();runSimulation();});
 $('#compare-select').addEventListener('change',()=>{state.compareId=$('#compare-select').value;runSimulation();});
