@@ -44,5 +44,25 @@
     "sourceHeadingDegrees": -359.9937242200049,
     "pointCount": 2845,
     "lastSegmentMeters": 0.4980400036141675
+  },
+  {
+    "id": "fsg-endurance-germany-2026-v1",
+    "title": "FSG Germany 2026 · Endurance (reconstructie v1)",
+    "file": "data/tracks/fsg-endurance-germany-2026-v1.csv",
+    "closed": true,
+    "source": "https://www.formulastudent.de/fileadmin/user_upload/all/2026/map/FSG26_map_v20260726_main.pdf",
+    "event": "Formula Student Germany",
+    "year": 2026,
+    "driverless": false,
+    "kind": "Voorlopige reconstructie",
+    "description": "Handmatig gedigitaliseerde middenlijn op basis van de officiële FSG26-evenementkaart van 26 juli 2026, met 18 aangeleverde screenshots van de endurance-uitzending als visuele controle. Herkenbare secties: Nordkurve, Grandstands, Halfway, Pendulum, Wings, Broken Dreams, Horse Shoe, The Jump, Sling Shot, Cone Killer Chicane, The Kink en Lost Chain. Aangenomen rondelengte 1222 m (ca. 22 km / 18 getimede ronden; niet bevestigd, in-/uitronden kunnen de schatting beïnvloeden). Kegellocaties, lokale radii, startlijn en rijrichting niet ingemeten. Geen officiële GPS-data of gevalideerde racelijn.",
+    "conversion": "153 handmatig getraceerde controlepunten in kaartpixelcoördinaten (1448×1024 weergave); periodieke kubische Hermite-interpolatie met koordlengtegewogen raaklijnen. Gesloten curve uniform geschaald op de aangenomen lengte. Y-as omgekeerd naar cartesisch. Geen kalibratie op rondetijden.",
+    "assumedLengthMeters": 1222,
+    "lengthMetersDerived": 1222.0000011696511,
+    "pointCount": 3900,
+    "sourceLengthMeters": null,
+    "videoSource": "https://www.youtube.com/watch?v=y27TfrV3kEA&t=2701s",
+    "traceFile": "data/tracks/fsg-endurance-germany-2026-v1-trace.json",
+    "quality": "Voorlopig; schaal en lokale geometrie niet geverifieerd"
   }
 ]
