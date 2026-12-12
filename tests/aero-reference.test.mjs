@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {BASELINE,clone,sanitizeSetup,effectiveValues,aeroCoefficients,referenceAero} from '../dist/model.js';
+import {simulate,makeAcceleration} from '../dist/sim.js';
+import {createSeasonCar,installSeasonCars,OLD_CAR_ID,NEW_CAR_ID} from '../dist/season-cars.js';
+import {readFile} from 'node:fs/promises';
+const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',import.meta.url)));
+test('referentiesnelheid verandert de schaal, oude setups blijven equivalent',()=>{
+ const a=clone(BASELINE),b=clone(a);b.values.aeroRefSpeed=41.5;
+ for(const k of ['downforce60','drag60'])b.values[k]*=(41.5/60)**2;
+ assert.ok(Math.abs(simulate(a,makeAcceleration()).time-simulate(b,makeAcceleration()).time)<1e-8);
+});
+test('ClA/CdA hebben voorrang en berekenen met A de dimensieloze coëfficiënten',()=>{
+ const a=clone(BASELINE);Object.assign(a.values,{aeroRefSpeed:41.5,clA:4.1154,cdA:1.6163,aeroArea:1.5});
+ const b=clone(a),ref=referenceAero(a.values);
+ Object.assign(b.values,{clA:null,cdA:null,downforce60:ref.down,drag60:ref.drag});
+ assert.equal(aeroCoefficients(a.values).cl,4.1154/1.5);
+ assert.equal(effectiveValues(a).values.cd,1.6163/1.5);
+ assert.ok(Math.abs(simulate(a,makeAcceleration()).time-simulate(b,makeAcceleration()).time)<1e-8);
+ assert.equal(aeroCoefficients({...a.values,aeroArea:null}).cl,null);
+ assert.deepEqual(sanitizeSetup(JSON.parse(JSON.stringify(a))),sanitizeSetup(a));
+});
+test('v4 actualiseert nieuwe preset, niet oude auto of eigen snapshot',()=>{
+ const fresh=createSeasonCar(audit),old={...createSeasonCar(audit,{season:'old'}),id:OLD_CAR_ID},previous={...clone(fresh),id:NEW_CAR_ID};
+ Object.assign(previous.values,{downforce60:207,drag60:89,aeroRefSpeed:null,clA:null,cdA:null,aeroBalance:42.7});
+ const custom={...clone(previous),id:'my-copy'};
+ const state={carSeasonsVersion:3,saved:[old,previous,custom],draft:clone(previous)};
+ const next=installSeasonCars(state,audit,null);
+ assert.equal(next.carSeasonsVersion,4);assert.deepEqual(next.saved[0],old);assert.deepEqual(next.saved[2],custom);
+ assert.equal(next.draft.values.clA,4.1154);assert.equal(next.saved[1].values.aeroBalance,52.96);
+ assert.deepEqual(installSeasonCars(next,audit,null),next);
+});

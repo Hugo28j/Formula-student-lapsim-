@@ -1,6 +1,5 @@
 import {effectiveValues,validateSetup,CURVES,parseCurve} from './model.js';
 export const G=9.80665;
-const REF_SPEED=60/3.6;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 
 export function parseTrackCSV(text){
@@ -62,9 +61,9 @@ export function simulate(setup,track,initialState={}){
   }
   const lookup=(curve,x,col=1,aero=false)=>{if(x<=curve[0][0])return curve[0][col]*(aero?(x/Math.max(.001,curve[0][0]))**2:1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i];return a[col]+(b[col]-a[col])*(x-a[0])/(b[0]-a[0]);}const a=curve.at(-1);return a[col]*(aero?(x/Math.max(.001,a[0]))**2:1);};
   function forces(speed,k=0,ax=0){
-    const air=Math.max(0,speed+(v.windMs??0));const q=(air/REF_SPEED)**2*v.density/1.225;
-    const down=curves.aeroMap?lookup(curves.aeroMap,air*3.6,1,true)*v.density/1.225:v.downforce60*q;
-    const drag=curves.aeroMap?lookup(curves.aeroMap,air*3.6,2,true)*v.density/1.225:v.drag60*q;
+    const air=Math.max(0,speed+(v.windMs??0));const q=(air/(v.aeroRefSpeed/3.6))**2*v.density/1.225;const dynamic=.5*v.density*air**2;
+    const down=curves.aeroMap?lookup(curves.aeroMap,air*3.6,1,true)*v.density/1.225:v.clA!=null?dynamic*v.clA:v.downforce60*q;
+    const drag=curves.aeroMap?lookup(curves.aeroMap,air*3.6,2,true)*v.density/1.225:v.cdA!=null?dynamic*v.cdA:v.drag60*q;
     const transfer=longitudinal?mass*ax*v.cgHeight/v.wheelbase:0;const normal=mass*G+down;
     const nf=Math.max(.01,Math.min(normal-.01,mass*G*fw+down*ab-transfer));const nr=normal-nf;
     const ref=v.tyreReferenceLoad??mass*G/4,exp=v.loadSensitivity??0;

@@ -1,11 +1,15 @@
 export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten', derived:'Afgeleid', documented:'Document', legacy:'Oud model', inherited:'Overgenomen' };
 export const FIELDS = [
-  {key:'downforce60',group:'aero',label:'Downforce bij 60 km/u',unit:'N',min:0,max:20000,step:1,fallback:0,hint:'Totale neerwaartse kracht. Leeg = geen downforce.'},
-  {key:'drag60',group:'aero',label:'Drag bij 60 km/u',unit:'N',min:0,max:10000,step:1,fallback:0,hint:'Totale luchtweerstand. Leeg = geen luchtweerstand.'},
-  {key:'aeroBalance',group:'aero',label:'Aero-balans vooraan',unit:'%',min:1,max:99,step:0.1,fallback:51,hint:'Leeg = dezelfde verdeling als het statische gewicht.'},
-  {key:'density',group:'aero',label:'Luchtdichtheid',unit:'kg/m³',min:0.5,max:2,step:0.001,fallback:1.225,hint:'Leeg = 1,225 kg/m³; referentiedichtheid voor de CFD-krachten.'},
-  {key:'cl',group:'aero',label:'−Cl (downforce-coëfficiënt)',unit:'',min:0,max:20,step:0.001,hint:'Documentatie van CFD. Krachten hierboven sturen de simulatie.'},
-  {key:'cd',group:'aero',label:'Cd (dragcoëfficiënt)',unit:'',min:0,max:10,step:0.001,hint:'Documentatie van CFD; wordt niet dubbel meegerekend.'},
+  {key:'downforce60',group:'aero',label:'Downforce bij referentiesnelheid',unit:'N',min:0,max:20000,step:'any',fallback:0,hint:'CFD-bronkracht bij de gekozen snelheid (referentiedichtheid 1,225). ClA heeft voorrang indien ingevuld.'},
+  {key:'drag60',group:'aero',label:'Drag bij referentiesnelheid',unit:'N',min:0,max:10000,step:'any',fallback:0,hint:'CFD-bronkracht bij de gekozen snelheid (referentiedichtheid 1,225). CdA heeft voorrang indien ingevuld.'},
+  {key:'aeroRefSpeed',group:'aero',label:'CFD-referentiesnelheid',unit:'km/u',min:1,max:400,step:'any',fallback:60,hint:'Snelheid van de opgegeven CFD-krachten; leeg = 60 km/u voor oudere setups. Geen snelheidslimiet.'},
+  {key:'clA',group:'aero',label:'−ClA (downforce × oppervlakte)',unit:'m²',min:0,max:50,step:'any',hint:'Positieve grootte van ClA. Indien ingevuld, berekent de simulatie downforce rechtstreeks met ½ρv²ClA.'},
+  {key:'cdA',group:'aero',label:'CdA (drag × oppervlakte)',unit:'m²',min:0,max:50,step:'any',hint:'Indien ingevuld, berekent de simulatie drag rechtstreeks met ½ρv²CdA.'},
+  {key:'aeroArea',group:'aero',label:'CFD-referentieoppervlakte A',unit:'m²',min:0.0001,max:20,step:'any',hint:'Gebruik de echte CFD-referentieoppervlakte; nodig om de afzonderlijke −Cl en Cd te berekenen.'},
+  {key:'aeroBalance',group:'aero',label:'Aero-balans vooraan',unit:'%',min:1,max:99,step:'any',fallback:51,hint:'Leeg = dezelfde verdeling als het statische gewicht.'},
+  {key:'density',group:'aero',label:'Luchtdichtheid',unit:'kg/m³',min:0.5,max:2,step:0.001,fallback:1.225,hint:'Luchtdichtheid tijdens simulatie; leeg = 1,225 kg/m³. Oude bronkrachten zijn genormaliseerd op 1,225.'},
+  {key:'cl',group:'aero',label:'−Cl (downforce-coëfficiënt)',unit:'',min:0,max:20,step:'any',hint:'Automatisch −ClA / A als beide ingevuld zijn; anders optionele documentatie. Niet dubbel meegerekend.'},
+  {key:'cd',group:'aero',label:'Cd (dragcoëfficiënt)',unit:'',min:0,max:10,step:'any',hint:'Automatisch CdA / A als beide ingevuld zijn; anders optionele documentatie. Niet dubbel meegerekend.'},
   {key:'mass',group:'mech',label:'Autogewicht zonder rijder',unit:'kg',required:true,min:50,max:1000,step:0.1,hint:'Document: 243 kg zonder rijder. Actuele weegcontrole nodig; rijder apart toevoegen.'},
   {key:'driverMass',group:'mech',label:'Massa rijder',unit:'kg',required:true,min:0,max:200,step:0.1,hint:'Vul 0 in wanneer de rijder al in het autogewicht zit.'},
   {key:'frontWeight',group:'mech',label:'Gewichtsverdeling vooraan',unit:'%',required:true,min:10,max:90,step:0.1,hint:'Document zonder rijder: (54+51)/243 = 43,21% voor. Zelfde aandeel met rijder is nog een aanname.'},
@@ -54,7 +58,7 @@ export const FIELDS = [
   ].map(([key,group,label,unit,min,max,step,hint])=>({key,group,label,unit,min,max,step,hint,advanced:true}))
 ];
 export const CURVES=[
-  {key:'aeroMap',group:'aero',label:'Aero-snelheidskaart',headers:['speed_kmh','downforce_n','drag_n'],hint:'CSV in oplopende km/u. Krachten op referentiedichtheid 1,225 kg/m³; vervangt de 60-krachten. Buiten bereik schaalt de dichtstbijzijnde rij met v².'},
+  {key:'aeroMap',group:'aero',label:'Aero-snelheidskaart',headers:['speed_kmh','downforce_n','drag_n'],hint:'CSV in oplopende km/u. Krachten op referentiedichtheid 1,225 kg/m³; heeft voorrang op referentiekrachten en ClA/CdA. Buiten bereik schaalt de dichtstbijzijnde rij met v².'},
   {key:'powerCurve',group:'elo',label:'Wielvermogenscurve',headers:['speed_kmh','power_kw'],hint:'CSV, som van mechanisch vermogen aan de wielen. Wordt bovendien begrensd door het maximale wielvermogen en het pack.'},
   {key:'torqueCurve',group:'elo',label:'Motorkoppelcurve',headers:['rpm','torque_nm'],hint:'CSV, som motorkoppel vóór reductie. Vereist wielstraal en reductie; transmissierendement wordt toegepast.'}
 ];
@@ -100,8 +104,20 @@ export function sanitizeSetup(input){
   const c=input?.configuration;const configuration=c&&typeof c==='object'?{kind:['season-old','season-new'].includes(c.kind)?c.kind:'custom',season:String(c.season??'').slice(0,40),description:String(c.description??'').slice(0,1000),hardware:String(c.hardware??'').slice(0,1000),testCurrent:[40,130].includes(c.testCurrent)?c.testCurrent:null}:null;
   return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,sourceDetails,periods,values,sources,notes:String(input?.notes??'').slice(0,4000),...(configuration?{configuration}:{})};
 }
+export function aeroCoefficients(values){
+  const area=values.aeroArea;
+  const valid=Number.isFinite(area)&&area>0;
+  return {cl:valid&&Number.isFinite(values.clA)?values.clA/area:null,cd:valid&&Number.isFinite(values.cdA)?values.cdA/area:null};
+}
+// Keep the legacy downforce60/drag60 storage keys for existing JSON exports.
+export function referenceAero(values){
+  const speed=values.aeroRefSpeed??60;
+  const q=.5*1.225*(speed/3.6)**2;
+  return {speed,down:Number.isFinite(values.clA)?q*values.clA:values.downforce60??0,drag:Number.isFinite(values.cdA)?q*values.cdA:values.drag60??0};
+}
 export function effectiveValues(setup){
   const v={...setup.values};const fallbacks=[];
   for(const f of FIELDS){if(f.advanced&&setup.mode!=='advanced'){v[f.key]=null;continue;}if(v[f.key]===null||v[f.key]===undefined||v[f.key]===''){v[f.key]=f.key==='aeroBalance'?v.frontWeight:f.fallback??null;if(v[f.key]!==null)fallbacks.push({key:f.key,label:f.label,value:v[f.key],unit:f.unit});}}
+  const coefficients=aeroCoefficients(v);for(const key of ['cl','cd'])if(coefficients[key]!=null)v[key]=coefficients[key];
   return {values:v,fallbacks};
 }

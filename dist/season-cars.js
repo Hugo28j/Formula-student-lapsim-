@@ -47,17 +47,23 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
     if(!['assumption','legacy'].includes(s.sources[key]))s.sources[key]='inherited';
     if(s.sourceDetails[key])s.sourceDetails[key].detail=`Overgenomen uit de auto ${OLD_SEASON}; nog niet opnieuw gemeten voor ${NEW_SEASON}. `+s.sourceDetails[key].detail;
   }
-  for(const entry of audit.inputs.filter(i=>['downforce60','drag60','cl','cd'].includes(i.key)))assign(s,entry.key,entry.value,'cfd',NEW_SEASON,entry.file,entry.locator+' · Nieuwe aero-screenshot, door gebruiker toegewezen aan '+NEW_SEASON+'. '+entry.detail);
-  s.sources.aeroBalance='inherited';s.sourceDetails.aeroBalance.detail='42,7% uit de oude aero-kaart overgenomen als aanname. Aero-balans van de nieuwe CFD ontbreekt.';
+  const source='CFD sharp · 9 december 2026 (aangeleverde screenshots)';
+  assign(s,'downforce60',335.7,'cfd',NEW_SEASON,source,'ALL: totale downforce 335,7 N.');
+  assign(s,'drag60',131.8,'cfd',NEW_SEASON,source,'ALL: totale drag 131,8 N.');
+  assign(s,'aeroRefSpeed',41.5,'derived',NEW_SEASON,source,'Afgeleid uit krachten en ClA/CdA bij aangenomen ρ=1,225; afgerond op 41,5 km/u, niet bevestigd in CFD-instellingen.');
+  assign(s,'clA',4.1154,'cfd',NEW_SEASON,source,'ClA als positieve downforcegrootte: 4,1154 m².');
+  assign(s,'cdA',1.6163,'cfd',NEW_SEASON,source,'CdA: 1,6163 m².');
+  assign(s,'aeroBalance',52.96,'cfd',NEW_SEASON,source,'Front DF%: 52,96%.');
+  for(const key of ['cl','cd','aeroArea']){s.values[key]=null;s.sources[key]='manual';delete s.sourceDetails[key];}
   const profile=audit.testProfiles.find(p=>p.current===testCurrent);
   if(!profile)throw new Error('Onbekende nieuwe testinstelling.');
   assign(s,'maxCurrent',profile.current,'measured',NEW_SEASON,profile.file,profile.detail+' Nieuwe Testing Data volgens gebruiker; geen universele endurance-instelling.');
   wheelPower(s);
-  s.notes=`Updated auto ${NEW_SEASON}. Nieuwe invoer:CFD207 N downforce/89 N drag bij60 km/u, −Cl2,448/Cd1,054; DTI CAN-testinstelling${testCurrent} A DC. Rest van de voertuigdata is uit ${OLD_SEASON} overgenomen totdat actuele waarden beschikbaar zijn. Ook oude spanning/starttemperatuur zijn alleen overgenomen referenties. Nieuwe massa/aslasten, aero-balans, exact elektronica-type, rendement/koppel- en thermische curves ontbreken. De ${testCurrent} A hoort bij de gekozen test en is geen algemene hardwarelimiet. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
+  s.notes=`Updated auto ${NEW_SEASON}. Nieuwe invoer:CFD sharp 9 december 2026: 335,7 N downforce / 131,8 N drag bij afgeleide 41,5 km/u; ClA 4,1154 m² / CdA 1,6163 m², balans 52,96% voor; referentieoppervlakte onbekend; DTI CAN-testinstelling${testCurrent} A DC. Rest van de voertuigdata is uit ${OLD_SEASON} overgenomen totdat actuele waarden beschikbaar zijn. Ook oude spanning/starttemperatuur zijn alleen overgenomen referenties. Nieuwe massa/aslasten, exact elektronica-type, rendement/koppel- en thermische curves ontbreken. De ${testCurrent} A hoort bij de gekozen test en is geen algemene hardwarelimiet. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
   return sanitizeSetup(applyCommonDriver(s));
 }
 
-export function installSeasonCars(state,audit,historical){
+function installLegacySeasonCars(state,audit,historical){
   if(state.carSeasonsVersion===3)return state;
   if([1,2].includes(state.carSeasonsVersion)){
     const s=clone(state),previous=s.saved?.find(v=>v.id===OLD_CAR_ID);
@@ -79,4 +85,24 @@ export function installSeasonCars(state,audit,historical){
   s.draft=updated;s.compareId=s.saved.some(v=>v.id===OLD_CAR_ID)?OLD_CAR_ID:'';s.carSeasonsVersion=3;s.teamDataVersion=1;
   for(const setup of s.saved)applyCommonDriver(setup);applyCommonDriver(s.draft);
   return s;
+}
+
+// Refresh only the built-in new car's aero; leave the old car and personal snapshots intact.
+export function installSeasonCars(state,audit,historical){
+  if(state.carSeasonsVersion===4)return state;
+  const s=clone(installLegacySeasonCars(state,audit,historical));
+  const keys=['downforce60','drag60','aeroRefSpeed','clA','cdA','aeroArea','aeroBalance','cl','cd'];
+  function refresh(car){
+    const fresh=createSeasonCar(audit,{historical,testCurrent:car.configuration?.testCurrent??130});
+    for(const key of keys){
+      car.values[key]=fresh.values[key];car.sources[key]=fresh.sources[key];
+      car.sourceDetails??={};
+      if(fresh.sourceDetails[key])car.sourceDetails[key]=fresh.sourceDetails[key];else delete car.sourceDetails[key];
+    }
+    car.notes=String(car.notes??'').replace('CFD207 N downforce/89 N drag bij60 km/u, −Cl2,448/Cd1,054','CFD sharp: 335,7/131,8 N bij afgeleide 41,5 km/u, ClA 4,1154 / CdA 1,6163 m², balans 52,96% voor').replace('Nieuwe massa/aslasten, aero-balans, exact','Nieuwe massa/aslasten, exact');
+    return car;
+  }
+  s.saved=(s.saved??[]).map(car=>car.id===NEW_CAR_ID?refresh(car):car);
+  if(s.draft?.configuration?.kind==='season-new')refresh(s.draft);
+  s.carSeasonsVersion=4;return s;
 }
