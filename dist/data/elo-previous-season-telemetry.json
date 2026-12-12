@@ -1,0 +1,4333 @@
+{
+  "schemaVersion": 1,
+  "sourceYearLabel": "vorig jaar (door gebruiker)",
+  "sourceYearInData": 2025,
+  "sourceArchive": "OneDrive_2026-12-12 (2).zip",
+  "extractionPolicy": "Alleen de twee genoemde HTML-dashboards lokaal uitgepakt buiten de websitebron; geen ruwe HTML of locatiegegevens gebundeld.",
+  "unitPolicy": "Alleen expliciete aslabels/kanaalnamen in de HTML bewijzen eenheden. Inverter- en masterkanalen zonder eenheid blijven raw.",
+  "files": [
+    {
+      "filename": "LORA_dashboard.html",
+      "sourceYearLabel": "vorig jaar (door gebruiker)",
+      "rawDateRange": {
+        "start": "2025-10-24T09:15:43",
+        "end": "2025-10-24T19:07:59",
+        "timezone": "niet aangegeven"
+      },
+      "plotTitle": "LORA Data Dashboard",
+      "channels": [
+        {
+          "name": "APPS",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 65043,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 21120,
+          "p99": 25438,
+          "max": 54724,
+          "mean": 3736.245702,
+          "unique": 440,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Braking",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 77948,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 192,
+          "mean": 0.1866,
+          "unique": 11,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "State",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 4,
+          "min": 0,
+          "p01": 1,
+          "p05": 1,
+          "median": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 102,
+          "mean": 5.006559,
+          "unique": 10,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "TSCurrent",
+          "count": 88880,
+          "finite": 0,
+          "nulls": 88880,
+          "zero": 0,
+          "min": null,
+          "p01": null,
+          "p05": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null,
+          "mean": null,
+          "unique": 0,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "AMSTemp",
+          "count": 88880,
+          "finite": 88554,
+          "nulls": 326,
+          "zero": 0,
+          "min": 225,
+          "p01": 266,
+          "p05": 397,
+          "median": 660,
+          "p95": 932,
+          "p99": 952,
+          "max": 966,
+          "mean": 701.283962,
+          "unique": 153,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 1 Pack V",
+          "count": 88880,
+          "finite": 88847,
+          "nulls": 33,
+          "zero": 0,
+          "min": 32.86,
+          "p01": 93.78,
+          "p05": 94.98,
+          "median": 97.92,
+          "p95": 98.54,
+          "p99": 99.12,
+          "max": 99.12,
+          "mean": 97.270095,
+          "unique": 522,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 2 Pack V",
+          "count": 88880,
+          "finite": 88874,
+          "nulls": 6,
+          "zero": 0,
+          "min": 32.64,
+          "p01": 93.25,
+          "p05": 94.18,
+          "median": 97.28,
+          "p95": 97.96,
+          "p99": 98.4,
+          "max": 98.4,
+          "mean": 96.64537,
+          "unique": 533,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 3 Pack V",
+          "count": 88880,
+          "finite": 88870,
+          "nulls": 10,
+          "zero": 0,
+          "min": 32.74,
+          "p01": 93.57,
+          "p05": 94.72,
+          "median": 97.88,
+          "p95": 98.24,
+          "p99": 99.06,
+          "max": 99.1,
+          "mean": 97.122489,
+          "unique": 532,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 1 Avg °C",
+          "count": 88880,
+          "finite": 88545,
+          "nulls": 335,
+          "zero": 0,
+          "min": 9.6375,
+          "p01": 15.1625,
+          "p05": 15.3125,
+          "median": 17.0375,
+          "p95": 20.875,
+          "p99": 20.8875,
+          "max": 20.9375,
+          "mean": 17.593291,
+          "unique": 143,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 2 Avg °C",
+          "count": 88880,
+          "finite": 88662,
+          "nulls": 218,
+          "zero": 0,
+          "min": 9.4625,
+          "p01": 15.0875,
+          "p05": 15.2,
+          "median": 17.1125,
+          "p95": 20.95,
+          "p99": 20.95,
+          "max": 21,
+          "mean": 17.672521,
+          "unique": 163,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 3 Avg °C",
+          "count": 88880,
+          "finite": 88864,
+          "nulls": 16,
+          "zero": 0,
+          "min": 9.6,
+          "p01": 15.1375,
+          "p05": 15.25,
+          "median": 16.9875,
+          "p95": 20.8375,
+          "p99": 20.8375,
+          "max": 20.85,
+          "mean": 17.548364,
+          "unique": 141,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Speed CMD",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 69138,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 32439,
+          "p99": 32439,
+          "max": 32487,
+          "mean": 7116.738141,
+          "unique": 9,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Speed Actual",
+          "count": 88880,
+          "finite": 88538,
+          "nulls": 342,
+          "zero": 64065,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 1151.25,
+          "p99": 1416.75,
+          "max": 6143.8125,
+          "mean": 238.612801,
+          "unique": 289,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Iq CMD",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 69652,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 74.934936,
+          "p99": 87.424092,
+          "max": 97.13788,
+          "mean": 9.746528,
+          "unique": 195,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Iq Actual",
+          "count": 88880,
+          "finite": 75898,
+          "nulls": 12982,
+          "zero": 38144,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 76.600173,
+          "p99": 88.673027,
+          "max": 368.430182,
+          "mean": 12.179309,
+          "unique": 326,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Vout",
+          "count": 88880,
+          "finite": 88584,
+          "nulls": 296,
+          "zero": 69050,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 858,
+          "p99": 1067,
+          "max": 1198,
+          "mean": 137.028425,
+          "unique": 307,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Vdc Bus",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 1,
+          "min": 0,
+          "p01": 4.548387,
+          "p05": 5.096774,
+          "median": 297.645161,
+          "p95": 307.903226,
+          "p99": 309.225806,
+          "max": 310.032258,
+          "mean": 181.743768,
+          "unique": 233,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "T IGBT",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 0,
+          "min": -35,
+          "p01": -35,
+          "p05": 8.084936,
+          "median": 14.740854,
+          "p95": 42,
+          "p99": 48.181818,
+          "max": 56.06982,
+          "mean": 17.787631,
+          "unique": 224,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "T Motor",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 109,
+          "min": 0,
+          "p01": 9998,
+          "p05": 10048,
+          "median": 10362,
+          "p95": 10542,
+          "p99": 10652,
+          "max": 10737,
+          "mean": 10294.003893,
+          "unique": 169,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Voltage Battery",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 88880,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Voltage TS",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 88880,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Status",
+          "count": 88880,
+          "finite": 88880,
+          "nulls": 0,
+          "zero": 88880,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        }
+      ],
+      "sampling": {
+        "rows": 88880,
+        "start": "2025-10-24T09:15:43",
+        "end": "2025-10-24T19:07:59",
+        "durationSeconds": 35536,
+        "distinctTimestamps": 4321,
+        "duplicateIntervals": 84559,
+        "reverseIntervals": 0,
+        "maxGapSeconds": 13378,
+        "channelsHaveIdenticalExportTimestamps": true,
+        "note": "Tijdspanne is inclusief lange gaten; rijenaantal is geen unieke sensorfrequentie.",
+        "sessions": [
+          {
+            "first": "2025-10-24T09:15:43",
+            "last": "2025-10-24T09:15:54",
+            "observedSeconds": 12
+          },
+          {
+            "first": "2025-10-24T09:27:11",
+            "last": "2025-10-24T09:30:50",
+            "observedSeconds": 211
+          },
+          {
+            "first": "2025-10-24T09:31:06",
+            "last": "2025-10-24T09:41:24",
+            "observedSeconds": 619
+          },
+          {
+            "first": "2025-10-24T13:24:22",
+            "last": "2025-10-24T13:34:51",
+            "observedSeconds": 630
+          },
+          {
+            "first": "2025-10-24T13:42:44",
+            "last": "2025-10-24T13:44:31",
+            "observedSeconds": 108
+          },
+          {
+            "first": "2025-10-24T13:48:06",
+            "last": "2025-10-24T13:56:27",
+            "observedSeconds": 502
+          },
+          {
+            "first": "2025-10-24T14:00:08",
+            "last": "2025-10-24T14:11:59",
+            "observedSeconds": 712
+          },
+          {
+            "first": "2025-10-24T14:12:11",
+            "last": "2025-10-24T14:12:26",
+            "observedSeconds": 16
+          },
+          {
+            "first": "2025-10-24T14:12:40",
+            "last": "2025-10-24T14:15:52",
+            "observedSeconds": 193
+          },
+          {
+            "first": "2025-10-24T16:57:15",
+            "last": "2025-10-24T17:00:40",
+            "observedSeconds": 206
+          },
+          {
+            "first": "2025-10-24T17:02:04",
+            "last": "2025-10-24T17:02:52",
+            "observedSeconds": 49
+          },
+          {
+            "first": "2025-10-24T17:03:53",
+            "last": "2025-10-24T17:06:13",
+            "observedSeconds": 141
+          },
+          {
+            "first": "2025-10-24T17:37:31",
+            "last": "2025-10-24T17:40:25",
+            "observedSeconds": 175
+          },
+          {
+            "first": "2025-10-24T17:44:39",
+            "last": "2025-10-24T17:46:39",
+            "observedSeconds": 121
+          },
+          {
+            "first": "2025-10-24T17:52:42",
+            "last": "2025-10-24T17:55:04",
+            "observedSeconds": 143
+          },
+          {
+            "first": "2025-10-24T18:10:32",
+            "last": "2025-10-24T18:11:42",
+            "observedSeconds": 71
+          },
+          {
+            "first": "2025-10-24T18:13:43",
+            "last": "2025-10-24T18:14:38",
+            "observedSeconds": 47
+          },
+          {
+            "first": "2025-10-24T18:14:55",
+            "last": "2025-10-24T18:16:43",
+            "observedSeconds": 109
+          },
+          {
+            "first": "2025-10-24T18:23:50",
+            "last": "2025-10-24T18:24:49",
+            "observedSeconds": 60
+          },
+          {
+            "first": "2025-10-24T18:51:12",
+            "last": "2025-10-24T18:52:37",
+            "observedSeconds": 86
+          },
+          {
+            "first": "2025-10-24T19:06:10",
+            "last": "2025-10-24T19:07:59",
+            "observedSeconds": 110
+          }
+        ]
+      },
+      "derived": {
+        "rawRows": {
+          "segmentVoltageSum": {
+            "count": 88847,
+            "finite": 88847,
+            "nulls": 0,
+            "zero": 0,
+            "min": 130.96,
+            "p01": 280.56,
+            "p05": 283.85,
+            "median": 293.02,
+            "p95": 294.74,
+            "p99": 296.58,
+            "max": 296.62,
+            "mean": 291.073333,
+            "unique": 1738
+          },
+          "segmentVoltageSumHvConnected": {
+            "count": 52304,
+            "finite": 52304,
+            "nulls": 0,
+            "zero": 0,
+            "min": 275.11,
+            "p01": 280.56,
+            "p05": 282.76,
+            "median": 292.4,
+            "p95": 295.66,
+            "p99": 296.58,
+            "max": 296.62,
+            "mean": 290.592539,
+            "unique": 1648
+          },
+          "vdcMinusSegmentSumHvConnected": {
+            "count": 52304,
+            "finite": 52304,
+            "nulls": 0,
+            "zero": 0,
+            "min": -81.750645,
+            "p01": 8.911613,
+            "p05": 10.121613,
+            "median": 12.447742,
+            "p95": 13.859677,
+            "p99": 16.121613,
+            "max": 20.65129,
+            "mean": 12.039836,
+            "unique": 3598
+          },
+          "segmentTemperatureMean": {
+            "count": 88329,
+            "finite": 88329,
+            "nulls": 0,
+            "zero": 0,
+            "min": 13.254167,
+            "p01": 14.8625,
+            "p05": 15.2125,
+            "median": 17.0375,
+            "p95": 20.883333,
+            "p99": 20.891667,
+            "max": 20.9125,
+            "mean": 17.604752,
+            "unique": 525
+          }
+        },
+        "perObservedSecond": {
+          "segmentVoltageSum": {
+            "count": 4320,
+            "finite": 4320,
+            "nulls": 0,
+            "zero": 0,
+            "min": 130.96,
+            "p01": 280.05,
+            "p05": 283.77,
+            "median": 292.9,
+            "p95": 294.74,
+            "p99": 296.58,
+            "max": 296.62,
+            "mean": 290.991792,
+            "unique": 1061
+          },
+          "segmentVoltageSumHvConnected": {
+            "count": 2475,
+            "finite": 2475,
+            "nulls": 0,
+            "zero": 0,
+            "min": 275.11,
+            "p01": 280.33,
+            "p05": 282.63,
+            "median": 292.32,
+            "p95": 295.58,
+            "p99": 296.58,
+            "max": 296.62,
+            "mean": 290.527333,
+            "unique": 926
+          },
+          "vdcMinusSegmentSumHvConnected": {
+            "count": 2475,
+            "finite": 2475,
+            "nulls": 0,
+            "zero": 0,
+            "min": -81.750645,
+            "p01": 8.732581,
+            "p05": 10.063226,
+            "median": 12.440645,
+            "p95": 13.882258,
+            "p99": 16.148065,
+            "max": 20.40129,
+            "mean": 11.952328,
+            "unique": 1529
+          }
+        },
+        "temperatureReference": {
+          "method": "Per dashboardrij het ongewogen gemiddelde van de 3 aanwezige BMS-segmentgemiddelden; per unieke hele seconde de mediaan van deze rijgemiddelden. Historische referentie = mediaan van de secondewaarden.",
+          "filter": "Alle drie brontemperaturen moeten in dezelfde dashboardrij eindig, niet-null en strikt groter dan 0 °C zijn. Geen bovengrens/thermische veiligheidslimiet toegepast; geen tijd-interpolatie over gaten. Nulls en nulwaarden zijn uitgesloten; dit detecteert niet alle eventuele decoderfouten.",
+          "validSeconds": 4292,
+          "excludedSeconds": 29,
+          "medianC": 17.0375,
+          "p05C": 15.2375,
+          "p95C": 20.883333,
+          "firstCompleteSecond": {
+            "timestamp": "2025-10-24T09:15:47",
+            "segmentMedianTemperaturesC": [
+              20.8875,
+              20.975,
+              20.85
+            ],
+            "meanC": 20.904167
+          },
+          "firstTenCompleteSecondsMedianC": 20.904167
+        }
+      },
+      "compactSeries": {
+        "method": "Eén representatieve waargenomen seconde per 18 exportseconden, plus laatste; geen gatenopvulling. Niet gebruiken voor energie-integratie.",
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "sumBmsSegmentV": null,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 694,
+            "sumBmsSegmentV": 294.74,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 712,
+            "sumBmsSegmentV": 294.74,
+            "meanBmsSegmentTempC": 20.8875,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 730,
+            "sumBmsSegmentV": 294.72,
+            "meanBmsSegmentTempC": 20.8875,
+            "vdcBusRaw": 307.645161
+          },
+          {
+            "elapsedSeconds": 748,
+            "sumBmsSegmentV": 294.7,
+            "meanBmsSegmentTempC": 20.8875,
+            "vdcBusRaw": 308.032258
+          },
+          {
+            "elapsedSeconds": 766,
+            "sumBmsSegmentV": 294.72,
+            "meanBmsSegmentTempC": 20.8875,
+            "vdcBusRaw": 307.096774
+          },
+          {
+            "elapsedSeconds": 784,
+            "sumBmsSegmentV": 294.68,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.645161
+          },
+          {
+            "elapsedSeconds": 802,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 820,
+            "sumBmsSegmentV": 294.59,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 838,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 856,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 20.891667,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 883,
+            "sumBmsSegmentV": 294.68,
+            "meanBmsSegmentTempC": 20.8875,
+            "vdcBusRaw": 307.354839
+          },
+          {
+            "elapsedSeconds": 901,
+            "sumBmsSegmentV": 294.68,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 934,
+            "sumBmsSegmentV": 294.66,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.903226
+          },
+          {
+            "elapsedSeconds": 952,
+            "sumBmsSegmentV": 294.66,
+            "meanBmsSegmentTempC": 20.879167,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 970,
+            "sumBmsSegmentV": 294.68,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.096774
+          },
+          {
+            "elapsedSeconds": 988,
+            "sumBmsSegmentV": 294.53,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 1006,
+            "sumBmsSegmentV": 294.52,
+            "meanBmsSegmentTempC": 20.875,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 1024,
+            "sumBmsSegmentV": 294.47,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 1042,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 307.774194
+          },
+          {
+            "elapsedSeconds": 1060,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 158.225806
+          },
+          {
+            "elapsedSeconds": 1078,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.875,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 1096,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 1114,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.883333,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 1132,
+            "sumBmsSegmentV": 294.62,
+            "meanBmsSegmentTempC": 20.875,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1150,
+            "sumBmsSegmentV": 294.62,
+            "meanBmsSegmentTempC": 20.875,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 1168,
+            "sumBmsSegmentV": 294.61,
+            "meanBmsSegmentTempC": 20.870833,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 1186,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.870833,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1204,
+            "sumBmsSegmentV": 294.62,
+            "meanBmsSegmentTempC": 20.870833,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 1222,
+            "sumBmsSegmentV": 294.61,
+            "meanBmsSegmentTempC": 20.870833,
+            "vdcBusRaw": 6.83871
+          },
+          {
+            "elapsedSeconds": 1240,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.866667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1258,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.866667,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 1276,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.866667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1294,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.8625,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 1312,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.8625,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 1330,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.858333,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 1348,
+            "sumBmsSegmentV": 294.61,
+            "meanBmsSegmentTempC": 20.854167,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1366,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 1384,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.858333,
+            "vdcBusRaw": 7.354839
+          },
+          {
+            "elapsedSeconds": 1402,
+            "sumBmsSegmentV": 294.62,
+            "meanBmsSegmentTempC": 20.858333,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 1420,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 1438,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 6.677419
+          },
+          {
+            "elapsedSeconds": 1456,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 6.677419
+          },
+          {
+            "elapsedSeconds": 1474,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 1492,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 6.419355
+          },
+          {
+            "elapsedSeconds": 1510,
+            "sumBmsSegmentV": 294.62,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 1528,
+            "sumBmsSegmentV": 294.6,
+            "meanBmsSegmentTempC": 20.845833,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 14923,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 18.316667,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 14941,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 14959,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 308.290323
+          },
+          {
+            "elapsedSeconds": 14977,
+            "sumBmsSegmentV": 294.66,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.774194
+          },
+          {
+            "elapsedSeconds": 14995,
+            "sumBmsSegmentV": 294.11,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 15013,
+            "sumBmsSegmentV": 294.43,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.354839
+          },
+          {
+            "elapsedSeconds": 15031,
+            "sumBmsSegmentV": 294.52,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 15049,
+            "sumBmsSegmentV": 293.83,
+            "meanBmsSegmentTempC": 17.016667,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 15067,
+            "sumBmsSegmentV": 294.28,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 15085,
+            "sumBmsSegmentV": 293.11,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 306.032258
+          },
+          {
+            "elapsedSeconds": 15103,
+            "sumBmsSegmentV": 293.18,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 15121,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 17.058333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 15139,
+            "sumBmsSegmentV": 294.16,
+            "meanBmsSegmentTempC": 17.058333,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 15157,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 15175,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 15193,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 15211,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.033333,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 15229,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.033333,
+            "vdcBusRaw": 307.354839
+          },
+          {
+            "elapsedSeconds": 15247,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.033333,
+            "vdcBusRaw": 33.451613
+          },
+          {
+            "elapsedSeconds": 15265,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 15283,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 4.419355
+          },
+          {
+            "elapsedSeconds": 15301,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.004167,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 15319,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.995833,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 15337,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 15355,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 15373,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 54.354839
+          },
+          {
+            "elapsedSeconds": 15391,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.983333,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 15409,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.975,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 15427,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.9625,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 15445,
+            "sumBmsSegmentV": 294.2,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 15463,
+            "sumBmsSegmentV": 293.46,
+            "meanBmsSegmentTempC": 16.945833,
+            "vdcBusRaw": 304.419355
+          },
+          {
+            "elapsedSeconds": 15481,
+            "sumBmsSegmentV": 294.13,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 15499,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 15517,
+            "sumBmsSegmentV": 293.84,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 15535,
+            "sumBmsSegmentV": 294.09,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 16025,
+            "sumBmsSegmentV": 294.09,
+            "meanBmsSegmentTempC": 16.808333,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 16043,
+            "sumBmsSegmentV": 293.93,
+            "meanBmsSegmentTempC": 16.8,
+            "vdcBusRaw": 306.16129
+          },
+          {
+            "elapsedSeconds": 16061,
+            "sumBmsSegmentV": 292.89,
+            "meanBmsSegmentTempC": 16.8125,
+            "vdcBusRaw": 302.83871
+          },
+          {
+            "elapsedSeconds": 16079,
+            "sumBmsSegmentV": 293.55,
+            "meanBmsSegmentTempC": 16.820833,
+            "vdcBusRaw": 306.16129
+          },
+          {
+            "elapsedSeconds": 16097,
+            "sumBmsSegmentV": 292.4,
+            "meanBmsSegmentTempC": 16.816667,
+            "vdcBusRaw": 304.16129
+          },
+          {
+            "elapsedSeconds": 16115,
+            "sumBmsSegmentV": 292.88,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 303.903226
+          },
+          {
+            "elapsedSeconds": 16347,
+            "sumBmsSegmentV": 293.46,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 16365,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 16383,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 16401,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 16419,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 16437,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.829167,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 16455,
+            "sumBmsSegmentV": 293.79,
+            "meanBmsSegmentTempC": 16.808333,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 16473,
+            "sumBmsSegmentV": 291.98,
+            "meanBmsSegmentTempC": 16.8125,
+            "vdcBusRaw": 302.83871
+          },
+          {
+            "elapsedSeconds": 16491,
+            "sumBmsSegmentV": 292.04,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 16509,
+            "sumBmsSegmentV": 293.34,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 14.806452
+          },
+          {
+            "elapsedSeconds": 16527,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 16545,
+            "sumBmsSegmentV": 293.42,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 16563,
+            "sumBmsSegmentV": 293.42,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 16581,
+            "sumBmsSegmentV": 293.43,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 304.967742
+          },
+          {
+            "elapsedSeconds": 16599,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 305.645161
+          },
+          {
+            "elapsedSeconds": 16617,
+            "sumBmsSegmentV": 293.45,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 16635,
+            "sumBmsSegmentV": 290.87,
+            "meanBmsSegmentTempC": 16.858333,
+            "vdcBusRaw": 304.16129
+          },
+          {
+            "elapsedSeconds": 16653,
+            "sumBmsSegmentV": 292.84,
+            "meanBmsSegmentTempC": 16.883333,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 16671,
+            "sumBmsSegmentV": 293.15,
+            "meanBmsSegmentTempC": 16.8875,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 16689,
+            "sumBmsSegmentV": 293.17,
+            "meanBmsSegmentTempC": 16.891667,
+            "vdcBusRaw": 114.032258
+          },
+          {
+            "elapsedSeconds": 16707,
+            "sumBmsSegmentV": 293.19,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 16725,
+            "sumBmsSegmentV": 293.2,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 6.419355
+          },
+          {
+            "elapsedSeconds": 16743,
+            "sumBmsSegmentV": 293.21,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 16761,
+            "sumBmsSegmentV": 293.21,
+            "meanBmsSegmentTempC": 16.891667,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 16779,
+            "sumBmsSegmentV": 293.25,
+            "meanBmsSegmentTempC": 16.8875,
+            "vdcBusRaw": 305.354839
+          },
+          {
+            "elapsedSeconds": 16797,
+            "sumBmsSegmentV": 291.55,
+            "meanBmsSegmentTempC": 16.9125,
+            "vdcBusRaw": 301.516129
+          },
+          {
+            "elapsedSeconds": 16815,
+            "sumBmsSegmentV": 290.65,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 300.322581
+          },
+          {
+            "elapsedSeconds": 16833,
+            "sumBmsSegmentV": 292.42,
+            "meanBmsSegmentTempC": 17.016667,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 17071,
+            "sumBmsSegmentV": 292.86,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 17089,
+            "sumBmsSegmentV": 292.75,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 17107,
+            "sumBmsSegmentV": 290.63,
+            "meanBmsSegmentTempC": 17.0625,
+            "vdcBusRaw": 302.16129
+          },
+          {
+            "elapsedSeconds": 17125,
+            "sumBmsSegmentV": 292.33,
+            "meanBmsSegmentTempC": 17.075,
+            "vdcBusRaw": 26.387097
+          },
+          {
+            "elapsedSeconds": 17143,
+            "sumBmsSegmentV": 292.47,
+            "meanBmsSegmentTempC": 17.083333,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 17161,
+            "sumBmsSegmentV": 292.52,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 17179,
+            "sumBmsSegmentV": 292.62,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 17197,
+            "sumBmsSegmentV": 292.65,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 17215,
+            "sumBmsSegmentV": 292.68,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 17233,
+            "sumBmsSegmentV": 292.69,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 17251,
+            "sumBmsSegmentV": 292.7,
+            "meanBmsSegmentTempC": 17.079167,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 17269,
+            "sumBmsSegmentV": 292.4,
+            "meanBmsSegmentTempC": 17.0625,
+            "vdcBusRaw": 304.16129
+          },
+          {
+            "elapsedSeconds": 17287,
+            "sumBmsSegmentV": 290.24,
+            "meanBmsSegmentTempC": 17.1125,
+            "vdcBusRaw": 300.16129
+          },
+          {
+            "elapsedSeconds": 17305,
+            "sumBmsSegmentV": 291.98,
+            "meanBmsSegmentTempC": 17.129167,
+            "vdcBusRaw": 303.774194
+          },
+          {
+            "elapsedSeconds": 17323,
+            "sumBmsSegmentV": 292.2,
+            "meanBmsSegmentTempC": 17.129167,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 17341,
+            "sumBmsSegmentV": 292.24,
+            "meanBmsSegmentTempC": 17.141667,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 17359,
+            "sumBmsSegmentV": 292.26,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 6.677419
+          },
+          {
+            "elapsedSeconds": 17377,
+            "sumBmsSegmentV": 292.29,
+            "meanBmsSegmentTempC": 17.141667,
+            "vdcBusRaw": 304.709677
+          },
+          {
+            "elapsedSeconds": 17395,
+            "sumBmsSegmentV": 290.52,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 301.516129
+          },
+          {
+            "elapsedSeconds": 17413,
+            "sumBmsSegmentV": 291.12,
+            "meanBmsSegmentTempC": 17.170833,
+            "vdcBusRaw": 303.516129
+          },
+          {
+            "elapsedSeconds": 17431,
+            "sumBmsSegmentV": 291.95,
+            "meanBmsSegmentTempC": 17.183333,
+            "vdcBusRaw": 6.83871
+          },
+          {
+            "elapsedSeconds": 17449,
+            "sumBmsSegmentV": 292.03,
+            "meanBmsSegmentTempC": 17.179167,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 17467,
+            "sumBmsSegmentV": 292.07,
+            "meanBmsSegmentTempC": 17.183333,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 17485,
+            "sumBmsSegmentV": 292.08,
+            "meanBmsSegmentTempC": 17.183333,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 17503,
+            "sumBmsSegmentV": 292.09,
+            "meanBmsSegmentTempC": 17.175,
+            "vdcBusRaw": 305.096774
+          },
+          {
+            "elapsedSeconds": 17521,
+            "sumBmsSegmentV": 288.13,
+            "meanBmsSegmentTempC": 17.183333,
+            "vdcBusRaw": 298.967742
+          },
+          {
+            "elapsedSeconds": 17539,
+            "sumBmsSegmentV": 287.4,
+            "meanBmsSegmentTempC": 17.266667,
+            "vdcBusRaw": 298.451613
+          },
+          {
+            "elapsedSeconds": 17557,
+            "sumBmsSegmentV": 285.97,
+            "meanBmsSegmentTempC": 17.433333,
+            "vdcBusRaw": 296.709677
+          },
+          {
+            "elapsedSeconds": 17575,
+            "sumBmsSegmentV": 284.33,
+            "meanBmsSegmentTempC": 17.291667,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 17593,
+            "sumBmsSegmentV": 285.17,
+            "meanBmsSegmentTempC": 17.683333,
+            "vdcBusRaw": 294.451613
+          },
+          {
+            "elapsedSeconds": 17611,
+            "sumBmsSegmentV": 287.81,
+            "meanBmsSegmentTempC": 17.695833,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 17629,
+            "sumBmsSegmentV": 288.19,
+            "meanBmsSegmentTempC": 17.720833,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 17647,
+            "sumBmsSegmentV": 288.32,
+            "meanBmsSegmentTempC": 17.733333,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 17665,
+            "sumBmsSegmentV": 288.32,
+            "meanBmsSegmentTempC": 17.745833,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 17683,
+            "sumBmsSegmentV": 288.36,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 17701,
+            "sumBmsSegmentV": 288.41,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 17719,
+            "sumBmsSegmentV": 288.44,
+            "meanBmsSegmentTempC": 17.770833,
+            "vdcBusRaw": 4.548387
+          },
+          {
+            "elapsedSeconds": 17737,
+            "sumBmsSegmentV": 288.46,
+            "meanBmsSegmentTempC": 17.766667,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 17755,
+            "sumBmsSegmentV": 288.49,
+            "meanBmsSegmentTempC": 17.770833,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 17773,
+            "sumBmsSegmentV": 288.49,
+            "meanBmsSegmentTempC": 17.775,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 17802,
+            "sumBmsSegmentV": 288.52,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 17833,
+            "sumBmsSegmentV": 288.54,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 17851,
+            "sumBmsSegmentV": 288.58,
+            "meanBmsSegmentTempC": 17.758333,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 17869,
+            "sumBmsSegmentV": 288.56,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 300.451613
+          },
+          {
+            "elapsedSeconds": 17887,
+            "sumBmsSegmentV": 288.58,
+            "meanBmsSegmentTempC": 17.75,
+            "vdcBusRaw": 299.903226
+          },
+          {
+            "elapsedSeconds": 17905,
+            "sumBmsSegmentV": 286.5,
+            "meanBmsSegmentTempC": 17.758333,
+            "vdcBusRaw": 295.774194
+          },
+          {
+            "elapsedSeconds": 17923,
+            "sumBmsSegmentV": 282.87,
+            "meanBmsSegmentTempC": 17.854167,
+            "vdcBusRaw": 293.903226
+          },
+          {
+            "elapsedSeconds": 17941,
+            "sumBmsSegmentV": 281.69,
+            "meanBmsSegmentTempC": 17.883333,
+            "vdcBusRaw": 292.451613
+          },
+          {
+            "elapsedSeconds": 17959,
+            "sumBmsSegmentV": 279.57,
+            "meanBmsSegmentTempC": 17.991667,
+            "vdcBusRaw": 296.451613
+          },
+          {
+            "elapsedSeconds": 17977,
+            "sumBmsSegmentV": 282.86,
+            "meanBmsSegmentTempC": 18.004167,
+            "vdcBusRaw": 295.387097
+          },
+          {
+            "elapsedSeconds": 17995,
+            "sumBmsSegmentV": 285.02,
+            "meanBmsSegmentTempC": 17.958333,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 27695,
+            "sumBmsSegmentV": 289.14,
+            "meanBmsSegmentTempC": 17.933333,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 27713,
+            "sumBmsSegmentV": 296.58,
+            "meanBmsSegmentTempC": 15.129167,
+            "vdcBusRaw": 309.612903
+          },
+          {
+            "elapsedSeconds": 27731,
+            "sumBmsSegmentV": 296.62,
+            "meanBmsSegmentTempC": 15.1375,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 27749,
+            "sumBmsSegmentV": 296.48,
+            "meanBmsSegmentTempC": 15.1375,
+            "vdcBusRaw": 309.354839
+          },
+          {
+            "elapsedSeconds": 27767,
+            "sumBmsSegmentV": 296.56,
+            "meanBmsSegmentTempC": 15.133333,
+            "vdcBusRaw": 309.225806
+          },
+          {
+            "elapsedSeconds": 27785,
+            "sumBmsSegmentV": 296.56,
+            "meanBmsSegmentTempC": 15.125,
+            "vdcBusRaw": 309.225806
+          },
+          {
+            "elapsedSeconds": 27803,
+            "sumBmsSegmentV": 296.56,
+            "meanBmsSegmentTempC": 15.129167,
+            "vdcBusRaw": 308.83871
+          },
+          {
+            "elapsedSeconds": 27821,
+            "sumBmsSegmentV": 288.49,
+            "meanBmsSegmentTempC": 15.129167,
+            "vdcBusRaw": 306.16129
+          },
+          {
+            "elapsedSeconds": 27839,
+            "sumBmsSegmentV": 293.82,
+            "meanBmsSegmentTempC": 13.341667,
+            "vdcBusRaw": 307.903226
+          },
+          {
+            "elapsedSeconds": 27857,
+            "sumBmsSegmentV": 293.67,
+            "meanBmsSegmentTempC": 15.195833,
+            "vdcBusRaw": 305.225806
+          },
+          {
+            "elapsedSeconds": 27875,
+            "sumBmsSegmentV": 295.34,
+            "meanBmsSegmentTempC": 15.2375,
+            "vdcBusRaw": 308.16129
+          },
+          {
+            "elapsedSeconds": 27893,
+            "sumBmsSegmentV": 295.61,
+            "meanBmsSegmentTempC": 15.241667,
+            "vdcBusRaw": 4.548387
+          },
+          {
+            "elapsedSeconds": 27994,
+            "sumBmsSegmentV": 295.76,
+            "meanBmsSegmentTempC": 15.270833,
+            "vdcBusRaw": 308.290323
+          },
+          {
+            "elapsedSeconds": 28012,
+            "sumBmsSegmentV": 295.77,
+            "meanBmsSegmentTempC": 15.275,
+            "vdcBusRaw": 308.419355
+          },
+          {
+            "elapsedSeconds": 28090,
+            "sumBmsSegmentV": 291.97,
+            "meanBmsSegmentTempC": 15.308333,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 28108,
+            "sumBmsSegmentV": 287.61,
+            "meanBmsSegmentTempC": 15.8875,
+            "vdcBusRaw": 299.387097
+          },
+          {
+            "elapsedSeconds": 28126,
+            "sumBmsSegmentV": 289.56,
+            "meanBmsSegmentTempC": 16.091667,
+            "vdcBusRaw": 301.774194
+          },
+          {
+            "elapsedSeconds": 28144,
+            "sumBmsSegmentV": 289.69,
+            "meanBmsSegmentTempC": 16.3,
+            "vdcBusRaw": 301.774194
+          },
+          {
+            "elapsedSeconds": 28162,
+            "sumBmsSegmentV": 286.23,
+            "meanBmsSegmentTempC": 16.508333,
+            "vdcBusRaw": 297.096774
+          },
+          {
+            "elapsedSeconds": 28180,
+            "sumBmsSegmentV": 287.55,
+            "meanBmsSegmentTempC": 16.691667,
+            "vdcBusRaw": 301.774194
+          },
+          {
+            "elapsedSeconds": 28198,
+            "sumBmsSegmentV": 285.64,
+            "meanBmsSegmentTempC": 16.925,
+            "vdcBusRaw": 296.580645
+          },
+          {
+            "elapsedSeconds": 28216,
+            "sumBmsSegmentV": 282.78,
+            "meanBmsSegmentTempC": 16.958333,
+            "vdcBusRaw": 295.129032
+          },
+          {
+            "elapsedSeconds": 30111,
+            "sumBmsSegmentV": 288.19,
+            "meanBmsSegmentTempC": 17.166667,
+            "vdcBusRaw": 302.032258
+          },
+          {
+            "elapsedSeconds": 30129,
+            "sumBmsSegmentV": 289.05,
+            "meanBmsSegmentTempC": 17.170833,
+            "vdcBusRaw": 301.225806
+          },
+          {
+            "elapsedSeconds": 30147,
+            "sumBmsSegmentV": 289.02,
+            "meanBmsSegmentTempC": 17.1625,
+            "vdcBusRaw": 301.096774
+          },
+          {
+            "elapsedSeconds": 30165,
+            "sumBmsSegmentV": 288.46,
+            "meanBmsSegmentTempC": 14.966667,
+            "vdcBusRaw": 300.709677
+          },
+          {
+            "elapsedSeconds": 30183,
+            "sumBmsSegmentV": 288.06,
+            "meanBmsSegmentTempC": 17.154167,
+            "vdcBusRaw": 299.774194
+          },
+          {
+            "elapsedSeconds": 30201,
+            "sumBmsSegmentV": 288.98,
+            "meanBmsSegmentTempC": 17.154167,
+            "vdcBusRaw": 24.387097
+          },
+          {
+            "elapsedSeconds": 30219,
+            "sumBmsSegmentV": 289.03,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 30237,
+            "sumBmsSegmentV": 289.13,
+            "meanBmsSegmentTempC": 17.116667,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 30255,
+            "sumBmsSegmentV": 289.15,
+            "meanBmsSegmentTempC": 17.1125,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 30273,
+            "sumBmsSegmentV": 289.16,
+            "meanBmsSegmentTempC": 17.108333,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 30544,
+            "sumBmsSegmentV": 289.19,
+            "meanBmsSegmentTempC": 17.004167,
+            "vdcBusRaw": 6.967742
+          },
+          {
+            "elapsedSeconds": 30562,
+            "sumBmsSegmentV": 289.19,
+            "meanBmsSegmentTempC": 17.004167,
+            "vdcBusRaw": 300.967742
+          },
+          {
+            "elapsedSeconds": 30580,
+            "sumBmsSegmentV": 286.51,
+            "meanBmsSegmentTempC": 17.204167,
+            "vdcBusRaw": 299.645161
+          },
+          {
+            "elapsedSeconds": 30598,
+            "sumBmsSegmentV": 284.7,
+            "meanBmsSegmentTempC": 14.816667,
+            "vdcBusRaw": 297.774194
+          },
+          {
+            "elapsedSeconds": 30616,
+            "sumBmsSegmentV": 286.01,
+            "meanBmsSegmentTempC": 17.025,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 30634,
+            "sumBmsSegmentV": 285.44,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 295.645161
+          },
+          {
+            "elapsedSeconds": 30652,
+            "sumBmsSegmentV": 286.97,
+            "meanBmsSegmentTempC": 17.066667,
+            "vdcBusRaw": 33.709677
+          },
+          {
+            "elapsedSeconds": 31032,
+            "sumBmsSegmentV": 287.65,
+            "meanBmsSegmentTempC": 16.929167,
+            "vdcBusRaw": 300.451613
+          },
+          {
+            "elapsedSeconds": 31050,
+            "sumBmsSegmentV": 287.65,
+            "meanBmsSegmentTempC": 16.920833,
+            "vdcBusRaw": 300.16129
+          },
+          {
+            "elapsedSeconds": 31068,
+            "sumBmsSegmentV": 284.08,
+            "meanBmsSegmentTempC": 16.929167,
+            "vdcBusRaw": 297.258065
+          },
+          {
+            "elapsedSeconds": 31086,
+            "sumBmsSegmentV": 283.67,
+            "meanBmsSegmentTempC": 16.9625,
+            "vdcBusRaw": 296.967742
+          },
+          {
+            "elapsedSeconds": 31104,
+            "sumBmsSegmentV": 282.25,
+            "meanBmsSegmentTempC": 16.983333,
+            "vdcBusRaw": 294.709677
+          },
+          {
+            "elapsedSeconds": 31122,
+            "sumBmsSegmentV": 281.71,
+            "meanBmsSegmentTempC": 16.983333,
+            "vdcBusRaw": 292.193548
+          },
+          {
+            "elapsedSeconds": 31140,
+            "sumBmsSegmentV": 284.6,
+            "meanBmsSegmentTempC": 17.008333,
+            "vdcBusRaw": 297.258065
+          },
+          {
+            "elapsedSeconds": 31158,
+            "sumBmsSegmentV": 285.41,
+            "meanBmsSegmentTempC": 16.945833,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 32103,
+            "sumBmsSegmentV": 286.34,
+            "meanBmsSegmentTempC": 16.625,
+            "vdcBusRaw": 298.580645
+          },
+          {
+            "elapsedSeconds": 32121,
+            "sumBmsSegmentV": 286.34,
+            "meanBmsSegmentTempC": 16.633333,
+            "vdcBusRaw": 297.645161
+          },
+          {
+            "elapsedSeconds": 32139,
+            "sumBmsSegmentV": 285.6,
+            "meanBmsSegmentTempC": 16.629167,
+            "vdcBusRaw": 297.387097
+          },
+          {
+            "elapsedSeconds": 32157,
+            "sumBmsSegmentV": 285.46,
+            "meanBmsSegmentTempC": 16.6,
+            "vdcBusRaw": 298.032258
+          },
+          {
+            "elapsedSeconds": 32295,
+            "sumBmsSegmentV": 286.11,
+            "meanBmsSegmentTempC": 16.554167,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 32313,
+            "sumBmsSegmentV": 286.09,
+            "meanBmsSegmentTempC": 16.558333,
+            "vdcBusRaw": 295.387097
+          },
+          {
+            "elapsedSeconds": 32356,
+            "sumBmsSegmentV": 286.11,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 32374,
+            "sumBmsSegmentV": 286.13,
+            "meanBmsSegmentTempC": 16.520833,
+            "vdcBusRaw": 298.83871
+          },
+          {
+            "elapsedSeconds": 32392,
+            "sumBmsSegmentV": 285.99,
+            "meanBmsSegmentTempC": 16.525,
+            "vdcBusRaw": 298.451613
+          },
+          {
+            "elapsedSeconds": 32410,
+            "sumBmsSegmentV": 286.12,
+            "meanBmsSegmentTempC": 16.508333,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 32428,
+            "sumBmsSegmentV": 286.13,
+            "meanBmsSegmentTempC": 16.504167,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 32446,
+            "sumBmsSegmentV": 286.13,
+            "meanBmsSegmentTempC": 16.504167,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 32890,
+            "sumBmsSegmentV": 286.17,
+            "meanBmsSegmentTempC": 16.458333,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 32908,
+            "sumBmsSegmentV": 286.15,
+            "meanBmsSegmentTempC": 16.345833,
+            "vdcBusRaw": 298.16129
+          },
+          {
+            "elapsedSeconds": 32926,
+            "sumBmsSegmentV": 286.15,
+            "meanBmsSegmentTempC": 16.345833,
+            "vdcBusRaw": 298.032258
+          },
+          {
+            "elapsedSeconds": 32944,
+            "sumBmsSegmentV": 286.16,
+            "meanBmsSegmentTempC": 16.345833,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 34544,
+            "sumBmsSegmentV": 286.19,
+            "meanBmsSegmentTempC": 15.7875,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 34562,
+            "sumBmsSegmentV": 286.2,
+            "meanBmsSegmentTempC": 15.7875,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 34580,
+            "sumBmsSegmentV": 282.79,
+            "meanBmsSegmentTempC": 15.791667,
+            "vdcBusRaw": 294.451613
+          },
+          {
+            "elapsedSeconds": 34598,
+            "sumBmsSegmentV": 281.58,
+            "meanBmsSegmentTempC": 15.795833,
+            "vdcBusRaw": 294.967742
+          },
+          {
+            "elapsedSeconds": 35428,
+            "sumBmsSegmentV": 284.4,
+            "meanBmsSegmentTempC": 15.741667,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 35446,
+            "sumBmsSegmentV": 285.57,
+            "meanBmsSegmentTempC": 13.5875,
+            "vdcBusRaw": 297.774194
+          },
+          {
+            "elapsedSeconds": 35464,
+            "sumBmsSegmentV": 285.56,
+            "meanBmsSegmentTempC": 15.5125,
+            "vdcBusRaw": 298.451613
+          },
+          {
+            "elapsedSeconds": 35482,
+            "sumBmsSegmentV": 285.57,
+            "meanBmsSegmentTempC": 15.516667,
+            "vdcBusRaw": 297.516129
+          },
+          {
+            "elapsedSeconds": 35500,
+            "sumBmsSegmentV": 285.58,
+            "meanBmsSegmentTempC": 15.5,
+            "vdcBusRaw": 298.16129
+          },
+          {
+            "elapsedSeconds": 35518,
+            "sumBmsSegmentV": 281.82,
+            "meanBmsSegmentTempC": 15.5,
+            "vdcBusRaw": 292.967742
+          },
+          {
+            "elapsedSeconds": 35536,
+            "sumBmsSegmentV": 284.09,
+            "meanBmsSegmentTempC": 15.570833,
+            "vdcBusRaw": 295.903226
+          }
+        ]
+      }
+    },
+    {
+      "filename": "LORA_dashboard_first_tests.html",
+      "sourceYearLabel": "vorig jaar (door gebruiker)",
+      "rawDateRange": {
+        "start": "2025-10-24T13:24:22",
+        "end": "2025-10-24T14:15:52",
+        "timezone": "niet aangegeven"
+      },
+      "plotTitle": "LORA Data Dashboard",
+      "channels": [
+        {
+          "name": "APPS",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 34044,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 23876,
+          "p99": 28980,
+          "max": 54724,
+          "mean": 3769.644225,
+          "unique": 396,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Braking",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 36730,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 170,
+          "mean": 0.201018,
+          "unique": 5,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "State",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 1,
+          "min": 0,
+          "p01": 1,
+          "p05": 1,
+          "median": 7,
+          "p95": 8,
+          "p99": 8,
+          "max": 8,
+          "mean": 4.722092,
+          "unique": 7,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "TSCurrent",
+          "count": 44011,
+          "finite": 0,
+          "nulls": 44011,
+          "zero": 0,
+          "min": null,
+          "p01": null,
+          "p05": null,
+          "median": null,
+          "p95": null,
+          "p99": null,
+          "max": null,
+          "mean": null,
+          "unique": 0,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "AMSTemp",
+          "count": 44011,
+          "finite": 43922,
+          "nulls": 89,
+          "zero": 0,
+          "min": 547,
+          "p01": 576,
+          "p05": 645,
+          "median": 904,
+          "p95": 937,
+          "p99": 957,
+          "max": 966,
+          "mean": 858.419653,
+          "unique": 75,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 1 Pack V",
+          "count": 44011,
+          "finite": 44006,
+          "nulls": 5,
+          "zero": 0,
+          "min": 32.88,
+          "p01": 93.87,
+          "p05": 95.23,
+          "median": 97.92,
+          "p95": 98.3,
+          "p99": 98.52,
+          "max": 98.54,
+          "mean": 97.462787,
+          "unique": 325,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 2 Pack V",
+          "count": 44011,
+          "finite": 43994,
+          "nulls": 17,
+          "zero": 0,
+          "min": 32.64,
+          "p01": 93.51,
+          "p05": 94.42,
+          "median": 97.28,
+          "p95": 97.86,
+          "p99": 97.96,
+          "max": 97.96,
+          "mean": 96.751829,
+          "unique": 366,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 3 Pack V",
+          "count": 44011,
+          "finite": 43946,
+          "nulls": 65,
+          "zero": 0,
+          "min": 32.72,
+          "p01": 93.64,
+          "p05": 94.99,
+          "median": 97.87,
+          "p95": 98.16,
+          "p99": 98.16,
+          "max": 98.18,
+          "mean": 97.322242,
+          "unique": 327,
+          "unit": "V",
+          "unitEvidence": "yaxis3: Voltage [V]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 1 Avg °C",
+          "count": 44011,
+          "finite": 43958,
+          "nulls": 53,
+          "zero": 0,
+          "min": 10.475,
+          "p01": 16.825,
+          "p05": 16.85,
+          "median": 17.05,
+          "p95": 17.6125,
+          "p99": 17.8,
+          "max": 20.75,
+          "mean": 17.101757,
+          "unique": 69,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 2 Avg °C",
+          "count": 44011,
+          "finite": 43757,
+          "nulls": 254,
+          "zero": 0,
+          "min": 10.4,
+          "p01": 16.8,
+          "p05": 16.8125,
+          "median": 17.05,
+          "p95": 18.1,
+          "p99": 18.3375,
+          "max": 18.3375,
+          "mean": 17.180225,
+          "unique": 84,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Segment 3 Avg °C",
+          "count": 44011,
+          "finite": 43805,
+          "nulls": 206,
+          "zero": 0,
+          "min": 10.3,
+          "p01": 16.7625,
+          "p05": 16.7875,
+          "median": 16.9875,
+          "p95": 17.6375,
+          "p99": 17.8125,
+          "max": 17.8875,
+          "mean": 17.070022,
+          "unique": 69,
+          "unit": "°C",
+          "unitEvidence": "yaxis4: Temperature [°C]",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Speed CMD",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 35862,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 32439,
+          "p99": 32439,
+          "max": 32487,
+          "mean": 5954.040467,
+          "unique": 6,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Speed Actual",
+          "count": 44011,
+          "finite": 44006,
+          "nulls": 5,
+          "zero": 33041,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 938.25,
+          "p99": 1143.75,
+          "max": 1278.375,
+          "mean": 159.314701,
+          "unique": 175,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Iq CMD",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 35961,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 72.0208,
+          "p99": 88.256702,
+          "max": 97.13788,
+          "mean": 10.210414,
+          "unique": 120,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "command-or-state",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Iq Actual",
+          "count": 44011,
+          "finite": 36615,
+          "nulls": 7396,
+          "zero": 19646,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 83.261058,
+          "p99": 89.644406,
+          "max": 99.080659,
+          "mean": 12.836154,
+          "unique": 173,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Vout",
+          "count": 44011,
+          "finite": 43984,
+          "nulls": 27,
+          "zero": 35097,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 773,
+          "p99": 965,
+          "max": 1162,
+          "mean": 117.59458,
+          "unique": 153,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Vdc Bus",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 20,
+          "min": 0,
+          "p01": 4.548387,
+          "p05": 4.967742,
+          "median": 297.387097,
+          "p95": 307.225806,
+          "p99": 307.774194,
+          "max": 308.290323,
+          "mean": 172.196762,
+          "unique": 160,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "T IGBT",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 0,
+          "min": -35,
+          "p01": -35,
+          "p05": 9.150641,
+          "median": 17.521802,
+          "p95": 42,
+          "p99": 56.06982,
+          "max": 56.06982,
+          "mean": 18.320239,
+          "unique": 117,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "T Motor",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 1293,
+          "min": 0,
+          "p01": 0,
+          "p05": 10041,
+          "median": 10139,
+          "p95": 10462,
+          "p99": 10574,
+          "max": 10606,
+          "mean": 9892.501943,
+          "unique": 90,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": true,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Voltage Battery",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 44011,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Voltage TS",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 44011,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        },
+        {
+          "name": "Status",
+          "count": 44011,
+          "finite": 44011,
+          "nulls": 0,
+          "zero": 44011,
+          "min": 0,
+          "p01": 0,
+          "p05": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "mean": 0,
+          "unique": 1,
+          "unit": null,
+          "unitEvidence": "geen expliciete eenheid in HTML",
+          "kind": "observed-channel",
+          "hasNonzeroObservedData": false,
+          "usableForAutomaticSimInput": false
+        }
+      ],
+      "sampling": {
+        "rows": 44011,
+        "start": "2025-10-24T13:24:22",
+        "end": "2025-10-24T14:15:52",
+        "durationSeconds": 3090,
+        "distinctTimestamps": 2161,
+        "duplicateIntervals": 41850,
+        "reverseIntervals": 0,
+        "maxGapSeconds": 473,
+        "channelsHaveIdenticalExportTimestamps": true,
+        "note": "Tijdspanne is inclusief lange gaten; rijenaantal is geen unieke sensorfrequentie.",
+        "sessions": [
+          {
+            "first": "2025-10-24T13:24:22",
+            "last": "2025-10-24T13:34:51",
+            "observedSeconds": 630
+          },
+          {
+            "first": "2025-10-24T13:42:44",
+            "last": "2025-10-24T13:44:31",
+            "observedSeconds": 108
+          },
+          {
+            "first": "2025-10-24T13:48:06",
+            "last": "2025-10-24T13:56:27",
+            "observedSeconds": 502
+          },
+          {
+            "first": "2025-10-24T14:00:08",
+            "last": "2025-10-24T14:11:59",
+            "observedSeconds": 712
+          },
+          {
+            "first": "2025-10-24T14:12:11",
+            "last": "2025-10-24T14:12:26",
+            "observedSeconds": 16
+          },
+          {
+            "first": "2025-10-24T14:12:40",
+            "last": "2025-10-24T14:15:52",
+            "observedSeconds": 193
+          }
+        ]
+      },
+      "derived": {
+        "rawRows": {
+          "segmentVoltageSum": {
+            "count": 43946,
+            "finite": 43946,
+            "nulls": 0,
+            "zero": 0,
+            "min": 163.64,
+            "p01": 280.49,
+            "p05": 284.6,
+            "median": 292.96,
+            "p95": 294.29,
+            "p99": 294.64,
+            "max": 294.68,
+            "mean": 291.64372,
+            "unique": 1056
+          },
+          "segmentVoltageSumHvConnected": {
+            "count": 24293,
+            "finite": 24293,
+            "nulls": 0,
+            "zero": 0,
+            "min": 275.11,
+            "p01": 280.71,
+            "p05": 283.57,
+            "median": 293.12,
+            "p95": 294.64,
+            "p99": 294.66,
+            "max": 294.68,
+            "mean": 291.750528,
+            "unique": 937
+          },
+          "vdcMinusSegmentSumHvConnected": {
+            "count": 24293,
+            "finite": 24293,
+            "nulls": 0,
+            "zero": 0,
+            "min": -81.750645,
+            "p01": 8.341613,
+            "p05": 9.994516,
+            "median": 12.365806,
+            "p95": 13.592258,
+            "p99": 15.301613,
+            "max": 18.406129,
+            "mean": 11.574188,
+            "unique": 1922
+          },
+          "segmentTemperatureMean": {
+            "count": 43589,
+            "finite": 43589,
+            "nulls": 0,
+            "zero": 0,
+            "min": 14.65,
+            "p01": 15.1,
+            "p05": 16.8125,
+            "median": 17.029167,
+            "p95": 17.779167,
+            "p99": 17.991667,
+            "max": 18.8,
+            "mean": 17.115812,
+            "unique": 256
+          }
+        },
+        "perObservedSecond": {
+          "segmentVoltageSum": {
+            "count": 2157,
+            "finite": 2157,
+            "nulls": 0,
+            "zero": 0,
+            "min": 163.64,
+            "p01": 280.31,
+            "p05": 284.57,
+            "median": 292.9,
+            "p95": 294.24,
+            "p99": 294.64,
+            "max": 294.68,
+            "mean": 291.576449,
+            "unique": 603
+          },
+          "segmentVoltageSumHvConnected": {
+            "count": 1149,
+            "finite": 1149,
+            "nulls": 0,
+            "zero": 0,
+            "min": 275.11,
+            "p01": 280.41,
+            "p05": 283.35,
+            "median": 293.12,
+            "p95": 294.64,
+            "p99": 294.66,
+            "max": 294.68,
+            "mean": 291.68188,
+            "unique": 492
+          },
+          "vdcMinusSegmentSumHvConnected": {
+            "count": 1149,
+            "finite": 1149,
+            "nulls": 0,
+            "zero": 0,
+            "min": -81.750645,
+            "p01": 8.031613,
+            "p05": 9.966129,
+            "median": 12.369677,
+            "p95": 13.592258,
+            "p99": 15.401613,
+            "max": 18.091613,
+            "mean": 11.451925,
+            "unique": 771
+          }
+        },
+        "temperatureReference": {
+          "method": "Per dashboardrij het ongewogen gemiddelde van de 3 aanwezige BMS-segmentgemiddelden; per unieke hele seconde de mediaan van deze rijgemiddelden. Historische referentie = mediaan van de secondewaarden.",
+          "filter": "Alle drie brontemperaturen moeten in dezelfde dashboardrij eindig, niet-null en strikt groter dan 0 °C zijn. Geen bovengrens/thermische veiligheidslimiet toegepast; geen tijd-interpolatie over gaten. Nulls en nulwaarden zijn uitgesloten; dit detecteert niet alle eventuele decoderfouten.",
+          "validSeconds": 2139,
+          "excludedSeconds": 22,
+          "medianC": 17.033333,
+          "p05C": 16.816667,
+          "p95C": 17.779167,
+          "firstCompleteSecond": {
+            "timestamp": "2025-10-24T13:24:32",
+            "segmentMedianTemperaturesC": [
+              17.075,
+              17.0625,
+              17.0125
+            ],
+            "meanC": 17.05
+          },
+          "firstTenCompleteSecondsMedianC": 17.05
+        }
+      },
+      "compactSeries": {
+        "method": "Eén representatieve waargenomen seconde per 9 exportseconden, plus laatste; geen gatenopvulling. Niet gebruiken voor energie-integratie.",
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "sumBmsSegmentV": null,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 0
+          },
+          {
+            "elapsedSeconds": 9,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 18,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 27,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 36,
+            "sumBmsSegmentV": 294.66,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 308.16129
+          },
+          {
+            "elapsedSeconds": 45,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.025,
+            "vdcBusRaw": 308.290323
+          },
+          {
+            "elapsedSeconds": 54,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.903226
+          },
+          {
+            "elapsedSeconds": 63,
+            "sumBmsSegmentV": 294.64,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.354839
+          },
+          {
+            "elapsedSeconds": 72,
+            "sumBmsSegmentV": 294.2,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 81,
+            "sumBmsSegmentV": 293.85,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 306.032258
+          },
+          {
+            "elapsedSeconds": 90,
+            "sumBmsSegmentV": 294.37,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 99,
+            "sumBmsSegmentV": 294.48,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 108,
+            "sumBmsSegmentV": 294.53,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.774194
+          },
+          {
+            "elapsedSeconds": 117,
+            "sumBmsSegmentV": 294.19,
+            "meanBmsSegmentTempC": 17.008333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 126,
+            "sumBmsSegmentV": 293.1,
+            "meanBmsSegmentTempC": 17.016667,
+            "vdcBusRaw": 305.645161
+          },
+          {
+            "elapsedSeconds": 135,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.0125,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 144,
+            "sumBmsSegmentV": 294.24,
+            "meanBmsSegmentTempC": 17.025,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 153,
+            "sumBmsSegmentV": 294.32,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 307.096774
+          },
+          {
+            "elapsedSeconds": 162,
+            "sumBmsSegmentV": 294.13,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 306.709677
+          },
+          {
+            "elapsedSeconds": 171,
+            "sumBmsSegmentV": 293.08,
+            "meanBmsSegmentTempC": 17.016667,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 180,
+            "sumBmsSegmentV": 292.89,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 303.903226
+          },
+          {
+            "elapsedSeconds": 189,
+            "sumBmsSegmentV": 293.98,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 198,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 207,
+            "sumBmsSegmentV": 291.08,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 307.483871
+          },
+          {
+            "elapsedSeconds": 216,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 306.709677
+          },
+          {
+            "elapsedSeconds": 225,
+            "sumBmsSegmentV": 294.16,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 212.419355
+          },
+          {
+            "elapsedSeconds": 234,
+            "sumBmsSegmentV": 294.16,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 4.419355
+          },
+          {
+            "elapsedSeconds": 243,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 252,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 261,
+            "sumBmsSegmentV": 294.17,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 270,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 279,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 288,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 297,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 306,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.0375,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 315,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 306.709677
+          },
+          {
+            "elapsedSeconds": 324,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.033333,
+            "vdcBusRaw": 33.451613
+          },
+          {
+            "elapsedSeconds": 333,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 342,
+            "sumBmsSegmentV": 294.2,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 351,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.029167,
+            "vdcBusRaw": 4.709677
+          },
+          {
+            "elapsedSeconds": 360,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 369,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.020833,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 378,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17.008333,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 387,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 396,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 405,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 17,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 414,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 423,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 432,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 441,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 307.096774
+          },
+          {
+            "elapsedSeconds": 450,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.991667,
+            "vdcBusRaw": 306.709677
+          },
+          {
+            "elapsedSeconds": 459,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.983333,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 468,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.983333,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 477,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.979167,
+            "vdcBusRaw": 4.548387
+          },
+          {
+            "elapsedSeconds": 486,
+            "sumBmsSegmentV": 294.2,
+            "meanBmsSegmentTempC": 16.979167,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 495,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.970833,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 504,
+            "sumBmsSegmentV": 294.2,
+            "meanBmsSegmentTempC": 16.9625,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 513,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.958333,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 522,
+            "sumBmsSegmentV": 294.18,
+            "meanBmsSegmentTempC": 16.958333,
+            "vdcBusRaw": 307.225806
+          },
+          {
+            "elapsedSeconds": 531,
+            "sumBmsSegmentV": 293.95,
+            "meanBmsSegmentTempC": 14.779167,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 540,
+            "sumBmsSegmentV": 293.17,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 549,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 558,
+            "sumBmsSegmentV": 294.12,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.16129
+          },
+          {
+            "elapsedSeconds": 567,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 16.958333,
+            "vdcBusRaw": 306.419355
+          },
+          {
+            "elapsedSeconds": 576,
+            "sumBmsSegmentV": 294.14,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.967742
+          },
+          {
+            "elapsedSeconds": 585,
+            "sumBmsSegmentV": 293.61,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 306.709677
+          },
+          {
+            "elapsedSeconds": 594,
+            "sumBmsSegmentV": 293.25,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.032258
+          },
+          {
+            "elapsedSeconds": 603,
+            "sumBmsSegmentV": 293.97,
+            "meanBmsSegmentTempC": 16.954167,
+            "vdcBusRaw": 307.096774
+          },
+          {
+            "elapsedSeconds": 612,
+            "sumBmsSegmentV": 294.08,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 621,
+            "sumBmsSegmentV": 294.09,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.580645
+          },
+          {
+            "elapsedSeconds": 1102,
+            "sumBmsSegmentV": 294.1,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 1111,
+            "sumBmsSegmentV": 294.09,
+            "meanBmsSegmentTempC": 16.808333,
+            "vdcBusRaw": 306.83871
+          },
+          {
+            "elapsedSeconds": 1120,
+            "sumBmsSegmentV": 294.09,
+            "meanBmsSegmentTempC": 16.8,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 1129,
+            "sumBmsSegmentV": 292.92,
+            "meanBmsSegmentTempC": 16.791667,
+            "vdcBusRaw": 302.709677
+          },
+          {
+            "elapsedSeconds": 1138,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 16.795833,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 1147,
+            "sumBmsSegmentV": 292.69,
+            "meanBmsSegmentTempC": 16.808333,
+            "vdcBusRaw": 303.225806
+          },
+          {
+            "elapsedSeconds": 1156,
+            "sumBmsSegmentV": 293.43,
+            "meanBmsSegmentTempC": 16.816667,
+            "vdcBusRaw": 305.645161
+          },
+          {
+            "elapsedSeconds": 1165,
+            "sumBmsSegmentV": 293.8,
+            "meanBmsSegmentTempC": 16.8125,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 1174,
+            "sumBmsSegmentV": 293.55,
+            "meanBmsSegmentTempC": 16.8125,
+            "vdcBusRaw": 306.290323
+          },
+          {
+            "elapsedSeconds": 1183,
+            "sumBmsSegmentV": 291.83,
+            "meanBmsSegmentTempC": 16.8125,
+            "vdcBusRaw": 303.096774
+          },
+          {
+            "elapsedSeconds": 1192,
+            "sumBmsSegmentV": 292.65,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 304.290323
+          },
+          {
+            "elapsedSeconds": 1201,
+            "sumBmsSegmentV": 291.82,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1424,
+            "sumBmsSegmentV": 291.57,
+            "meanBmsSegmentTempC": 16.8625,
+            "vdcBusRaw": 303.774194
+          },
+          {
+            "elapsedSeconds": 1433,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 1442,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 1451,
+            "sumBmsSegmentV": 293.76,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 1460,
+            "sumBmsSegmentV": 293.76,
+            "meanBmsSegmentTempC": 16.854167,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 1469,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 1478,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1487,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1496,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 5.225806
+          },
+          {
+            "elapsedSeconds": 1505,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.833333,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 1514,
+            "sumBmsSegmentV": 293.77,
+            "meanBmsSegmentTempC": 16.833333,
+            "vdcBusRaw": 306.032258
+          },
+          {
+            "elapsedSeconds": 1523,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.825,
+            "vdcBusRaw": 305.225806
+          },
+          {
+            "elapsedSeconds": 1532,
+            "sumBmsSegmentV": 293.78,
+            "meanBmsSegmentTempC": 16.829167,
+            "vdcBusRaw": 305.645161
+          },
+          {
+            "elapsedSeconds": 1541,
+            "sumBmsSegmentV": 293.79,
+            "meanBmsSegmentTempC": 16.816667,
+            "vdcBusRaw": 306.16129
+          },
+          {
+            "elapsedSeconds": 1550,
+            "sumBmsSegmentV": 292.73,
+            "meanBmsSegmentTempC": 16.816667,
+            "vdcBusRaw": 303.645161
+          },
+          {
+            "elapsedSeconds": 1559,
+            "sumBmsSegmentV": 292.44,
+            "meanBmsSegmentTempC": 16.820833,
+            "vdcBusRaw": 304.16129
+          },
+          {
+            "elapsedSeconds": 1568,
+            "sumBmsSegmentV": 290.79,
+            "meanBmsSegmentTempC": 16.829167,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1577,
+            "sumBmsSegmentV": 293.09,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 305.903226
+          },
+          {
+            "elapsedSeconds": 1586,
+            "sumBmsSegmentV": 293.3,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 94.032258
+          },
+          {
+            "elapsedSeconds": 1595,
+            "sumBmsSegmentV": 293.36,
+            "meanBmsSegmentTempC": 16.845833,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 1604,
+            "sumBmsSegmentV": 293.39,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 6.677419
+          },
+          {
+            "elapsedSeconds": 1613,
+            "sumBmsSegmentV": 293.42,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 1622,
+            "sumBmsSegmentV": 293.46,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 1631,
+            "sumBmsSegmentV": 293.42,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 1640,
+            "sumBmsSegmentV": 293.46,
+            "meanBmsSegmentTempC": 16.85,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 1649,
+            "sumBmsSegmentV": 293.43,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 1658,
+            "sumBmsSegmentV": 293.43,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1667,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 14.729167,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 1676,
+            "sumBmsSegmentV": 293.45,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 1685,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 305.225806
+          },
+          {
+            "elapsedSeconds": 1694,
+            "sumBmsSegmentV": 293.46,
+            "meanBmsSegmentTempC": 16.841667,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 1703,
+            "sumBmsSegmentV": 293.44,
+            "meanBmsSegmentTempC": 16.8375,
+            "vdcBusRaw": 305.774194
+          },
+          {
+            "elapsedSeconds": 1712,
+            "sumBmsSegmentV": 290.8,
+            "meanBmsSegmentTempC": 16.825,
+            "vdcBusRaw": 302.032258
+          },
+          {
+            "elapsedSeconds": 1721,
+            "sumBmsSegmentV": 291.75,
+            "meanBmsSegmentTempC": 16.870833,
+            "vdcBusRaw": 305.096774
+          },
+          {
+            "elapsedSeconds": 1730,
+            "sumBmsSegmentV": 292.55,
+            "meanBmsSegmentTempC": 16.883333,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1739,
+            "sumBmsSegmentV": 293.02,
+            "meanBmsSegmentTempC": 16.8875,
+            "vdcBusRaw": 305.645161
+          },
+          {
+            "elapsedSeconds": 1748,
+            "sumBmsSegmentV": 293.12,
+            "meanBmsSegmentTempC": 16.8875,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 1757,
+            "sumBmsSegmentV": 293.15,
+            "meanBmsSegmentTempC": 16.8875,
+            "vdcBusRaw": 305.225806
+          },
+          {
+            "elapsedSeconds": 1766,
+            "sumBmsSegmentV": 293.17,
+            "meanBmsSegmentTempC": 16.891667,
+            "vdcBusRaw": 305.225806
+          },
+          {
+            "elapsedSeconds": 1775,
+            "sumBmsSegmentV": 293.17,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 18.935484
+          },
+          {
+            "elapsedSeconds": 1784,
+            "sumBmsSegmentV": 293.19,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 1793,
+            "sumBmsSegmentV": 293.19,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 1802,
+            "sumBmsSegmentV": 293.19,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 1811,
+            "sumBmsSegmentV": 293.2,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 1820,
+            "sumBmsSegmentV": 293.2,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 1829,
+            "sumBmsSegmentV": 293.21,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 1838,
+            "sumBmsSegmentV": 293.2,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 305.354839
+          },
+          {
+            "elapsedSeconds": 1847,
+            "sumBmsSegmentV": 293.22,
+            "meanBmsSegmentTempC": 14.725,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1856,
+            "sumBmsSegmentV": 293.21,
+            "meanBmsSegmentTempC": 16.891667,
+            "vdcBusRaw": 305.354839
+          },
+          {
+            "elapsedSeconds": 1865,
+            "sumBmsSegmentV": 293.24,
+            "meanBmsSegmentTempC": 16.895833,
+            "vdcBusRaw": 304.83871
+          },
+          {
+            "elapsedSeconds": 1874,
+            "sumBmsSegmentV": 291.25,
+            "meanBmsSegmentTempC": 16.891667,
+            "vdcBusRaw": 301.516129
+          },
+          {
+            "elapsedSeconds": 1883,
+            "sumBmsSegmentV": 291,
+            "meanBmsSegmentTempC": 16.9375,
+            "vdcBusRaw": 302.16129
+          },
+          {
+            "elapsedSeconds": 1892,
+            "sumBmsSegmentV": 289.68,
+            "meanBmsSegmentTempC": 16.95,
+            "vdcBusRaw": 300.322581
+          },
+          {
+            "elapsedSeconds": 1901,
+            "sumBmsSegmentV": 291.4,
+            "meanBmsSegmentTempC": 17.0125,
+            "vdcBusRaw": 303.774194
+          },
+          {
+            "elapsedSeconds": 1910,
+            "sumBmsSegmentV": 292.34,
+            "meanBmsSegmentTempC": 17.016667,
+            "vdcBusRaw": 304.709677
+          },
+          {
+            "elapsedSeconds": 1919,
+            "sumBmsSegmentV": 292.47,
+            "meanBmsSegmentTempC": 17.041667,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2148,
+            "sumBmsSegmentV": 292.74,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 2157,
+            "sumBmsSegmentV": 292.86,
+            "meanBmsSegmentTempC": 17.05,
+            "vdcBusRaw": 305.903226
+          },
+          {
+            "elapsedSeconds": 2166,
+            "sumBmsSegmentV": 292.86,
+            "meanBmsSegmentTempC": 17.054167,
+            "vdcBusRaw": 305.516129
+          },
+          {
+            "elapsedSeconds": 2175,
+            "sumBmsSegmentV": 291.84,
+            "meanBmsSegmentTempC": 17.045833,
+            "vdcBusRaw": 302.16129
+          },
+          {
+            "elapsedSeconds": 2184,
+            "sumBmsSegmentV": 290.98,
+            "meanBmsSegmentTempC": 17.054167,
+            "vdcBusRaw": 301.096774
+          },
+          {
+            "elapsedSeconds": 2193,
+            "sumBmsSegmentV": 290.88,
+            "meanBmsSegmentTempC": 17.066667,
+            "vdcBusRaw": 300.83871
+          },
+          {
+            "elapsedSeconds": 2202,
+            "sumBmsSegmentV": 292.18,
+            "meanBmsSegmentTempC": 17.075,
+            "vdcBusRaw": 28.258065
+          },
+          {
+            "elapsedSeconds": 2211,
+            "sumBmsSegmentV": 292.41,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 2220,
+            "sumBmsSegmentV": 292.45,
+            "meanBmsSegmentTempC": 17.083333,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2229,
+            "sumBmsSegmentV": 292.46,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 2238,
+            "sumBmsSegmentV": 292.52,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 2247,
+            "sumBmsSegmentV": 292.57,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2256,
+            "sumBmsSegmentV": 292.59,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2265,
+            "sumBmsSegmentV": 292.62,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 6.419355
+          },
+          {
+            "elapsedSeconds": 2274,
+            "sumBmsSegmentV": 292.65,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 6.419355
+          },
+          {
+            "elapsedSeconds": 2283,
+            "sumBmsSegmentV": 292.67,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2292,
+            "sumBmsSegmentV": 292.68,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2301,
+            "sumBmsSegmentV": 292.68,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 2310,
+            "sumBmsSegmentV": 292.68,
+            "meanBmsSegmentTempC": 17.091667,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2319,
+            "sumBmsSegmentV": 292.69,
+            "meanBmsSegmentTempC": 17.079167,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2328,
+            "sumBmsSegmentV": 292.7,
+            "meanBmsSegmentTempC": 17.079167,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 2337,
+            "sumBmsSegmentV": 292.71,
+            "meanBmsSegmentTempC": 17.079167,
+            "vdcBusRaw": 305.354839
+          },
+          {
+            "elapsedSeconds": 2346,
+            "sumBmsSegmentV": 292.72,
+            "meanBmsSegmentTempC": 17.066667,
+            "vdcBusRaw": 304.290323
+          },
+          {
+            "elapsedSeconds": 2355,
+            "sumBmsSegmentV": 291.44,
+            "meanBmsSegmentTempC": 17.0625,
+            "vdcBusRaw": 304.032258
+          },
+          {
+            "elapsedSeconds": 2364,
+            "sumBmsSegmentV": 290.31,
+            "meanBmsSegmentTempC": 17.0875,
+            "vdcBusRaw": 303.354839
+          },
+          {
+            "elapsedSeconds": 2373,
+            "sumBmsSegmentV": 291.29,
+            "meanBmsSegmentTempC": 17.120833,
+            "vdcBusRaw": 303.645161
+          },
+          {
+            "elapsedSeconds": 2382,
+            "sumBmsSegmentV": 291.9,
+            "meanBmsSegmentTempC": 17.129167,
+            "vdcBusRaw": 303.903226
+          },
+          {
+            "elapsedSeconds": 2391,
+            "sumBmsSegmentV": 292.07,
+            "meanBmsSegmentTempC": 17.125,
+            "vdcBusRaw": 55.16129
+          },
+          {
+            "elapsedSeconds": 2400,
+            "sumBmsSegmentV": 292.15,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2409,
+            "sumBmsSegmentV": 292.21,
+            "meanBmsSegmentTempC": 17.129167,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2418,
+            "sumBmsSegmentV": 292.24,
+            "meanBmsSegmentTempC": 17.141667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 2427,
+            "sumBmsSegmentV": 292.24,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 2436,
+            "sumBmsSegmentV": 292.24,
+            "meanBmsSegmentTempC": 17.1375,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2445,
+            "sumBmsSegmentV": 292.24,
+            "meanBmsSegmentTempC": 17.141667,
+            "vdcBusRaw": 303.903226
+          },
+          {
+            "elapsedSeconds": 2454,
+            "sumBmsSegmentV": 292.26,
+            "meanBmsSegmentTempC": 17.133333,
+            "vdcBusRaw": 304.709677
+          },
+          {
+            "elapsedSeconds": 2463,
+            "sumBmsSegmentV": 292.29,
+            "meanBmsSegmentTempC": 17.141667,
+            "vdcBusRaw": 304.709677
+          },
+          {
+            "elapsedSeconds": 2472,
+            "sumBmsSegmentV": 291.89,
+            "meanBmsSegmentTempC": 17.133333,
+            "vdcBusRaw": 303.225806
+          },
+          {
+            "elapsedSeconds": 2481,
+            "sumBmsSegmentV": 289.9,
+            "meanBmsSegmentTempC": 17.15,
+            "vdcBusRaw": 301.903226
+          },
+          {
+            "elapsedSeconds": 2490,
+            "sumBmsSegmentV": 290.43,
+            "meanBmsSegmentTempC": 17.166667,
+            "vdcBusRaw": 302.580645
+          },
+          {
+            "elapsedSeconds": 2499,
+            "sumBmsSegmentV": 291.71,
+            "meanBmsSegmentTempC": 17.175,
+            "vdcBusRaw": 171
+          },
+          {
+            "elapsedSeconds": 2508,
+            "sumBmsSegmentV": 291.95,
+            "meanBmsSegmentTempC": 17.175,
+            "vdcBusRaw": 17.741935
+          },
+          {
+            "elapsedSeconds": 2517,
+            "sumBmsSegmentV": 292,
+            "meanBmsSegmentTempC": 17.183333,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 2526,
+            "sumBmsSegmentV": 292.01,
+            "meanBmsSegmentTempC": 17.175,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 2535,
+            "sumBmsSegmentV": 292.04,
+            "meanBmsSegmentTempC": 17.179167,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2544,
+            "sumBmsSegmentV": 292.06,
+            "meanBmsSegmentTempC": 17.179167,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2553,
+            "sumBmsSegmentV": 292.07,
+            "meanBmsSegmentTempC": 17.191667,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 2562,
+            "sumBmsSegmentV": 292.09,
+            "meanBmsSegmentTempC": 17.191667,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2571,
+            "sumBmsSegmentV": 292.09,
+            "meanBmsSegmentTempC": 17.179167,
+            "vdcBusRaw": 304.032258
+          },
+          {
+            "elapsedSeconds": 2580,
+            "sumBmsSegmentV": 292.08,
+            "meanBmsSegmentTempC": 17.170833,
+            "vdcBusRaw": 304.16129
+          },
+          {
+            "elapsedSeconds": 2589,
+            "sumBmsSegmentV": 292.07,
+            "meanBmsSegmentTempC": 17.170833,
+            "vdcBusRaw": 304.290323
+          },
+          {
+            "elapsedSeconds": 2598,
+            "sumBmsSegmentV": 288.76,
+            "meanBmsSegmentTempC": 17.170833,
+            "vdcBusRaw": 300.580645
+          },
+          {
+            "elapsedSeconds": 2607,
+            "sumBmsSegmentV": 288.87,
+            "meanBmsSegmentTempC": 17.2375,
+            "vdcBusRaw": 301.225806
+          },
+          {
+            "elapsedSeconds": 2616,
+            "sumBmsSegmentV": 288.15,
+            "meanBmsSegmentTempC": 15.054167,
+            "vdcBusRaw": 298.16129
+          },
+          {
+            "elapsedSeconds": 2625,
+            "sumBmsSegmentV": 285.42,
+            "meanBmsSegmentTempC": 15.129167,
+            "vdcBusRaw": 296.967742
+          },
+          {
+            "elapsedSeconds": 2634,
+            "sumBmsSegmentV": 286.39,
+            "meanBmsSegmentTempC": 17.433333,
+            "vdcBusRaw": 299.645161
+          },
+          {
+            "elapsedSeconds": 2643,
+            "sumBmsSegmentV": 284.97,
+            "meanBmsSegmentTempC": 17.470833,
+            "vdcBusRaw": 296.709677
+          },
+          {
+            "elapsedSeconds": 2652,
+            "sumBmsSegmentV": 284.61,
+            "meanBmsSegmentTempC": 17.5375,
+            "vdcBusRaw": 298.322581
+          },
+          {
+            "elapsedSeconds": 2661,
+            "sumBmsSegmentV": 283.53,
+            "meanBmsSegmentTempC": 17.591667,
+            "vdcBusRaw": 292.322581
+          },
+          {
+            "elapsedSeconds": 2670,
+            "sumBmsSegmentV": 283.78,
+            "meanBmsSegmentTempC": 17.641667,
+            "vdcBusRaw": 295.387097
+          },
+          {
+            "elapsedSeconds": 2679,
+            "sumBmsSegmentV": 286.83,
+            "meanBmsSegmentTempC": 17.704167,
+            "vdcBusRaw": 294.451613
+          },
+          {
+            "elapsedSeconds": 2688,
+            "sumBmsSegmentV": 287.65,
+            "meanBmsSegmentTempC": 17.708333,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 2697,
+            "sumBmsSegmentV": 287.94,
+            "meanBmsSegmentTempC": 17.704167,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 2706,
+            "sumBmsSegmentV": 288.12,
+            "meanBmsSegmentTempC": 17.716667,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 2715,
+            "sumBmsSegmentV": 288.25,
+            "meanBmsSegmentTempC": 17.725,
+            "vdcBusRaw": 6.032258
+          },
+          {
+            "elapsedSeconds": 2724,
+            "sumBmsSegmentV": 288.27,
+            "meanBmsSegmentTempC": 17.729167,
+            "vdcBusRaw": 5.612903
+          },
+          {
+            "elapsedSeconds": 2733,
+            "sumBmsSegmentV": 288.29,
+            "meanBmsSegmentTempC": 17.733333,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2742,
+            "sumBmsSegmentV": 288.32,
+            "meanBmsSegmentTempC": 17.741667,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 2751,
+            "sumBmsSegmentV": 288.34,
+            "meanBmsSegmentTempC": 17.75,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 2760,
+            "sumBmsSegmentV": 288.35,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 4.709677
+          },
+          {
+            "elapsedSeconds": 2769,
+            "sumBmsSegmentV": 288.35,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 5.096774
+          },
+          {
+            "elapsedSeconds": 2778,
+            "sumBmsSegmentV": 288.41,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 6.290323
+          },
+          {
+            "elapsedSeconds": 2787,
+            "sumBmsSegmentV": 288.44,
+            "meanBmsSegmentTempC": 17.758333,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 2796,
+            "sumBmsSegmentV": 288.44,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 2805,
+            "sumBmsSegmentV": 288.45,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2814,
+            "sumBmsSegmentV": 288.45,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 6.548387
+          },
+          {
+            "elapsedSeconds": 2823,
+            "sumBmsSegmentV": 288.47,
+            "meanBmsSegmentTempC": 17.779167,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2832,
+            "sumBmsSegmentV": 288.5,
+            "meanBmsSegmentTempC": 17.775,
+            "vdcBusRaw": 5.483871
+          },
+          {
+            "elapsedSeconds": 2841,
+            "sumBmsSegmentV": 288.48,
+            "meanBmsSegmentTempC": 17.770833,
+            "vdcBusRaw": 6.16129
+          },
+          {
+            "elapsedSeconds": 2850,
+            "sumBmsSegmentV": 288.48,
+            "meanBmsSegmentTempC": 17.779167,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 2870,
+            "sumBmsSegmentV": 276.87,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2879,
+            "sumBmsSegmentV": 288.51,
+            "meanBmsSegmentTempC": null,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 2901,
+            "sumBmsSegmentV": 288.53,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 4.83871
+          },
+          {
+            "elapsedSeconds": 2910,
+            "sumBmsSegmentV": 288.54,
+            "meanBmsSegmentTempC": 17.758333,
+            "vdcBusRaw": 5.354839
+          },
+          {
+            "elapsedSeconds": 2919,
+            "sumBmsSegmentV": 288.6,
+            "meanBmsSegmentTempC": 17.766667,
+            "vdcBusRaw": 6.967742
+          },
+          {
+            "elapsedSeconds": 2928,
+            "sumBmsSegmentV": 289.07,
+            "meanBmsSegmentTempC": 17.766667,
+            "vdcBusRaw": 4.967742
+          },
+          {
+            "elapsedSeconds": 2937,
+            "sumBmsSegmentV": 288.57,
+            "meanBmsSegmentTempC": 17.7625,
+            "vdcBusRaw": 5.774194
+          },
+          {
+            "elapsedSeconds": 2946,
+            "sumBmsSegmentV": 288.59,
+            "meanBmsSegmentTempC": 17.75,
+            "vdcBusRaw": 5.903226
+          },
+          {
+            "elapsedSeconds": 2955,
+            "sumBmsSegmentV": 288.58,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 300.967742
+          },
+          {
+            "elapsedSeconds": 2964,
+            "sumBmsSegmentV": 288.55,
+            "meanBmsSegmentTempC": 17.75,
+            "vdcBusRaw": 300.709677
+          },
+          {
+            "elapsedSeconds": 2973,
+            "sumBmsSegmentV": 288.57,
+            "meanBmsSegmentTempC": 17.75,
+            "vdcBusRaw": 301.387097
+          },
+          {
+            "elapsedSeconds": 2982,
+            "sumBmsSegmentV": 288.12,
+            "meanBmsSegmentTempC": 17.754167,
+            "vdcBusRaw": 300.580645
+          },
+          {
+            "elapsedSeconds": 2991,
+            "sumBmsSegmentV": 284.14,
+            "meanBmsSegmentTempC": 17.775,
+            "vdcBusRaw": 295.258065
+          },
+          {
+            "elapsedSeconds": 3000,
+            "sumBmsSegmentV": 283.92,
+            "meanBmsSegmentTempC": 17.829167,
+            "vdcBusRaw": 295.258065
+          },
+          {
+            "elapsedSeconds": 3009,
+            "sumBmsSegmentV": 283.73,
+            "meanBmsSegmentTempC": 17.85,
+            "vdcBusRaw": 294.322581
+          },
+          {
+            "elapsedSeconds": 3018,
+            "sumBmsSegmentV": 282.71,
+            "meanBmsSegmentTempC": 17.879167,
+            "vdcBusRaw": 296.451613
+          },
+          {
+            "elapsedSeconds": 3027,
+            "sumBmsSegmentV": 282.42,
+            "meanBmsSegmentTempC": 17.9125,
+            "vdcBusRaw": 290.451613
+          },
+          {
+            "elapsedSeconds": 3036,
+            "sumBmsSegmentV": 275.11,
+            "meanBmsSegmentTempC": 17.979167,
+            "vdcBusRaw": 292.193548
+          },
+          {
+            "elapsedSeconds": 3045,
+            "sumBmsSegmentV": 280.41,
+            "meanBmsSegmentTempC": 17.983333,
+            "vdcBusRaw": 296.451613
+          },
+          {
+            "elapsedSeconds": 3054,
+            "sumBmsSegmentV": 281,
+            "meanBmsSegmentTempC": 17.995833,
+            "vdcBusRaw": 292.193548
+          },
+          {
+            "elapsedSeconds": 3063,
+            "sumBmsSegmentV": 283.86,
+            "meanBmsSegmentTempC": 17.995833,
+            "vdcBusRaw": 296.322581
+          },
+          {
+            "elapsedSeconds": 3072,
+            "sumBmsSegmentV": 284.91,
+            "meanBmsSegmentTempC": 17.975,
+            "vdcBusRaw": 8.548387
+          },
+          {
+            "elapsedSeconds": 3081,
+            "sumBmsSegmentV": 285.16,
+            "meanBmsSegmentTempC": 17.941667,
+            "vdcBusRaw": 4.709677
+          },
+          {
+            "elapsedSeconds": 3090,
+            "sumBmsSegmentV": 285.43,
+            "meanBmsSegmentTempC": 17.933333,
+            "vdcBusRaw": 5.225806
+          }
+        ]
+      }
+    }
+  ],
+  "overlap": {
+    "firstTestsObservedSeconds": 2161,
+    "observedSecondsAlsoInMain": 2161,
+    "exactTemperatureSegmentMedianMatches": 2150,
+    "exactVoltageSegmentMedianMatches": 2152,
+    "conclusion": "first_tests overlapt volledig in tijd met de hoofdlog en is vrijwel dezelfde subset; niet als twee onafhankelijke tests optellen."
+  },
+  "recommendedInputs": [
+    {
+      "key": "busVoltage",
+      "value": 293.02,
+      "unit": "V",
+      "sourceFile": "LORA_dashboard.html",
+      "sourceDate": "2025-10-24",
+      "classification": "afgeleid uit historische metingen",
+      "method": "Mediaan van de som van de 3 BMS-segmentspanningen in 88.847 volledige dashboardrijen; alle 3 moeten eindig, niet-null en >0 V zijn. De HTML-as yaxis3 vermeldt Voltage [V].",
+      "caveat": "Constante historische klemspanningsreferentie voor een benadering, geen OCV, fabrikantnominaal, actuele auto-eigenschap of veiligheidslimiet. BMS-kanalen bevatten artefacten; Vdc Bus wijkt typisch circa +12,4 af. Rijen bevatten herhaalde hele-seconde timestamps. Secondegebalanceerde mediaan is 292,90 V; gebruik ongeveer 293 V en schijnprecisie vermijden."
+    },
+    {
+      "key": "initialTemp",
+      "value": 17.05,
+      "unit": "°C",
+      "sourceFile": "LORA_dashboard_first_tests.html",
+      "sourceDate": "2025-10-24T13:24:32",
+      "classification": "afgeleid uit historische metingen",
+      "method": "Per dashboardrij het ongewogen gemiddelde van 3 segmentgemiddeldetemperaturen. Per unieke seconde de mediaan van die rijgemiddelden. Beginreferentie = mediaan van de eerste 10 volledige seconden (13:24:32–13:24:41). Eerste seconde: segmentmedianen 17,075 / 17,0625 / 17,0125 °C; combinatie 17,05 °C. HTML yaxis4 vermeldt Temperature [°C].",
+      "caveat": "Historische gemiddelde temperatuurreferentie; geen hotspot, BMS-limiet of voorspelling van de actuele starttemperatuur. Filter: alle drie brontemperaturen eindig, niet-null en >0 °C. Geen bovengrens toegepast en geen interpolatie over gaten."
+    }
+  ],
+  "notAutoImported": [
+    "DC-stroomlimiet: TSCurrent bevat uitsluitend nulls; Iq is geen DC-packstroom en unit/kalibratie ontbreken.",
+    "Energie/capaciteit/SOC/interne packweerstand: ontbreken; geen betrouwbare P=V·I of kWh-integratie mogelijk.",
+    "Snelheid/toerentallimiet: Speed Actual heeft geen expliciete eenheid of overbrengingsinformatie.",
+    "Motor-/inverterrendement en vermogen: geen gelijktijdige betrouwbare DC-stroom plus mechanisch koppel/toerental.",
+    "T Motor en AMSTemp: ongedocumenteerde schaal; waarden circa 10.000 en 225–966 zijn geen °C.",
+    "T IGBT: plausibel temperatuurverloop maar eenheid/schaal niet expliciet; geen veiligheidslimiet of deratingdrempel afgeleid.",
+    "Voltage Battery en Voltage TS zijn constant 0; niet als accuspanning gebruikt."
+  ],
+  "caveats": [
+    "Alle kanalen delen een samengevoegde dashboardtijdlijn; vele waarden kunnen herhaald of vastgehouden zijn. Dit bewijst geen gelijktijdige sensorbemonstering of onafhankelijke frequentie per kanaal.",
+    "Timestamps bevatten hele seconden en geen tijdzone. Lange loggaten niet interpoleren en niet gebruiken als ononderbroken ritduur.",
+    "De observatiemaxima zijn geen ingestelde, continue of veilige voertuiglimieten.",
+    "APPS / Speed CMD / Iq CMD zijn commando’s, geen bewezen nominale capaciteit of hardwarelimiet.",
+    "BMS-segmentgemiddelden zijn geen celhotspots. Ongewogen gemiddelde van 3 segmentgemiddelden is geen celgewogen packgemiddelde zolang sensoraantallen onbekend zijn."
+  ],
+  "methodology": {
+    "parse": "Data- en layout-JSON uit de laatste Plotly.newPlot-call geëxtraheerd zonder uitvoering van HTML/scripts.",
+    "statistics": "Raw rijstatistieken bewaren het exportgewicht; per-seconde representatie neemt de mediaan binnen iedere waargenomen hele seconde zonder opvullen van gaten. Kwantielen gebruiken index floor((n-1)*p).",
+    "derivedVoltage": "Som van 3 segment-V-kanalen per volledige dashboardrij. HV-consistentiediagnostiek: Vdc Bus >200 raw en alle segmentmedianen tussen 80 en110 V is alleen een beschrijvend filter, geen veiligheidsvalidatie."
+  }
+}

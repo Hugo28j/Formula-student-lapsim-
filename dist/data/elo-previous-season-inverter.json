@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "Testen_ETEC_Koeling_inverter.xlsx",
+  "sheet": "Bamocar test 25-02",
+  "season": 2025,
+  "seasonBasis": "Vorig jaar volgens gebruiker; aero komt uit het huidige seizoen 2026.",
+  "device": {
+    "value": "BAMOCAR 700-100",
+    "sourceCell": "R1"
+  },
+  "benchVoltage": {
+    "value": 93,
+    "unit": "V",
+    "sourceCell": "O2",
+    "use": "Alleen benchconditie; geen tractiepack-/openklemspanning van de testritauto."
+  },
+  "tests": [
+    {
+      "sourceRange": "A2:L2",
+      "pumpFraction": 0,
+      "pumpCurrentUnspecifiedUnit": 0,
+      "currentFraction": 0.2,
+      "torqueCommandRaw": 4000,
+      "phaseCurrentArms": 14.85,
+      "benchRpm": 50,
+      "temperatureStartRaw": 9050,
+      "timeOrObservationAtDerateRaw": "38.33 min",
+      "currentAtDerateArmsRaw": "/",
+      "timeOrStopObservationRaw": "Te weinig koppel gestopt  op 20800 ",
+      "cooldownTimeRaw": "31.13 min ",
+      "note": "Niet volledig terug vast op 12 000 pomp"
+    },
+    {
+      "sourceRange": "A3:L3",
+      "pumpFraction": 0,
+      "pumpCurrentUnspecifiedUnit": 0,
+      "currentFraction": 0.4,
+      "torqueCommandRaw": 6000,
+      "phaseCurrentArms": 22,
+      "benchRpm": 113,
+      "temperatureStartRaw": 10800,
+      "timeOrObservationAtDerateRaw": "13.55 min",
+      "currentAtDerateArmsRaw": 22.2,
+      "timeOrStopObservationRaw": "21.2min ",
+      "cooldownTimeRaw": "31.13min",
+      "note": "Niet volledig terug vast op 13 000 pomp"
+    },
+    {
+      "sourceRange": "A4:L4",
+      "pumpFraction": 0,
+      "pumpCurrentUnspecifiedUnit": 0,
+      "currentFraction": 0.6,
+      "torqueCommandRaw": 9000,
+      "phaseCurrentArms": 33,
+      "benchRpm": 240,
+      "temperatureStartRaw": 11436,
+      "timeOrObservationAtDerateRaw": "4.47min",
+      "currentAtDerateArmsRaw": 33,
+      "timeOrStopObservationRaw": "9.07min",
+      "cooldownTimeRaw": "5.33 min",
+      "note": "pomp gebruikt 100% tot 13033"
+    },
+    {
+      "sourceRange": "A5:L5",
+      "pumpFraction": 0,
+      "pumpCurrentUnspecifiedUnit": 0,
+      "currentFraction": 0.8,
+      "torqueCommandRaw": 12000,
+      "phaseCurrentArms": 43.85,
+      "benchRpm": 446,
+      "temperatureStartRaw": 13000,
+      "timeOrObservationAtDerateRaw": "2.30min",
+      "currentAtDerateArmsRaw": 44,
+      "timeOrStopObservationRaw": "4.44min",
+      "cooldownTimeRaw": "6min",
+      "note": "pomp gebruikt 100% tot 13914"
+    },
+    {
+      "sourceRange": "A17:L17",
+      "pumpFraction": 1,
+      "pumpCurrentUnspecifiedUnit": 2.2,
+      "currentFraction": 0.2,
+      "torqueCommandRaw": 4000,
+      "phaseCurrentArms": 14.85,
+      "benchRpm": 55,
+      "temperatureStartRaw": 11380,
+      "timeOrObservationAtDerateRaw": "Temp: 14555",
+      "currentAtDerateArmsRaw": "/",
+      "timeOrStopObservationRaw": "Te lang: gestopt na eerste test:38.33 min",
+      "cooldownTimeRaw": "Zie eerste test",
+      "note": "38.33 min ~= tijd baseline 20000"
+    },
+    {
+      "sourceRange": "A18:L18",
+      "pumpFraction": 1,
+      "pumpCurrentUnspecifiedUnit": 2.2,
+      "currentFraction": 0.4,
+      "torqueCommandRaw": 6000,
+      "phaseCurrentArms": 22,
+      "benchRpm": 113,
+      "temperatureStartRaw": 13700,
+      "timeOrObservationAtDerateRaw": "Temp: 15800",
+      "currentAtDerateArmsRaw": "/",
+      "timeOrStopObservationRaw": "Te lang: gestopt  na eerste test:13.55 min",
+      "cooldownTimeRaw": "Zie eerste test",
+      "note": "13.55 min ~= tijd baseline 20000"
+    },
+    {
+      "sourceRange": "A19:L19",
+      "pumpFraction": 1,
+      "pumpCurrentUnspecifiedUnit": 2.2,
+      "currentFraction": 0.6,
+      "torqueCommandRaw": 9000,
+      "phaseCurrentArms": 33,
+      "benchRpm": 260,
+      "temperatureStartRaw": 14500,
+      "timeOrObservationAtDerateRaw": "Temp:16400",
+      "currentAtDerateArmsRaw": "/",
+      "timeOrStopObservationRaw": "Te lang: gestopt  na eerste test:10 min",
+      "cooldownTimeRaw": "Zie eerste test",
+      "note": "10min ~= abritrair tijdtekort"
+    },
+    {
+      "sourceRange": "A20:L20",
+      "pumpFraction": 1,
+      "pumpCurrentUnspecifiedUnit": 2.2,
+      "currentFraction": 0.8,
+      "torqueCommandRaw": 12000,
+      "phaseCurrentArms": 43.85,
+      "benchRpm": 446,
+      "temperatureStartRaw": 15700,
+      "timeOrObservationAtDerateRaw": "Temp:18000",
+      "currentAtDerateArmsRaw": "/",
+      "timeOrStopObservationRaw": "Te lang: gestopt  na eerste test:5 min",
+      "cooldownTimeRaw": "Zie eerste test",
+      "note": "5min ~= abritrair tijdtekort"
+    }
+  ],
+  "rawConstants": [
+    {
+      "label": "Torque min",
+      "value": 1000,
+      "sourceCell": "O3",
+      "unit": "raw / ongedocumenteerd"
+    },
+    {
+      "label": "Torque max",
+      "value": 15000,
+      "sourceCell": "O4",
+      "unit": "raw / ongedocumenteerd"
+    },
+    {
+      "label": "Kamer IGBT  temp",
+      "value": 9070,
+      "sourceCell": "O5",
+      "unit": "raw / ongedocumenteerd"
+    },
+    {
+      "label": "Max IGBT temp",
+      "value": 24000,
+      "sourceCell": "O6",
+      "unit": "raw / ongedocumenteerd"
+    },
+    {
+      "label": "Stop IGBT Temp",
+      "value": 23000,
+      "sourceCell": "O7",
+      "unit": "raw / ongedocumenteerd"
+    }
+  ],
+  "useful": [
+    {
+      "label": "Fasestroom tijdens benchtest",
+      "range": [
+        14.85,
+        43.85
+      ],
+      "unit": "A rms",
+      "source": "E2:E5, E17:E20",
+      "role": "Referentie voor invertertests; geen DC-packstroomlimiet."
+    },
+    {
+      "label": "Koelpomp-teststanden",
+      "values": [
+        0,
+        10,
+        50,
+        100
+      ],
+      "unit": "%",
+      "source": "A2:A20",
+      "role": "Testcontext; 10% en 50% bevatten geen uitgevoerde temperatuur/tijdmetingen."
+    },
+    {
+      "label": "Derating-/afkoelobservaties",
+      "source": "G2:L5, G17:L20",
+      "role": "Kwalitatieve vergelijking en latere inverterkalibratie. Met pomp zijn tests voortijdig gestopt en starttemperaturen ongelijk."
+    }
+  ],
+  "notMappedToSimulation": [
+    "93 V is de benchvoeding, niet de tractiepackspanning van de auto.",
+    "Fasestroom in A rms is geen DC-accustroom; niet als maxCurrent invullen.",
+    "Koppel 4000–12000 en grenzen 1000/15000 zijn zonder bevestigde schaal geen Nm.",
+    "Temperaturen 9050–24000 zijn ruwe controllerwaarden; geen °C-grenzen of packderating.",
+    "Pompstroom 2,2 heeft geen expliciete eenheid of pompvoedingsspanning; geen auxKw berekenen met 93 V.",
+    "Tijdnotaties zoals 4.47min kunnen decimale minuten of min:s voorstellen; niet naar seconden gefit.",
+    "Geen gelijktijdige elektrische ingangs- en mechanische uitgangsvermogens; rendement niet afleidbaar."
+  ],
+  "referenceManual": {
+    "url": "https://www.unitek-industrie-elektronik.de/wp-content/uploads/FAQ_EN.pdf",
+    "purpose": "UNITEK beschrijft dat CAN-koppel/stroom/toerental conversie configuratieafhankelijk is. De benodigde controllerinstellingen zijn niet meegeleverd; geen voorbeeldconstanten overgenomen."
+  }
+}

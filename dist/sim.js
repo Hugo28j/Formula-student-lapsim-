@@ -42,14 +42,16 @@ export function simulate(setup,track,initialState={}){
   const maxV=Math.min(v.maxSpeed/3.6,rpmSpeed);const n=track.points.length;const ds=track.step;const warnings=[];const features=[];
   const longitudinal=advanced&&v.wheelbase!=null&&v.cgHeight!=null;
   const lateralTransfer=advanced&&v.cgHeight!=null&&v.frontTrack!=null&&v.rearTrack!=null&&v.rollFront!=null;
-  const electrical=advanced&&v.packVoltage!=null;const thermalModel=electrical&&v.packResistance!=null&&v.heatCapacity!=null;
+  const openCircuit=advanced&&v.packVoltage!=null;
+  const electrical=advanced&&(v.packVoltage!=null||v.busVoltage!=null);const thermalModel=electrical&&v.packResistance!=null&&v.heatCapacity!=null;
   const socModel=advanced&&v.batteryKwh!=null;const initialSoc=initialState.soc??(v.initialSoc??100)/100;const initialTemp=initialState.temp??v.initialTemp??v.ambientTemp??25;
   if(advanced){
     features.push('Frictie-ellips per as');if(longitudinal)features.push('Longitudinale lastoverdracht');else warnings.push('Lastoverdracht langsrichting uit: wielbasis en CG-hoogte nodig.');
     if(lateralTransfer)features.push('Laterale lastoverdracht');else warnings.push('Laterale lastoverdracht uit: CG, beide spoorbreedtes en rolstijfheidsaandeel nodig.');
     if(v.loadSensitivity!=null)features.push('Bandenlastgevoeligheid');
     if(geared)features.push('Koppel-/toerentalbegrenzing');else if(v.motorTorque||v.maxRpm||curves.torqueCurve)warnings.push('Motorkoppel/toerental genegeerd: wielstraal en reductie ontbreken.');
-    if(electrical)features.push('Packstroom en I²R-verlies');else warnings.push('Elektrisch packmodel uit: packspanning ontbreekt.');
+    if(electrical)features.push(openCircuit?'Packstroom en I²R-spanningsval':'Constante gemeten klemspanningsbenadering');else warnings.push('Elektrisch packmodel uit: packspanning ontbreekt.');
+    if(electrical&&!openCircuit)warnings.push('Gemeten referentiespanning is geen openklemspanning: geen OCV/SOC-spanningsafname of berekende belastingsafhankelijke spanningsval.');
     if(socModel)features.push('SOC-terugkoppeling');else warnings.push('SOC niet berekend: bruikbare accucapaciteit ontbreekt.');
     if(thermalModel)features.push('Geconcentreerd thermisch packmodel');else warnings.push('Thermiek uit: packspanning, elektrische weerstand en warmtecapaciteit nodig.');
     if(thermalModel&&v.cooling!=null&&v.ambientTemp==null)warnings.push('Koeling uit: omgevingstemperatuur ontbreekt.');
@@ -76,8 +78,8 @@ export function simulate(setup,track,initialState={}){
   }
   function lateralLimit(k){if(Math.abs(k)<1e-8)return maxV;let lo=0,hi=maxV;for(let j=0;j<35;j++){const m=(lo+hi)/2;if(mass*m*m*Math.abs(k)<=forces(m,k).lat)lo=m;else hi=m;}return lo;}
   const caps=track.points.map(p=>lateralLimit(p.k));let speeds=[...caps];const available=Array(n).fill(v.powerKw*1000);
-  function voltage(soc){return electrical?(v.emptyVoltage!=null&&socModel?v.emptyVoltage+(v.packVoltage-v.emptyVoltage)*Math.max(0,soc)/((v.initialSoc??100)/100):v.packVoltage):null;}
-  function batteryLimit(soc,temp){if(socModel&&soc<=0)return 0;let power=v.powerKw*1000;if(electrical){const volts=voltage(soc),res=v.packResistance??0;const current=Math.min(v.maxCurrent??Infinity,res>0?volts/(2*res):Infinity);if(Number.isFinite(current))power=Math.min(power,Math.max(0,current*(volts-current*res)-v.auxKw*1000)*v.efficiency/100);}if(advanced&&v.derateStart!=null&&v.derateEnd!=null&&(thermalModel||v.initialTemp!=null)){power*=Math.min(1,Math.max(0,(v.derateEnd-temp)/(v.derateEnd-v.derateStart)));}return power;}
+  function voltage(soc){return electrical?(openCircuit?(v.emptyVoltage!=null&&socModel?v.emptyVoltage+(v.packVoltage-v.emptyVoltage)*Math.max(0,soc)/((v.initialSoc??100)/100):v.packVoltage):v.busVoltage):null;}
+  function batteryLimit(soc,temp){if(socModel&&soc<=0)return 0;let power=v.powerKw*1000;if(electrical){const volts=voltage(soc),res=openCircuit?(v.packResistance??0):0;const current=Math.min(v.maxCurrent??Infinity,res>0?volts/(2*res):Infinity);if(Number.isFinite(current))power=Math.min(power,Math.max(0,current*(volts-current*res)-v.auxKw*1000)*v.efficiency/100);}if(advanced&&v.derateStart!=null&&v.derateEnd!=null&&(thermalModel||v.initialTemp!=null)){power*=Math.min(1,Math.max(0,(v.derateEnd-temp)/(v.derateEnd-v.derateStart)));}return power;}
   function acceleration(speed,k,braking,index){let estimate=0;for(let it=0;it<(longitudinal?8:1);it++){
     const f=forces(speed,k,estimate);const lateral=mass*speed*speed*Math.abs(k);const combined=Math.sqrt(Math.max(0,1-(lateral/Math.max(1,f.lat))**2));
     let accel;
@@ -108,10 +110,10 @@ export function simulate(setup,track,initialState={}){
   for(let i=0;i<segments;i++){const j=(i+1)%n;const vm=(speeds[i]+speeds[j])/2;if(vm<0.02)throw new Error('Deze setup kan het circuit niet afleggen. Controleer grip, vermogen en weerstand.');const dt=ds/vm;const ax=(speeds[j]**2-speeds[i]**2)/(2*ds);const k=(track.points[i].k+track.points[j].k)/2;const f=forces(vm);const wheelForce=inertia*ax+f.drag+f.rolling;const wheelPower=wheelForce*vm;const inputPower=Math.max(0,wheelPower)/(v.efficiency/100)+v.auxKw*1000;const recovery=Math.min(v.regenKw*1000,Math.max(0,-wheelPower)*(v.efficiency/100));
     let limitedRecovery=recovery;const volts=voltage(soc);if(electrical&&v.chargeCurrent!=null)limitedRecovery=Math.min(limitedRecovery,volts*v.chargeCurrent);
     if(socModel&&soc>=1)limitedRecovery=0;const terminal=inputPower-limitedRecovery;
-    const res=electrical?(v.packResistance??0):0;const current=electrical?(res>0?(volts-Math.sqrt(Math.max(0,volts*volts-4*res*terminal)))/(2*res):terminal/volts):null;
+    const res=electrical?(v.packResistance??0):0;const current=electrical?(openCircuit&&res>0?(volts-Math.sqrt(Math.max(0,volts*volts-4*res*terminal)))/(2*res):terminal/volts):null;
     const heatPower=electrical?current*current*res:0;const chemical=terminal+heatPower;
     const limit=batteryLimit(soc,temp);availableChange=Math.max(availableChange,Math.abs(available[i]-limit));available[i]=limit;
-    samples.push({...track.points[i],speed:speeds[i]*3.6,time,energy:energy/3.6e6,ax:ax/G,ay:vm*vm*k/G,power:terminal/1000,downforce:f.down,drag:f.drag,dt,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:electrical?volts-current*res:null,current,lossKw:heatPower/1000,availablePower:limit/1000});
+    samples.push({...track.points[i],speed:speeds[i]*3.6,time,energy:energy/3.6e6,ax:ax/G,ay:vm*vm*k/G,power:terminal/1000,downforce:f.down,drag:f.drag,dt,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:electrical?(openCircuit?volts-current*res:volts):null,current,lossKw:heatPower/1000,availablePower:limit/1000});
     time+=dt;energy+=chemical*dt;gross+=(inputPower+heatPower)*dt;regen+=limitedRecovery*dt;heat+=heatPower*dt;
     if(socModel){soc-=chemical*dt/(v.batteryKwh*3.6e6);if(soc<-.00001)throw new Error('Bruikbare accu-energie op vóór de finish. Pas capaciteit/start-SOC aan of kies een kortere test.');soc=Math.min(1,Math.max(0,soc));}
     if(thermalModel){const capacity=v.heatCapacity*1000,coefficient=v.ambientTemp!=null?(v.cooling??0):0;if(coefficient>0){const decay=Math.exp(-coefficient*dt/capacity);temp=v.ambientTemp+(temp-v.ambientTemp)*decay+heatPower/coefficient*(1-decay);}else temp+=heatPower*dt/capacity;}

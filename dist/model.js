@@ -1,4 +1,4 @@
-export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten' };
+export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten', derived:'Afgeleid' };
 export const FIELDS = [
   {key:'downforce60',group:'aero',label:'Downforce bij 60 km/u',unit:'N',min:0,max:20000,step:1,fallback:0,hint:'Totale neerwaartse kracht. Leeg = geen downforce.'},
   {key:'drag60',group:'aero',label:'Drag bij 60 km/u',unit:'N',min:0,max:10000,step:1,fallback:0,hint:'Totale luchtweerstand. Leeg = geen luchtweerstand.'},
@@ -37,6 +37,7 @@ export const FIELDS = [
     ['maxRpm','elo','Maximaal motortoerental','rpm',100,40000,100,'Samen met reductie en wielstraal begrenst dit de topsnelheid.'],
     ['gearEfficiency','elo','Mechanisch transmissierendement','%',40,100,.1,'Voor omrekening motorkoppel naar wielkracht. Leeg = 100% (expliciete aanname).'],
     ['packVoltage','elo','Pack-openklemspanning bij start','V',20,1000,1,'Voor stroom-/vermogenslimiet en I²R-verlies. Geen Arduino-sensorspanning.'],
+    ['busVoltage','elo','Gemeten klemspanning als referentie','V',20,1000,.01,'Als openklemspanning ontbreekt: constante klemspanningsbenadering. Geen nominale waarde of veiligheidsgrens. OCV-invoer heeft voorrang.'],
     ['emptyVoltage','elo','Openklemspanning bij 0% SOC','V',10,1000,1,'Met startspanning en accucapaciteit: lineaire OCV-benadering. Leeg = constante spanning.'],
     ['packResistance','elo','Elektrische packweerstand','Ω',0,2,.001,'Elektrochemische packweerstand, NIET resistance_ohm uit de NTC-logs.'],
     ['maxCurrent','elo','Maximale ontlaadstroom','A',1,1000,1,'BMS-/packlimiet; samen met packspanning voor beschikbaar wielvermogen.'],
@@ -67,7 +68,7 @@ export function parseCurve(text,definition){
   return rows.map(line=>{const parts=line.split(delim).map(s=>s.trim());const nums=parts.map(Number);if(parts.length!==header.length||parts.some(s=>!s)||nums.some(n=>!Number.isFinite(n)||n<0)||nums[0]<=prev)throw new Error('Curvepunten moeten eindig, positief en strikt oplopend in de eerste kolom zijn.');prev=nums[0];return nums;});
 }
 export const BASELINE = {
-  name:'Basis · FS 270',mode:'basic',curves:{},
+  name:'Basis · FS 270',mode:'basic',curves:{},sourceDetails:{},periods:{},
   values:{mass:270,driverMass:75,frontWeight:51,mu:1.65,maxSpeed:120,powerKw:60,driveForce:3200,downforce60:207,drag60:89,aeroBalance:null,density:null,cl:2.448,cd:1.054,rolling:null,brakeG:null,efficiency:null,regenKw:null,batteryKwh:null,auxKw:null,drive:'rwd'},
   sources:{mass:'provided',driverMass:'fictional',frontWeight:'assumption',mu:'fictional',maxSpeed:'fictional',powerKw:'fictional',driveForce:'fictional',downforce60:'cfd',drag60:'cfd',cl:'cfd',cd:'cfd',drive:'assumption'},
   notes:'Autogewicht: 270 kg. Gewichtsverdeling 51% voor / 49% achter is onzeker. Aero uit de aangeleverde analyse bij 60 km/u (iteratie 26138). Overige verplichte startwaarden zijn verzonnen en moeten worden vervangen door teamdata.'
@@ -93,7 +94,9 @@ export function sanitizeSetup(input){
   for(const f of FIELDS){values[f.key]=input?.values?.[f.key]??null;sources[f.key]=Object.hasOwn(SOURCE_LABELS,input?.sources?.[f.key])?input.sources[f.key]:'manual';}
   values.drive=input?.values?.drive??'rwd';sources.drive=Object.hasOwn(SOURCE_LABELS,input?.sources?.drive)?input.sources.drive:'manual';
   const curves={};for(const c of CURVES)curves[c.key]=String(input?.curves?.[c.key]??'').slice(0,20001);
-  return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,values,sources,notes:String(input?.notes??'').slice(0,4000)};
+  const sourceDetails={};for(const f of FIELDS){const d=input?.sourceDetails?.[f.key];if(d&&typeof d==='object')sourceDetails[f.key]={season:String(d.season??'').slice(0,40),file:String(d.file??'').slice(0,200),detail:String(d.detail??'').slice(0,1000)};}
+  const periods={};for(const key of ['elo','aero'])if(input?.periods?.[key])periods[key]=String(input.periods[key]).slice(0,40);
+  return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,sourceDetails,periods,values,sources,notes:String(input?.notes??'').slice(0,4000)};
 }
 export function effectiveValues(setup){
   const v={...setup.values};const fallbacks=[];
