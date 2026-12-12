@@ -9,7 +9,7 @@ const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',impo
 const historical=JSON.parse(await readFile(new URL('../dist/data/elo-previous-season-telemetry.json',import.meta.url)));
 test('aangevulde oude pre behoudt de oude mapwaarden en is direct simuleerbaar',()=>{
  const s=createSeasonCar(audit,{season:'old',historical});assert.deepEqual(validateSetup(s),[]);
- assert.equal(s.values.mass,243);assert.equal(s.values.downforce60,687*(60/80)**2);assert.equal(s.values.drag60,308*(60/80)**2);assert.equal(s.values.aeroBalance,42.7);
+ assert.equal(s.values.mass,243);assert.equal(s.values.downforce60,386.4375);assert.equal(s.values.drag60,173.25);assert.equal(s.values.aeroRefSpeed,41.5);assert.equal(s.values.aeroBalance,42.7);
  assert.equal(s.values.cl,null);assert.equal(s.values.cd,null);assert.equal(s.values.driverMass,75);assert.equal(s.values.maxCurrent,130);assert.equal(s.values.busVoltage,293.02);assert.equal(s.sources.mu,'assumption');assert.equal(s.sources.maxCurrent,'inherited');
  assert.deepEqual(s.periods,{mech:'2025/2026',elo:'2025/2026 + aanvullingen',aero:'2025/2026'});
  for(const key of ['mass','frontWeight','downforce60','drag60','aeroBalance','motorTorque','gearRatio','batteryKwh'])assert.ok(s.sourceDetails[key].file.startsWith('2025-2026/'),key);

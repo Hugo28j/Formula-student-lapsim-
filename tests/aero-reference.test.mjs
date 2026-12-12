@@ -26,7 +26,19 @@ test('v4 actualiseert nieuwe preset, niet oude auto of eigen snapshot',()=>{
  const custom={...clone(previous),id:'my-copy'};
  const state={carSeasonsVersion:3,saved:[old,previous,custom],draft:clone(previous)};
  const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,4);assert.deepEqual(next.saved[0],old);assert.deepEqual(next.saved[2],custom);
+ assert.equal(next.carSeasonsVersion,5);assert.deepEqual(next.saved[0],old);assert.deepEqual(next.saved[2],custom);
  assert.equal(next.draft.values.clA,4.1154);assert.equal(next.saved[1].values.aeroBalance,52.96);
  assert.deepEqual(installSeasonCars(next,audit,null),next);
+});
+
+test('v5 corrigeert uitsluitend oude referentiesnelheid in standaardpreset',()=>{
+ const old={...createSeasonCar(audit,{season:'old'}),id:OLD_CAR_ID},fresh={...createSeasonCar(audit),id:NEW_CAR_ID};
+ old.values.aeroRefSpeed=null;const snapshot={...clone(old),id:'old-copy'};
+ const state={carSeasonsVersion:4,saved:[old,fresh,snapshot],draft:clone(old)};
+ const next=installSeasonCars(state,audit,null);
+ assert.equal(next.saved[0].values.aeroRefSpeed,41.5);
+ assert.equal(next.saved[0].values.downforce60,386.4375);
+ assert.equal(next.saved[0].values.drag60,173.25);
+ assert.equal(next.draft.values.aeroRefSpeed,41.5);
+ assert.deepEqual(next.saved[1],fresh);assert.deepEqual(next.saved[2],snapshot);
 });

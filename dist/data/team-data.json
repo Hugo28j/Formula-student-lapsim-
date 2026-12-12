@@ -281,7 +281,7 @@
       "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5:B6",
-      "effect": "Oude auto gebruikt deze krachten omgerekend naar60 km/u. Nieuwe auto gebruikt eigen CFD; alleen de oude balans is als overgenomen aanname behouden."
+      "effect": "Historische formulierinterpretatie; voor de actieve oude preset geldt de gebruikerscorrectie: 386,4375/173,25 N bij 41,5 km/u. Nieuwe auto heeft eigen CFD en balans."
     },
     {
       "group": "elo",

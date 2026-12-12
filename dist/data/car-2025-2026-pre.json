@@ -88,20 +88,29 @@
     {
       "key": "downforce60",
       "value": 386.4375,
-      "source": "derived",
+      "source": "provided",
       "season": "2025/2026",
       "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5",
-      "detail": "687 N bij80 km/u × (60/80)² =386,4375 N bij60 km/u. Alleen de oude aerokaart; v²-omrekening is een zichtbare modelrelatie."
+      "detail": "386,4375 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt. Geen nieuwe CFD."
     },
     {
       "key": "drag60",
       "value": 173.25,
-      "source": "derived",
+      "source": "provided",
       "season": "2025/2026",
       "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5",
-      "detail": "308 N bij80 km/u × (60/80)² =173,25 N bij60 km/u. Alleen de oude aerokaart."
+      "detail": "173,25 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt."
+    },
+    {
+      "key": "aeroRefSpeed",
+      "value": 41.5,
+      "source": "provided",
+      "season": "2025/2026",
+      "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "locator": "Gebruikerscorrectie 12 december 2026",
+      "detail": "Beide aeropakketten op 41,5 km/u; bestaande oude krachtwaarden blijven gelijk."
     },
     {
       "key": "aeroBalance",
@@ -110,7 +119,7 @@
       "season": "2025/2026",
       "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B6",
-      "detail": "42,7% voor, bij de oude80-km/u-aerokaart."
+      "detail": "42,7% voor, oude aerokaart."
     }
   ],
   "context": [
@@ -183,7 +192,7 @@
       "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
       "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5:B6",
-      "effect": "Oude auto gebruikt deze krachten omgerekend naar60 km/u. Nieuwe auto gebruikt eigen CFD; alleen de oude balans is als overgenomen aanname behouden.",
+      "effect": "Historische formulierinterpretatie; voor de actieve oude preset geldt de gebruikerscorrectie: 386,4375/173,25 N bij 41,5 km/u.",
       "season": "2025/2026"
     },
     {

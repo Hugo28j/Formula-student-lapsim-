@@ -26,10 +26,10 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
   s.configuration={kind:'season-old',season:OLD_SEASON,description:'Alle beschikbare race-documentdata en historische Elo-referenties van vorig seizoen. Ontbrekende kritieke parameters blijven expliciete modelaannames.',hardware:'EMRAX 208 MV en DTI HV-550 volgens raceformulier. BAMOCAR 700-100 hoort bij een afzonderlijke oudere koeltest; de werkelijk gebruikte race-inverter is nog te bevestigen.',testCurrent:null};
   s.periods={mech:OLD_SEASON,elo:OLD_SEASON,aero:OLD_SEASON};
   for(const d of Object.values(s.sourceDetails))d.season=OLD_SEASON;
-  const scale=(60/80)**2;
-  assign(s,'downforce60',687*scale,'derived',OLD_SEASON,tvsd,'Vehicle Performance!B5: 687 N downforce bij 80 km/u × (60/80)² = 386,4375 N bij 60 km/u. Oude aerokaart; geen nieuwe CFD gebruikt.');
-  assign(s,'drag60',308*scale,'derived',OLD_SEASON,tvsd,'Vehicle Performance!B5: 308 N drag bij 80 km/u × (60/80)² = 173,25 N bij 60 km/u. Oude aerokaart.');
-  assign(s,'aeroBalance',42.7,'documented',OLD_SEASON,tvsd,'Vehicle Performance!B6: 42,7% voor, behorend bij de oude 80-km/u-aerokaart.');
+  assign(s,'downforce60',386.4375,'provided',OLD_SEASON,tvsd,'386,4375 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt. Geen nieuwe CFD.');
+  assign(s,'drag60',173.25,'provided',OLD_SEASON,tvsd,'173,25 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt.');
+  assign(s,'aeroRefSpeed',41.5,'provided',OLD_SEASON,tvsd,'Gebruikerscorrectie 12 december 2026: bestaande krachten bij 41,5 km/u.');
+  assign(s,'aeroBalance',42.7,'documented',OLD_SEASON,tvsd,'Vehicle Performance!B6: 42,7% voor, behorend bij de oude aerokaart.');
   for(const key of ['cl','cd']){s.values[key]=null;s.sources[key]='manual';delete s.sourceDetails[key];}
   assign(s,'maxCurrent',90,'assumption',OLD_SEASON,'TVSD_technical_knowledge.docx','Oud document noemt “fused on continuous 90A”. Hier alleen als expliciet conservatief simscenario gebruikt; een zekeringwaarde bewijst geen ingestelde inverterlimiet. ESF noemt andere stroomwaarden. Geen 40/130-A-data uit de nieuwe Testing Data-map gebruikt.');
   for(const entry of historical?.recommendedInputs??[]){
@@ -37,7 +37,7 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
     assign(s,entry.key,entry.value,'derived',OLD_SEASON,entry.sourceFile,entry.method+' '+entry.caveat+' Historische referentie, geen bewezen race-startconditie.');
   }
   wheelPower(s);
-  s.notes=`Volledige beschikbare auto ${OLD_SEASON}, volgens de door de gebruiker bevestigde bronindeling. Alles in de map 2025-2026 en alle overige oude bronnen behoren tot vorig seizoen, ook wanneer een bestandsnaam of formulier 2026 vermeldt. Oude aero:687/308 N bij80 km/u; omgerekend386,4375/173,25 N bij60 km/u. Geen nieuwe CFD of nieuwe CAN-instellingen. 243 kg zonder rijder; 43,21% voor. 90 A is een onzekere documentaanname, geen bevestigde race-instelling. Rijder75 kg, grip en rendement blijven aannames. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
+  s.notes=`Volledige beschikbare auto ${OLD_SEASON}, volgens de door de gebruiker bevestigde bronindeling. Alles in de map 2025-2026 en alle overige oude bronnen behoren tot vorig seizoen, ook wanneer een bestandsnaam of formulier 2026 vermeldt. Oude aero:386,4375/173,25 N bij41,5 km/u (gebruikerscorrectie). Geen nieuwe CFD of nieuwe CAN-instellingen. 243 kg zonder rijder; 43,21% voor. 90 A is een onzekere documentaanname, geen bevestigde race-instelling. Rijder75 kg, grip en rendement blijven aannames. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
 
   s.name=`FS ${NEW_SEASON} · updated auto`;
   s.configuration={kind:'season-new',season:NEW_SEASON,description:`Nieuwe aero-screenshots en nieuwe Testing Data (${testCurrent} A DC). Overige bruikbare voertuigdata is expliciet overgenomen uit ${OLD_SEASON}.`,hardware:'Nieuwe logs bevestigen DTI CAN-protocol en instellingen, geen exact inverter-/motortype of hardwarerevisie. Oude EMRAX-/aandrijflijngegevens zijn overgenomen; nieuw componentrendement, koppelcurve en thermiek ontbreken.',testCurrent};
@@ -88,7 +88,7 @@ function installLegacySeasonCars(state,audit,historical){
 }
 
 // Refresh only the built-in new car's aero; leave the old car and personal snapshots intact.
-export function installSeasonCars(state,audit,historical){
+function installAeroV4(state,audit,historical){
   if(state.carSeasonsVersion===4)return state;
   const s=clone(installLegacySeasonCars(state,audit,historical));
   const keys=['downforce60','drag60','aeroRefSpeed','clA','cdA','aeroArea','aeroBalance','cl','cd'];
@@ -105,4 +105,23 @@ export function installSeasonCars(state,audit,historical){
   s.saved=(s.saved??[]).map(car=>car.id===NEW_CAR_ID?refresh(car):car);
   if(s.draft?.configuration?.kind==='season-new')refresh(s.draft);
   s.carSeasonsVersion=4;return s;
+}
+
+// Correct the reference speed of the built-in 2025/26 car; keep its numerical forces.
+export function installSeasonCars(state,audit,historical){
+  if(state.carSeasonsVersion===5)return state;
+  const s=clone(installAeroV4(state,audit,historical));
+  const fresh=createSeasonCar(audit,{season:'old',historical});
+  function correct(car){
+    for(const key of ['downforce60','drag60','aeroRefSpeed','aeroBalance']){
+      if(key!=='aeroRefSpeed'&&car.values[key]!==fresh.values[key])continue;
+      if(key==='aeroRefSpeed'&&car.values[key]!=null&&car.values[key]!==60&&car.values[key]!==41.5)continue;
+      car.values[key]=fresh.values[key];car.sources[key]=fresh.sources[key];
+      car.sourceDetails??={};car.sourceDetails[key]=fresh.sourceDetails[key];
+    }
+    return car;
+  }
+  s.saved=(s.saved??[]).map(car=>car.id===OLD_CAR_ID?correct(car):car);
+  if(s.draft?.configuration?.kind==='season-old'&&s.draft.values.downforce60===386.4375&&s.draft.values.drag60===173.25)correct(s.draft);
+  s.carSeasonsVersion=5;return s;
 }

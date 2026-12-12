@@ -19,9 +19,10 @@ export function folderPreManifest(audit,{supplement=null}={}){
   if(entry)inputs.push({...entry,file:PATHS[file],season:'2025/2026'});
  }
  const file=PATHS[TVSD];
- inputs.push({key:'downforce60',value:687*(60/80)**2,source:'derived',season:'2025/2026',file,locator:'Vehicle Performance!B5',detail:'687 N bij80 km/u × (60/80)² =386,4375 N bij60 km/u. Alleen de oude aerokaart; v²-omrekening is een zichtbare modelrelatie.'});
- inputs.push({key:'drag60',value:308*(60/80)**2,source:'derived',season:'2025/2026',file,locator:'Vehicle Performance!B5',detail:'308 N bij80 km/u × (60/80)² =173,25 N bij60 km/u. Alleen de oude aerokaart.'});
- inputs.push({key:'aeroBalance',value:42.7,source:'documented',season:'2025/2026',file,locator:'Vehicle Performance!B6',detail:'42,7% voor, bij de oude80-km/u-aerokaart.'});
+ inputs.push({key:'downforce60',value:386.4375,source:'provided',season:'2025/2026',file,locator:'Vehicle Performance!B5',detail:'386,4375 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt. Geen nieuwe CFD.'});
+ inputs.push({key:'drag60',value:173.25,source:'provided',season:'2025/2026',file,locator:'Vehicle Performance!B5',detail:'173,25 N bij 41,5 km/u, referentiesnelheid door gebruiker gecorrigeerd op 12 december 2026; eerdere 80/60-km/u-interpretatie vervalt.'});
+ inputs.push({key:'aeroRefSpeed',value:41.5,source:'provided',season:'2025/2026',file,locator:'Gebruikerscorrectie 12 december 2026',detail:'Beide aeropakketten op 41,5 km/u; bestaande oude krachtwaarden blijven gelijk.'});
+ inputs.push({key:'aeroBalance',value:42.7,source:'documented',season:'2025/2026',file,locator:'Vehicle Performance!B6',detail:'42,7% voor, oude aerokaart.'});
  const context=(audit.context??[]).flatMap(entry=>{
   const files=String(entry.file).split('; ').map(f=>PATHS[f]);
   return files.every(Boolean)?[{...entry,file:files.join('; '),season:'2025/2026'}]:[];
