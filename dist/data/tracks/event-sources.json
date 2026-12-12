@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fsg19",
+    "title": "FSG 2019 · Driverless (reconstructie)",
+    "file": "data/tracks/fsg19.csv",
+    "closed": true,
+    "source": "https://github.com/papalotis/layout-merchant/blob/9395a998462fdc7511d31af2b59c0a5bb108d80b/layouts/fsg19.json",
+    "sourceRepository": "papalotis/layout-merchant",
+    "commit": "9395a998462fdc7511d31af2b59c0a5bb108d80b",
+    "license": "MIT",
+    "licenseFile": "data/licenses/layout-merchant.txt",
+    "kind": "Onofficiële reconstructie",
+    "description": "Afgeleid van vanuit wedstrijdvideo gedigitaliseerde kegelposities. De bron schat de schaal; afstanden en rondetijden zijn indicatief.",
+    "conversion": "Geordende gele en blauwe grenzen gekoppeld met monotone dynamic-time-warping op onderlinge afstand (stapkosten 1 voor horizontaal/verticaal). Middelpunten geïnterpoleerd op gelijke booglengte (500 punten); vier cyclische binomiale gladstrijkingen (1,4,6,4,1)/16. Start op dichtstbijzijnde punt bij bron-timinglijn. Geen geoptimaliseerde racelijn.",
+    "lengthMetersDerived": 252.3943022840231
+  },
+  {
+    "id": "fsg23",
+    "title": "FSG 2023 · Driverless (reconstructie)",
+    "file": "data/tracks/fsg23.csv",
+    "closed": true,
+    "source": "https://github.com/papalotis/layout-merchant/blob/9395a998462fdc7511d31af2b59c0a5bb108d80b/layouts/fsg23.json",
+    "sourceRepository": "papalotis/layout-merchant",
+    "commit": "9395a998462fdc7511d31af2b59c0a5bb108d80b",
+    "license": "MIT",
+    "licenseFile": "data/licenses/layout-merchant.txt",
+    "kind": "Onofficiële reconstructie",
+    "description": "Afgeleid van vanuit wedstrijdvideo gedigitaliseerde kegelposities. De bron schat de schaal; afstanden en rondetijden zijn indicatief.",
+    "conversion": "Geordende gele en blauwe grenzen gekoppeld met monotone dynamic-time-warping op onderlinge afstand (stapkosten 1 voor horizontaal/verticaal). Middelpunten geïnterpoleerd op gelijke booglengte (500 punten); vier cyclische binomiale gladstrijkingen (1,4,6,4,1)/16. Start op dichtstbijzijnde punt bij bron-timinglijn. Geen geoptimaliseerde racelijn.",
+    "lengthMetersDerived": 339.7705730510729
+  }
+]
