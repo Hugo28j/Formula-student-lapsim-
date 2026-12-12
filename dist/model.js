@@ -102,7 +102,7 @@ export function sanitizeSetup(input){
   const curves={};for(const c of CURVES)curves[c.key]=String(input?.curves?.[c.key]??'').slice(0,20001);
   const sourceDetails={};for(const f of [...FIELDS,{key:'drive'}]){const d=input?.sourceDetails?.[f.key];if(d&&typeof d==='object')sourceDetails[f.key]={season:String(d.season??'').slice(0,40),file:String(d.file??'').slice(0,200),detail:String(d.detail??'').slice(0,1000)};}
   const periods={};for(const key of ['elo','aero','mech'])if(input?.periods?.[key])periods[key]=String(input.periods[key]).slice(0,40);
-  const c=input?.configuration;const configuration=c&&typeof c==='object'?{kind:['season-old','season-new'].includes(c.kind)?c.kind:'custom',season:String(c.season??'').slice(0,40),description:String(c.description??'').slice(0,1000),hardware:String(c.hardware??'').slice(0,1000),testCurrent:[40,130].includes(c.testCurrent)?c.testCurrent:null}:null;
+  const c=input?.configuration;const configuration=c&&typeof c==='object'?{kind:['season-old','season-new','season-planned'].includes(c.kind)?c.kind:'custom',season:String(c.season??'').slice(0,40),description:String(c.description??'').slice(0,1000),hardware:String(c.hardware??'').slice(0,1000),testCurrent:[40,130].includes(c.testCurrent)?c.testCurrent:null}:null;
   return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,sourceDetails,periods,values,sources,notes:String(input?.notes??'').slice(0,4000),...(configuration?{configuration}:{})};
 }
 export function aeroCoefficients(values){

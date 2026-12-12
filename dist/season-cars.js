@@ -7,6 +7,7 @@ export const OLD_SEASON='2025/2026';
 export const NEW_SEASON='2026/2027';
 export const OLD_CAR_ID='car-fs-2025-2026-v1';
 export const NEW_CAR_ID='car-fs-2026-2027-v1';
+export const PLANNED_CAR_ID='car-fs-2026-2027-planned-v1';
 const tvsd='FSG26_TVSD_VUB_Car43_Form.xlsx';
 
 function assign(s,key,value,source,season,file,detail){
@@ -18,6 +19,7 @@ function wheelPower(s){
 }
 
 export function createSeasonCar(audit,{season='new',testCurrent=130,historical=null}={}){
+  if(season==='planned')return createPlannedCar(audit,historical);
   if(!['old','new'].includes(season))throw new Error('Onbekend autoseizoen.');
   if(season==='old')return createFolderPre(audit,{supplement:createSeasonCar(audit,{season:'new',testCurrent,historical})});
   // Use the race documents as the common vehicle, never the generic 367-kg template.
@@ -127,7 +129,7 @@ function installAeroV5(state,audit,historical){
   s.carSeasonsVersion=5;return s;
 }
 
-export function installSeasonCars(state,audit,historical){
+function installEloV6(state,audit,historical){
   if(state.carSeasonsVersion===6)return state;
   const s=clone(installAeroV5(state,audit,historical));
   function refreshElo(car,old){
@@ -150,4 +152,35 @@ export function installSeasonCars(state,audit,historical){
   s.saved=(s.saved??[]).map(car=>car.id===OLD_CAR_ID?refreshElo(car,true):car.id===NEW_CAR_ID?refreshElo(car,false):car);
   if(['season-old','season-new'].includes(s.draft?.configuration?.kind))refreshElo(s.draft,s.draft.configuration.kind==='season-old');
   s.carSeasonsVersion=6;return s;
+}
+
+function createPlannedCar(audit,historical){
+  const s=createSeasonCar(audit,{season:'new',historical,testCurrent:130});
+  const file='Design Meeting 30 augustus 2026 · ontwerpbeslissingen';
+  const set=(key,value,source,detail)=>assign(s,key,value,source,NEW_SEASON,file,detail);
+  s.name='FS 2026/2027 · Planned';
+  s.configuration={kind:'season-planned',season:NEW_SEASON,description:'Ontwerpscenario: nieuwe CFD, 357 V / 3,62 kWh batterij, twee luchtgekoelde motoren, twee inverters en twee tandwielkasten. Geen gemeten complete wagen.',hardware:'Gepland: 2 × EMRAX 208 luchtgekoeld, 2 × DTI, 2 × gearbox, 5 × 17S1P accu, 24 V LV. RWD. Stroom, koppel, reductie en rendement moeten nog worden bevestigd.',testCurrent:130};
+  s.periods={mech:NEW_SEASON+' gepland',elo:NEW_SEASON+' gepland',aero:NEW_SEASON};
+  set('mass',251,'assumption','243 kg oude auto + 8 kg uit geplande powertrain (34 → 42 kg). Batterij-, koeling-, bekabeling- en overige massaverschillen nog onbekend.');
+  set('busVoltage',357,'assumption','357 V is gekozen maximale packspanning, hier optimistisch als constante klemspanningsreferentie gebruikt. Onder belasting kan deze lager zijn.');
+  set('batteryKwh',3.62,'assumption','3,62 kWh opgegeven ontwerp-capaciteit. Bruikbare fractie nog onbekend; voorlopig volledige waarde als simulatiescenario.');
+  set('maxCurrent',130,'assumption','130 A totale DC-packstroom voor beide inverters samen, niet 130 A per inverter. Overgenomen scenario; nieuwe limiet niet bevestigd.');
+  set('maxAcCurrent',300,'assumption','300 A per inverter voorlopig overgenomen, niet 600 A packstroom. Alleen documentatie, geen afzonderlijke AC-koppelbegrenzing.');
+  set('motorTorque',108,'assumption','2 × 54 Nm als som over beide motoren; gelijktijdige beschikbaarheid nog niet bevestigd.');
+  set('driveForce',s.values.motorTorque*s.values.gearRatio*(s.values.gearEfficiency/100)/s.values.wheelRadius,'assumption','Afgeleid uit som motorkoppel 108 Nm, overgenomen reductie 4,8, transmissierendement 95% en wielstraal 0,2032 m.');
+  set('frontWeight',s.values.frontWeight,'assumption','Oude statische aslastverdeling voorlopig behouden; nieuwe weging nodig.');
+  set('regenKw',0,'assumption','Regeneratie nog niet definitief ingepland; standaard uit. Optioneel 10 kW als apart scenario testen.');
+  wheelPower(s);
+  s.notes='Planned 2026/2027: ontwerpbeslissingen van 30 augustus 2026. 251 kg is deelraming, 75 kg rijder. 357 V is maximale spanning, 3,62 kWh nominale ontwerp-capaciteit. Twee EMRAX 208 / DTI / tandwielkasten als RWD; somkoppel 108 Nm en totale DC-limiet 130 A zijn aannames. Reductie, grip, aslast, rendement en toerental overgenomen. Regen standaard uit; 10 kW is optioneel. Zelfde nieuwe CFD als updated auto. Geen kalibratie op rondetijd.';
+  return sanitizeSetup(s);
+}
+export function installSeasonCars(state,audit,historical){
+  if(state.carSeasonsVersion===7&&state.saved?.some(v=>v.id===PLANNED_CAR_ID))return state;
+  const s=clone(state.carSeasonsVersion>=6?state:installEloV6(state,audit,historical));
+  s.saved??=[];
+  if(!s.saved.some(v=>v.id===PLANNED_CAR_ID)&&s.saved.length<100){
+    s.saved.push({...createSeasonCar(audit,{season:'planned',historical}),id:PLANNED_CAR_ID,createdAt:new Date().toISOString()});
+  }
+  s.carSeasonsVersion=7;
+  return s;
 }
