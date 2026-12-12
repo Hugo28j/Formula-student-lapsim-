@@ -1,6 +1,7 @@
 import {clone,sanitizeSetup} from './model.js';
 import {createTeamSetup} from './team-data.js';
 import {createFolderPre} from './folder-pre.js';
+import {applyCommonDriver} from './shared-driver.js';
 
 export const OLD_SEASON='2025/2026';
 export const NEW_SEASON='2026/2027';
@@ -18,7 +19,7 @@ function wheelPower(s){
 
 export function createSeasonCar(audit,{season='new',testCurrent=130,historical=null}={}){
   if(!['old','new'].includes(season))throw new Error('Onbekend autoseizoen.');
-  if(season==='old')return createFolderPre(audit);
+  if(season==='old')return createFolderPre(audit,{supplement:createSeasonCar(audit,{season:'new',testCurrent,historical})});
   // Use the race documents as the common vehicle, never the generic 367-kg template.
   const s=createTeamSetup(audit,{assumptions:true});
   s.name=`FS ${OLD_SEASON} · volledige auto`;
@@ -53,19 +54,20 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
   assign(s,'maxCurrent',profile.current,'measured',NEW_SEASON,profile.file,profile.detail+' Nieuwe Testing Data volgens gebruiker; geen universele endurance-instelling.');
   wheelPower(s);
   s.notes=`Updated auto ${NEW_SEASON}. Nieuwe invoer:CFD207 N downforce/89 N drag bij60 km/u, −Cl2,448/Cd1,054; DTI CAN-testinstelling${testCurrent} A DC. Rest van de voertuigdata is uit ${OLD_SEASON} overgenomen totdat actuele waarden beschikbaar zijn. Ook oude spanning/starttemperatuur zijn alleen overgenomen referenties. Nieuwe massa/aslasten, aero-balans, exact elektronica-type, rendement/koppel- en thermische curves ontbreken. De ${testCurrent} A hoort bij de gekozen test en is geen algemene hardwarelimiet. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
-  return sanitizeSetup(s);
+  return sanitizeSetup(applyCommonDriver(s));
 }
 
 export function installSeasonCars(state,audit,historical){
-  if(state.carSeasonsVersion===2)return state;
-  if(state.carSeasonsVersion===1){
+  if(state.carSeasonsVersion===3)return state;
+  if([1,2].includes(state.carSeasonsVersion)){
     const s=clone(state),previous=s.saved?.find(v=>v.id===OLD_CAR_ID);
     const replaceDraft=previous&&JSON.stringify(sanitizeSetup(s.draft))===JSON.stringify(sanitizeSetup(previous));
-    const pre=createFolderPre(audit);
+    const pre=createSeasonCar(audit,{season:'old',historical});
     s.saved=(s.saved??[]).map(v=>v.id===OLD_CAR_ID?{...pre,id:OLD_CAR_ID,createdAt:v.createdAt}:v);
     if(!previous&&s.saved.length<100)s.saved.push({...pre,id:OLD_CAR_ID,createdAt:new Date().toISOString()});
     if(replaceDraft)s.draft=clone(pre);
-    s.carSeasonsVersion=2;return s;
+    for(const setup of s.saved)applyCommonDriver(setup);if(s.draft)applyCommonDriver(s.draft);
+    s.carSeasonsVersion=3;return s;
   }
   const s=clone(state),obsolete=new Set(['baseline','elo2025-aero2026-v1','team-test130','team-test40','team-source','team-legacy']);
   s.saved=(s.saved??[]).filter(v=>!obsolete.has(v.id)&&![OLD_CAR_ID,NEW_CAR_ID].includes(v.id));
@@ -74,6 +76,7 @@ export function installSeasonCars(state,audit,historical){
   // Preserve all user snapshots. Built-in cars remain available through their load buttons at the storage limit.
   for(const [id,p] of [[OLD_CAR_ID,old],[NEW_CAR_ID,updated]])if(s.saved.length<100)s.saved.push({...p,id,createdAt:now});
   if(s.draft&&Object.entries(s.draft.values??{}).some(([k,v])=>v!=null&&s.draft.sources?.[k]==='manual')&&s.saved.length<100)s.saved.push({...s.draft,name:'Archief vóór seizoensauto’s · '+s.draft.name,id:'pre-season-'+Date.now(),createdAt:now});
-  s.draft=updated;s.compareId=s.saved.some(v=>v.id===OLD_CAR_ID)?OLD_CAR_ID:'';s.carSeasonsVersion=2;s.teamDataVersion=1;
+  s.draft=updated;s.compareId=s.saved.some(v=>v.id===OLD_CAR_ID)?OLD_CAR_ID:'';s.carSeasonsVersion=3;s.teamDataVersion=1;
+  for(const setup of s.saved)applyCommonDriver(setup);applyCommonDriver(s.draft);
   return s;
 }

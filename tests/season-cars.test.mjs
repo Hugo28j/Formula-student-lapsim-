@@ -7,13 +7,12 @@ import {sanitizeSetup,validateSetup,clone} from '../dist/model.js';
 import {simulate,makeAcceleration,makeSkidpad,prepareTrack,parseTrackCSV} from '../dist/sim.js';
 const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',import.meta.url)));
 const historical=JSON.parse(await readFile(new URL('../dist/data/elo-previous-season-telemetry.json',import.meta.url)));
-test('oude pre bevat uitsluitend mapdata en laat ontbrekende verplichte invoer leeg',()=>{
- const s=createSeasonCar(audit,{season:'old',historical});assert.deepEqual(validateSetup(s).map(e=>e.key).sort(),['driverMass','driveForce','maxSpeed','mu','powerKw'].sort());
+test('aangevulde oude pre behoudt de oude mapwaarden en is direct simuleerbaar',()=>{
+ const s=createSeasonCar(audit,{season:'old',historical});assert.deepEqual(validateSetup(s),[]);
  assert.equal(s.values.mass,243);assert.equal(s.values.downforce60,687*(60/80)**2);assert.equal(s.values.drag60,308*(60/80)**2);assert.equal(s.values.aeroBalance,42.7);
- for(const key of ['cl','cd','maxCurrent','busVoltage','initialTemp','driverMass','mu','muLong','efficiency','gearEfficiency','wheelRadius','rolling','driveForce','powerKw','maxSpeed'])assert.equal(s.values[key],null,key);
- assert.deepEqual(s.periods,{mech:'2025/2026',elo:'2025/2026',aero:'2025/2026'});
- assert.ok(Object.values(s.sourceDetails).every(d=>d.file.startsWith('2025-2026/')));
- for(const [key,value] of Object.entries(s.values))if(value!=null)assert.ok(['documented','derived'].includes(s.sources[key]),key);
+ assert.equal(s.values.cl,null);assert.equal(s.values.cd,null);assert.equal(s.values.driverMass,75);assert.equal(s.values.maxCurrent,130);assert.equal(s.values.busVoltage,293.02);assert.equal(s.sources.mu,'assumption');assert.equal(s.sources.maxCurrent,'inherited');
+ assert.deepEqual(s.periods,{mech:'2025/2026',elo:'2025/2026 + aanvullingen',aero:'2025/2026'});
+ for(const key of ['mass','frontWeight','downforce60','drag60','aeroBalance','motorTorque','gearRatio','batteryKwh'])assert.ok(s.sourceDetails[key].file.startsWith('2025-2026/'),key);
 });
 test('updated auto gebruikt nieuwe CFD en testinstellingen en markeert oude basis expliciet',()=>{
  const old=createSeasonCar(audit,{season:'old',historical});
@@ -24,9 +23,9 @@ test('eenmalige migratie voegt twee duidelijke auto’s toe en bewaart eigen sna
  const custom={...createTeamSetup(audit,{assumptions:true}),id:'user-snapshot',name:'Mijn opgeslagen auto',createdAt:'2026-12-12'};
  const draft=clone(custom);draft.values.mass=250;draft.sources.mass='manual';
  const state={saved:[custom,{...custom,id:'team-test130'}],draft,customTracks:[{id:'mijn-circuit'}],trackId:'fsg-endurance-germany'};
- const migrated=installSeasonCars(state,audit,historical);assert.ok(migrated.saved.some(s=>s.id===OLD_CAR_ID));assert.ok(migrated.saved.some(s=>s.id===NEW_CAR_ID));assert.deepEqual(migrated.saved.find(s=>s.id==='user-snapshot'),custom);assert.ok(migrated.saved.some(s=>s.values.mass===250));assert.ok(!migrated.saved.some(s=>s.id==='team-test130'));assert.equal(migrated.compareId,OLD_CAR_ID);assert.equal(migrated.draft.configuration.kind,'season-new');assert.deepEqual(migrated.customTracks,state.customTracks);assert.equal(state.carSeasonsVersion,undefined);assert.deepEqual(installSeasonCars(migrated,audit,historical),migrated);
+ const migrated=installSeasonCars(state,audit,historical);assert.ok(migrated.saved.some(s=>s.id===OLD_CAR_ID));assert.ok(migrated.saved.some(s=>s.id===NEW_CAR_ID));assert.deepEqual(migrated.saved.find(s=>s.id==='user-snapshot').values,custom.values);assert.equal(migrated.saved.find(s=>s.id==='user-snapshot').name,custom.name);assert.ok(migrated.saved.some(s=>s.values.mass===250));assert.ok(!migrated.saved.some(s=>s.id==='team-test130'));assert.equal(migrated.compareId,OLD_CAR_ID);assert.equal(migrated.draft.configuration.kind,'season-new');assert.deepEqual(migrated.customTracks,state.customTracks);assert.equal(state.carSeasonsVersion,undefined);assert.deepEqual(installSeasonCars(migrated,audit,historical),migrated);
 });
-test('de pre rekent niet met ontbrekende kritieke data; updated auto blijft simuleerbaar',async()=>{
+test('beide auto’s rekenen door met dezelfde rijdermassa zonder100s-kalibratie',async()=>{
  const track={...prepareTrack(parseTrackCSV(await readFile(new URL('../dist/data/tracks/fsg-endurance-germany.csv',import.meta.url),'utf8'))),event:'endurance'};
- for(const t of [track,makeAcceleration(),makeSkidpad()]){assert.throws(()=>simulate(createSeasonCar(audit,{season:'old',historical}),t),/verplicht/);const r=simulate(createSeasonCar(audit,{historical}),t);assert.ok(r.converged);assert.ok(r.time>0&&Number.isFinite(r.energy));}assert.equal(audit.reference.calibrated,false);
+ for(const season of ['old','new'])for(const t of [track,makeAcceleration(),makeSkidpad()]){const setup=createSeasonCar(audit,{season,historical});assert.equal(setup.values.driverMass,75);const r=simulate(setup,t);assert.ok(r.converged);assert.ok(r.time>0&&Number.isFinite(r.energy));}assert.equal(audit.reference.calibrated,false);
 });

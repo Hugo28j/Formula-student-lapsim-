@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "FS 2025/2026 · pre",
   "sourceRoot": "2025-2026",
-  "policy": "Uitsluitend beoordeelde documenten uit de map2025-2026. Geen waarden uit LORA, losse invertertests, oude lapsimtemplates, nieuwe Testing Data of nieuwe CFD. Geen aanvullende getallen verzonnen.",
+  "policy": "Map2025-2026 vormt de oude voertuigbasis. Alleen ontbrekende invoer is op verzoek aangevuld uit de actuele configuratie; aanvullingen hebben een eigen bron en label. Rijdermassa overal75 kg.",
   "inputs": [
     {
       "key": "mass",
@@ -241,7 +241,113 @@
       "season": "2025/2026"
     }
   ],
-  "missingRequired": [
+  "supplementInputs": [
+    {
+      "key": "mu",
+      "value": 1.44,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Oud model: laterale μ 1,8 × gripfactor 0,8 = 1,44. Ongekalibreerde modelaanname, geen bandmeting."
+    },
+    {
+      "key": "maxSpeed",
+      "value": 95.7557440814169,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + TVSD_technical_knowledge.docx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Afgeleid uit 6000 rpm, 4,8 en nominale straal 0,2032 m. Geometrisch plafond, geen voorspelde werkelijk haalbare topsnelheid."
+    },
+    {
+      "key": "rolling",
+      "value": 0.001,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Absolute waarde van oude model-Crr −0,001; onze tekenconventie gebruikt positieve weerstand. Geen coastdownmeting."
+    },
+    {
+      "key": "powerKw",
+      "value": 34.283339999999995,
+      "source": "assumption",
+      "season": "2026/2027",
+      "file": "Afleiding uit gekozen configuratie",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. min(60 kW DC, 130 A × 293.02 V) × aangenomen 90% = 34.283339999999995 kW wielplafond. Geen gemeten wielvermogen; constante klemreferentie."
+    },
+    {
+      "key": "driveForce",
+      "value": 1211.8110236220473,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + TVSD_technical_knowledge.docx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. 54 Nm continu × 4,8 × aangenomen 95% / nominale 0,2032 m. Geen gemeten wielkracht."
+    },
+    {
+      "key": "efficiency",
+      "value": 90,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "Modelaanname",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. 90% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt."
+    },
+    {
+      "key": "muLong",
+      "value": 1.28,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Oud model: longitudinale μ 1,6 × gripfactor 0,8 = 1,28. Ongekalibreerde modelaanname."
+    },
+    {
+      "key": "wheelRadius",
+      "value": 0.2032,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "FSG26_TVSD_VUB_Car43_Form.xlsx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. 16 inch buitendiameter / 2 = 0,2032 m onbelast nominaal uit Vehicle Performance!D15. Dynamische rolstraal ontbreekt."
+    },
+    {
+      "key": "gearEfficiency",
+      "value": 95,
+      "source": "assumption",
+      "season": "2025/2026",
+      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. 95% voor één kettingoverbrenging aangenomen, ontleend aan oude modeltrap. Geen gemeten transmissierendement."
+    },
+    {
+      "key": "busVoltage",
+      "value": 293.02,
+      "source": "inherited",
+      "season": "2025/2026",
+      "file": "LORA_dashboard.html",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Mediaan van de som van de 3 BMS-segmentspanningen in 88.847 volledige dashboardrijen; alle 3 moeten eindig, niet-null en >0 V zijn. De HTML-as yaxis3 vermeldt Voltage [V]. Constante historische klemspanningsreferentie voor een benadering, geen OCV, fabrikantnominaal, actuele auto-eigenschap of veiligheidslimiet. BMS-kanalen bevatten artefacten; Vdc Bus wijkt typisch circa +12,4 af. Rijen bevatten herhaalde hele-seconde timestamps. Secondegebalanceerde mediaan is 292,90 V; gebruik ongeveer 293 V en schijnprecisie vermijden. Historische referentie, geen bewezen race-startconditie."
+    },
+    {
+      "key": "maxCurrent",
+      "value": 130,
+      "source": "inherited",
+      "season": "2026/2027",
+      "file": "Testing Data/Data/test_ac/test remtest1(in).csv",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. DtiMinMaxDcCurrent0x4C4:maxDC en availableMaxDC130 A in4154 statusframes. Ook130 A in droneport/fablab. Testconfiguratie, geen bewijs dat dit huidige endurance-instelling is. Nieuwe Testing Data volgens gebruiker; geen universele endurance-instelling."
+    },
+    {
+      "key": "initialTemp",
+      "value": 17.05,
+      "source": "inherited",
+      "season": "2025/2026",
+      "file": "LORA_dashboard_first_tests.html",
+      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Per dashboardrij het ongewogen gemiddelde van 3 segmentgemiddeldetemperaturen. Per unieke seconde de mediaan van die rijgemiddelden. Beginreferentie = mediaan van de eerste 10 volledige seconden (13:24:32–13:24:41). Eerste seconde: segmentmedianen 17,075 / 17,0625 / 17,0125 °C; combinatie 17,05 °C. HTML yaxis4 vermeldt Temperature [°C]. Historische gemiddelde temperatuurreferentie; geen hotspot, BMS-limiet of voorspelling van de actuele starttemperatuur. Filter: alle drie brontemperaturen eindig, niet-null en >0 °C. Geen bovengrens toegepast en geen interpolatie over gaten. Historische referentie, geen bewezen race-startconditie."
+    },
+    {
+      "key": "driverMass",
+      "value": 75,
+      "source": "assumption",
+      "season": "gemeenschappelijk",
+      "file": "Gemeenschappelijke siminvoer",
+      "detail": "75 kg rijdermassa op verzoek overal gelijk; geen gemeten rijdermassa."
+    }
+  ],
+  "missingFromFolder": [
     {
       "key": "driverMass",
       "label": "Massa rijder",
@@ -268,10 +374,10 @@
       "unit": "N"
     }
   ],
+  "missingRequired": [],
   "notes": [
-    "Nominale packspanning266,4 V is documentcontext, geen gemeten klemspanning of OCV.",
-    "90 A zekeringopgave en ESF-stroomratings bewijzen geen ingestelde DC-stroomlimiet; maxCurrent blijft leeg.",
-    "Band16inch geeft een onbelaste nominale straal0,2032 m, geen gemeten dynamische rolstraal; wheelRadius blijft leeg.",
-    "Rendement, rijdermassa, grip, wielkracht/-vermogen en rolweerstand zijn niet uit andere bronnen aangevuld."
+    "Oorspronkelijke voertuigwaarden en de oude aero blijven behouden.",
+    "Aangevulde stroom, spanning, rendement, grip en wielkracht/-vermogen vormen een vergelijkingsscenario; geen reconstructie van de oude race-instellingen.",
+    "Er is geen nieuwe geometrie, packweerstand, thermiek of motorcurve verzonnen."
   ]
 }
