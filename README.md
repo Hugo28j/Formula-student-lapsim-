@@ -47,7 +47,7 @@ Zelfgeschreven quasi-steady-state puntmassamodel op de circuitmiddenlijn, circa 
 
 Wielkracht en wielvermogen vormen afzonderlijke limieten. Wielwerk, rendement, hulpverbruik en optionele begrensde regeneratie bepalen energie. Alle standaardcircuitberekeningen zijn vliegende ronden.
 
-Geen geoptimaliseerde racelijn, lastoverdracht, lastgevoelig bandenmodel, slipdynamica, ophangingsmodel, hoogte/banking, batterijspannings/SOC-model of thermische vermogensafname. De rekenkern is getest tegen analytische gevallen, maar nog niet gevalideerd tegen een echte auto of gemeten rondes. FSG-reconstructies hebben bovendien geschatte schaal. Resultaten zijn indicatieve setuptrends.
+Het basismodel bevat geen lastoverdracht of dynamisch packmodel. Geavanceerd kan onderstaande effecten activeren. Beide niveaus blijven QSS: geen geoptimaliseerde racelijn, transiënte slipdynamica, ophangingskinematica of hoogte/banking. De rekenkern is getest tegen analytische gevallen, maar nog niet gevalideerd tegen een echte auto of gemeten rondes. FSG-reconstructies hebben bovendien geschatte schaal. Resultaten zijn indicatieve setuptrends.
 
 ## Circuitbronnen
 
@@ -63,3 +63,35 @@ Licenties staan onder `dist/data/licenses/`. Eigen import: CSV `x,y` of `x_m,y_m
 ## Onderzochte lapsims
 
 [OpenLAP](https://github.com/mc12027/OpenLAP-Lap-Time-Simulator) en [Baltic Racing](https://github.com/baltic-racing/Lap_Time_Simulation) zijn onderzocht als bestaande Formula Student-lapsims. Dit zijn MATLAB-projecten. Er is geen broncode daarvan overgenomen; de browserrekenkern is zelfstandig geschreven.
+
+
+## Uitbreiding: endurance, FS-tests en geavanceerde invoer
+
+- FSAE Lincoln 2019 Endurance (Perrin): 1406,7 m, met rijder. Caltech OpenLap, GPL-3.0.
+- Endurance Germany: 1423,6 m, met rijder. MIT-bron, evenementjaar onbekend.
+- Beide endurancebanen zijn historische onofficiële bestanden, niet door de organisator geverifieerd. Niet kunstmatig herschaald naar de circa 1 km-richtlijn. Brondata, licenties en conversie staan in `dist/data/tracks/endurance-sources.json`.
+- FSG19/FSG23 en alle FSDS-banen zijn expliciet driverless. Eigen imports hebben een keuze voor met rijder, driverless of onbekend.
+- Acceleratie: stilstand 0,30 m vóór de tijdlijn; 75 m getimede afstand. Geen reactietijd of stopzone.
+- Skidpad: 2 rechter- en 2 linkercirkels, gemiddelde van cirkel 2 en 4. Straal 9,125 m is een gekozen middenlijn binnen de 3 m-baan. Geen aan-/uitloop, kegelfouten of geoptimaliseerde lijn.
+- Geometrische afmetingen/procedure: [FS Rules 2026 v1.1 D4/D5](https://www.formulastudent.de/fileadmin/user_upload/all/2026/rules/FS-Rules_2026_v1.1.pdf). Deze twee tests zijn regelgeometrie, geen gemeten evenementen.
+
+### Basis en Geavanceerd
+
+De modus wordt per setup opgeslagen. Oudere setups worden als Basis geladen. Bij vergelijken wordt voor beide setups de gekozen actieve modus gebruikt. De geavanceerde middenpuntsintegratie en asgewijze frictie-ellips kunnen ook zonder extra invoer een iets ander resultaat geven dan Basis. Beide zijn modelschattingen, niet gevalideerd tegen rondedata.
+
+Alle 29 nieuwe numerieke velden en drie CSV-curves zijn optioneel. Functies worden alleen actief wanneer de nodige invoer beschikbaar is:
+
+- Aero: constante relatieve tegen-/meewind en een snelheid/downforce/drag-kaart. Buiten het kaartbereik v²-extrapolatie; geen windrichtingsveld of yaw/rijhoogtekaart.
+- Mech: wielbasis, CG-hoogte, voor-/achterspoor en rolstijfheidsaandeel; quasi-statische langs-/dwarslastoverdracht, bandlastgevoeligheid, referentielast, aparte μx, rembalans, equivalente roterende massa en wielstraal. Geen veer-/demper- of transiënt bandenmodel.
+- Elo: reductie, motorkoppel, max. rpm, transmissierendement, wielvermogen/snelheid- en motorkoppel/rpm-curves. Alle koppels zijn de som over de motoren vóór reductie.
+- Pack: openklemspanning, lege spanning, echte elektrische weerstand, laad-/ontlaadstroom, bruikbare kWh, start-SOC. Stroom-/spanningslimieten sturen beschikbaar wielvermogen; I²R-verlies telt mee in netto energie. Lege spanning kan lineaire OCV/SOC-afname activeren.
+- Thermiek: begin-/omgevingstemperatuur, thermische capaciteit, lineaire koeling en twee expliciete deratingdrempels. Eén gemiddelde packtemperatuur uit I²R-opwarming, geen voorspelling van de heetste cel of tab. Ontbrekende temperatuurgrenzen worden nooit uit sensor-maxima afgeleid.
+- Een complete enduranceprognose herhaalt het circuit met overdracht van SOC en temperatuur. Leeg aantal ronden = dichtstbijzijnde gehele aantal bij 22 km. Zonder pit-/rijderswisseltijd, verkeer of opwarmronde.
+
+Geen gegevens nodig voor een onderdeel? Laat ze leeg. De resultaten tonen actieve effecten, ontbrekende input en toegepaste aannames. CSV bevat ook SOC, packtemperatuur, spanning, stroom en packverlies; niet-berekende waarden blijven leeg.
+
+### Elo-audit van de meegegeven map
+
+`dist/data/elo-audit.json` bevat 516.496 NTC-metingen uit 10 logs. De echte sensorposities zijn overgenomen uit `ntc_web/app.js`; geen temperatuurveld geïnterpoleerd. 28 sensoren meten oppervlak (boven-/middenvlak); A0_1, A1_1, A3_1 en A4_1 meten aparte aansluitlippen. Oppervlakmaximum 57,17 °C; tabmaximum 60,17 °C. Maxima kunnen op verschillende tijdstippen vallen. De elektrische 4×4-pinmatrix wordt niet meer als fysieke celkaart getoond.
+
+De map bevat geen onderbouwde capaciteit, packconfiguratie, tractiespanning, stroom, elektrische packweerstand, motorcurves of koelingscondities. `resistance_ohm` is NTC-weerstand. Arduino 5 V en de UI-kleurschaal 20–60 °C zijn geen accuspanning of BMS-grenzen. De gegevens zijn bruikbaar voor hotspot-/opwarmvergelijking en latere thermische kalibratie; er zijn geen elektrische of thermische packparameters automatisch mee ingevuld.

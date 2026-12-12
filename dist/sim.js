@@ -1,4 +1,4 @@
-import {effectiveValues,validateSetup} from './model.js';
+import {effectiveValues,validateSetup,CURVES,parseCurve} from './model.js';
 export const G=9.80665;
 const REF_SPEED=60/3.6;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -35,26 +35,106 @@ export function prepareTrack(raw,{closed=true,spacing=1.5}={}){
   return {points,length,step,closed,sourcePoints:clean.length};
 }
 
-export function simulate(setup,track){
+export function simulate(setup,track,initialState={}){
   const errors=validateSetup(setup);if(errors.length)throw new Error(errors.map(e=>e.message).join(' '));
-  const {values:v,fallbacks}=effectiveValues(setup);const mass=v.mass+v.driverMass;const fw=v.frontWeight/100;const ab=v.aeroBalance/100;const maxV=v.maxSpeed/3.6;const n=track.points.length;const ds=track.step;
-  function forces(speed){const q=(speed/REF_SPEED)**2*v.density/1.225;const down=v.downforce60*q;const drag=v.drag60*q;const nf=mass*G*fw+down*ab;const nr=mass*G*(1-fw)+down*(1-ab);const lat=Math.min(v.mu*nf/fw,v.mu*nr/(1-fw));const driven=v.drive==='awd'?nf+nr:v.drive==='fwd'?nf:nr;return {down,drag,normal:nf+nr,lat,drive:v.mu*driven,rolling:v.rolling*(nf+nr)};}
-  function lateralLimit(k){if(Math.abs(k)<1e-8)return maxV;let lo=0,hi=maxV;for(let j=0;j<35;j++){const m=(lo+hi)/2;if(mass*m*m*Math.abs(k)<=forces(m).lat)lo=m;else hi=m;}return lo;}
-  const caps=track.points.map(p=>lateralLimit(p.k));const speeds=[...caps];if(!track.closed)speeds[0]=0;
-  function acceleration(speed,k,braking){const f=forces(speed);const lateral=mass*speed*speed*Math.abs(k);const combined=Math.sqrt(Math.max(0,1-(lateral/Math.max(1,f.lat))**2));if(braking){const brake=Math.min(v.mu*f.normal*combined,v.brakeG===null?Infinity:mass*v.brakeG*G);return (brake+f.drag+f.rolling)/mass;}const drive=Math.min(v.driveForce,v.powerKw*1000/Math.max(speed,0.5),f.drive*combined);return (drive-f.drag-f.rolling)/mass;}
-  let iterations=0,converged=false;
-  for(;iterations<250;iterations++){let change=0;
-    for(let i=0;i<(track.closed?n:n-1);i++){const j=(i+1)%n;const a=acceleration(speeds[i],track.points[i].k,false);const allowed=Math.sqrt(Math.max(0,speeds[i]**2+2*a*ds));const next=Math.min(speeds[j],allowed,caps[j]);change=Math.max(change,speeds[j]-next);speeds[j]=next;}
-    for(let count=0;count<(track.closed?n:n-1);count++){const i=track.closed?(n-1-count):(n-2-count);const j=(i+1)%n;const b=acceleration(speeds[j],track.points[j].k,true);const allowed=Math.sqrt(Math.max(0,speeds[j]**2+2*b*ds));const next=Math.min(speeds[i],allowed,caps[i]);change=Math.max(change,speeds[i]-next);speeds[i]=next;}
-    if(change<1e-6){converged=true;break;}
+  const {values:v,fallbacks}=effectiveValues(setup);const advanced=setup.mode==='advanced';const mass=v.mass+v.driverMass;const inertia=mass+(v.rotatingMass??0);const fw=v.frontWeight/100;const ab=v.aeroBalance/100;const curves=Object.fromEntries(CURVES.map(c=>[c.key,advanced?parseCurve(setup.curves?.[c.key],c):null]));
+  const geared=advanced&&v.wheelRadius!=null&&v.gearRatio!=null;const rpmSpeed=geared&&v.maxRpm?v.maxRpm*2*Math.PI/60*v.wheelRadius/v.gearRatio:Infinity;
+  const maxV=Math.min(v.maxSpeed/3.6,rpmSpeed);const n=track.points.length;const ds=track.step;const warnings=[];const features=[];
+  const longitudinal=advanced&&v.wheelbase!=null&&v.cgHeight!=null;
+  const lateralTransfer=advanced&&v.cgHeight!=null&&v.frontTrack!=null&&v.rearTrack!=null&&v.rollFront!=null;
+  const electrical=advanced&&v.packVoltage!=null;const thermalModel=electrical&&v.packResistance!=null&&v.heatCapacity!=null;
+  const socModel=advanced&&v.batteryKwh!=null;const initialSoc=initialState.soc??(v.initialSoc??100)/100;const initialTemp=initialState.temp??v.initialTemp??v.ambientTemp??25;
+  if(advanced){
+    features.push('Frictie-ellips per as');if(longitudinal)features.push('Longitudinale lastoverdracht');else warnings.push('Lastoverdracht langsrichting uit: wielbasis en CG-hoogte nodig.');
+    if(lateralTransfer)features.push('Laterale lastoverdracht');else warnings.push('Laterale lastoverdracht uit: CG, beide spoorbreedtes en rolstijfheidsaandeel nodig.');
+    if(v.loadSensitivity!=null)features.push('Bandenlastgevoeligheid');
+    if(geared)features.push('Koppel-/toerentalbegrenzing');else if(v.motorTorque||v.maxRpm||curves.torqueCurve)warnings.push('Motorkoppel/toerental genegeerd: wielstraal en reductie ontbreken.');
+    if(electrical)features.push('Packstroom en I²R-verlies');else warnings.push('Elektrisch packmodel uit: packspanning ontbreekt.');
+    if(socModel)features.push('SOC-terugkoppeling');else warnings.push('SOC niet berekend: bruikbare accucapaciteit ontbreekt.');
+    if(thermalModel)features.push('Geconcentreerd thermisch packmodel');else warnings.push('Thermiek uit: packspanning, elektrische weerstand en warmtecapaciteit nodig.');
+    if(thermalModel&&v.cooling!=null&&v.ambientTemp==null)warnings.push('Koeling uit: omgevingstemperatuur ontbreekt.');
+    if(v.initialSoc==null&&socModel)warnings.push('Start-SOC niet ingevuld: 100% aangenomen.');
+    if(v.initialTemp==null&&thermalModel)warnings.push(v.ambientTemp==null?'Starttemperatuur niet ingevuld: 25 °C aangenomen.':'Starttemperatuur gelijk aan omgeving aangenomen.');
+    if(geared&&v.gearEfficiency==null)warnings.push('Transmissierendement niet ingevuld: 100% aangenomen.');
+    if(curves.aeroMap)features.push('Aero-snelheidskaart');if(curves.powerCurve)features.push('Wielvermogenscurve');if(curves.torqueCurve&&geared)features.push('Motorkoppelcurve');
   }
-  const samples=[];let time=0,energy=0,gross=0,regen=0;const segments=track.closed?n:n-1;
-  for(let i=0;i<segments;i++){const j=(i+1)%n;const vm=(speeds[i]+speeds[j])/2;if(vm<0.02)throw new Error('Deze setup kan het circuit niet afleggen. Controleer grip, vermogen en weerstand.');const dt=ds/vm;const ax=(speeds[j]**2-speeds[i]**2)/(2*ds);const k=(track.points[i].k+track.points[j].k)/2;const f=forces(vm);const wheelForce=mass*ax+f.drag+f.rolling;const wheelPower=wheelForce*vm;const inputPower=Math.max(0,wheelPower)/(v.efficiency/100)+v.auxKw*1000;const recovery=Math.min(v.regenKw*1000,Math.max(0,-wheelPower)*(v.efficiency/100));const net=inputPower-recovery;
-    samples.push({...track.points[i],speed:speeds[i]*3.6,time,energy:energy/3.6e6,ax:ax/G,ay:vm*vm*k/G,power:net/1000,downforce:f.down,drag:f.drag,dt});time+=dt;energy+=net*dt;gross+=inputPower*dt;regen+=recovery*dt;
+  const lookup=(curve,x,col=1,aero=false)=>{if(x<=curve[0][0])return curve[0][col]*(aero?(x/Math.max(.001,curve[0][0]))**2:1);for(let i=1;i<curve.length;i++)if(x<=curve[i][0]){const a=curve[i-1],b=curve[i];return a[col]+(b[col]-a[col])*(x-a[0])/(b[0]-a[0]);}const a=curve.at(-1);return a[col]*(aero?(x/Math.max(.001,a[0]))**2:1);};
+  function forces(speed,k=0,ax=0){
+    const air=Math.max(0,speed+(v.windMs??0));const q=(air/REF_SPEED)**2*v.density/1.225;
+    const down=curves.aeroMap?lookup(curves.aeroMap,air*3.6,1,true)*v.density/1.225:v.downforce60*q;
+    const drag=curves.aeroMap?lookup(curves.aeroMap,air*3.6,2,true)*v.density/1.225:v.drag60*q;
+    const transfer=longitudinal?mass*ax*v.cgHeight/v.wheelbase:0;const normal=mass*G+down;
+    const nf=Math.max(.01,Math.min(normal-.01,mass*G*fw+down*ab-transfer));const nr=normal-nf;
+    const ref=v.tyreReferenceLoad??mass*G/4,exp=v.loadSensitivity??0;
+    const tyre=(load,mu)=>load<.001?0:mu*load*(Math.max(1,load)/ref)**(-exp);
+    const ay=speed*speed*Math.abs(k);
+    const axle=(load,share,width,mu)=>{const shift=lateralTransfer?Math.min(load/2,mass*ay*v.cgHeight*share/width):0;return tyre(load/2-shift,mu)+tyre(load/2+shift,mu);};
+    const frontLat=axle(nf,(v.rollFront??50)/100,v.frontTrack,v.mu),rearLat=axle(nr,1-(v.rollFront??50)/100,v.rearTrack,v.mu);
+    const frontLong=axle(nf,(v.rollFront??50)/100,v.frontTrack,v.muLong??v.mu),rearLong=axle(nr,1-(v.rollFront??50)/100,v.rearTrack,v.muLong??v.mu);
+    const lat=Math.min(frontLat/fw,rearLat/(1-fw));const driven=v.drive==='awd'?frontLong+rearLong:v.drive==='fwd'?frontLong:rearLong;
+    return {down,drag,normal,lat,drive:driven,frontLong,rearLong,frontLat,rearLat,rolling:v.rolling*normal};
   }
-  if(!track.closed)samples.push({...track.points.at(-1),speed:speeds.at(-1)*3.6,time,energy:energy/3.6e6,ax:0,ay:0,power:0,downforce:forces(speeds.at(-1)).down,drag:forces(speeds.at(-1)).drag,dt:0});
+  function lateralLimit(k){if(Math.abs(k)<1e-8)return maxV;let lo=0,hi=maxV;for(let j=0;j<35;j++){const m=(lo+hi)/2;if(mass*m*m*Math.abs(k)<=forces(m,k).lat)lo=m;else hi=m;}return lo;}
+  const caps=track.points.map(p=>lateralLimit(p.k));let speeds=[...caps];const available=Array(n).fill(v.powerKw*1000);
+  function voltage(soc){return electrical?(v.emptyVoltage!=null&&socModel?v.emptyVoltage+(v.packVoltage-v.emptyVoltage)*Math.max(0,soc)/((v.initialSoc??100)/100):v.packVoltage):null;}
+  function batteryLimit(soc,temp){if(socModel&&soc<=0)return 0;let power=v.powerKw*1000;if(electrical){const volts=voltage(soc),res=v.packResistance??0;const current=Math.min(v.maxCurrent??Infinity,res>0?volts/(2*res):Infinity);if(Number.isFinite(current))power=Math.min(power,Math.max(0,current*(volts-current*res)-v.auxKw*1000)*v.efficiency/100);}if(advanced&&v.derateStart!=null&&v.derateEnd!=null&&(thermalModel||v.initialTemp!=null)){power*=Math.min(1,Math.max(0,(v.derateEnd-temp)/(v.derateEnd-v.derateStart)));}return power;}
+  function acceleration(speed,k,braking,index){let estimate=0;for(let it=0;it<(longitudinal?8:1);it++){
+    const f=forces(speed,k,estimate);const lateral=mass*speed*speed*Math.abs(k);const combined=Math.sqrt(Math.max(0,1-(lateral/Math.max(1,f.lat))**2));
+    let accel;
+    if(braking){let grip;if(advanced){const front=Math.sqrt(Math.max(0,1-(lateral*fw/Math.max(1,f.frontLat))**2))*f.frontLong;const rear=Math.sqrt(Math.max(0,1-(lateral*(1-fw)/Math.max(1,f.rearLat))**2))*f.rearLong;grip=v.brakeFront!=null?Math.min(front/(v.brakeFront/100),rear/(1-v.brakeFront/100)):front+rear;}else grip=v.mu*f.normal*combined;const brake=Math.min(grip,v.brakeG===null?Infinity:mass*v.brakeG*G);accel=-(brake+f.drag+f.rolling)/inertia;
+    }else{
+      const curvePower=curves.powerCurve?lookup(curves.powerCurve,speed*3.6)*1000:Infinity;let torqueForce=Infinity;
+      if(geared){const rpm=speed/v.wheelRadius*v.gearRatio*60/(2*Math.PI);const torque=curves.torqueCurve?lookup(curves.torqueCurve,rpm):v.motorTorque; if(torque!=null)torqueForce=torque*v.gearRatio*(v.gearEfficiency??100)/100/v.wheelRadius;}
+      let grip=f.drive*combined;
+      if(advanced){const front=f.frontLong*Math.sqrt(Math.max(0,1-(lateral*fw/Math.max(1,f.frontLat))**2));const rear=f.rearLong*Math.sqrt(Math.max(0,1-(lateral*(1-fw)/Math.max(1,f.rearLat))**2));grip=v.drive==='awd'?front+rear:v.drive==='fwd'?front:rear;}
+      const drive=Math.min(v.driveForce,torqueForce,Math.min(available[index],curvePower)/Math.max(speed,.5),grip);accel=(drive-f.drag-f.rolling)/inertia;
+    }
+    estimate=longitudinal?.45*estimate+.55*accel:accel;
+  }return braking?-estimate:estimate;}
+  let iterations=0,converged=false,feedbackConverged=true;
+  let final;
+  for(let feedback=0;feedback<(advanced?10:1);feedback++){
+    speeds=[...caps];if(!track.closed||track.startFromRest)speeds[0]=initialState.startSpeed??0;
+    let innerConverged=false;
+    for(let iteration=0;iteration<250;iteration++){iterations++;let change=0;
+      for(let i=0;i<(track.closed?n:n-1);i++){const j=(i+1)%n;let allowed;
+        if(advanced){let low=0,high=caps[j];const k=(track.points[i].k+track.points[j].k)/2;for(let solve=0;solve<19;solve++){const candidate=(low+high)/2;const mid=(speeds[i]+candidate)/2;const required=(candidate*candidate-speeds[i]*speeds[i])/(2*ds);if(required<=acceleration(mid,k,false,i))low=candidate;else high=candidate;}allowed=low;
+        }else{const a=acceleration(speeds[i],track.points[i].k,false,i);allowed=Math.sqrt(Math.max(0,speeds[i]**2+2*a*ds));}
+        const next=Math.min(speeds[j],allowed,caps[j]);change=Math.max(change,speeds[j]-next);speeds[j]=next;}
+      for(let count=0;count<(track.closed?n:n-1);count++){const i=track.closed?(n-1-count):(n-2-count);const j=(i+1)%n;const b=acceleration(speeds[j],track.points[j].k,true,j);const allowed=Math.sqrt(Math.max(0,speeds[j]**2+2*b*ds));const next=Math.min(speeds[i],allowed,caps[i]);change=Math.max(change,speeds[i]-next);speeds[i]=next;}
+      if(change<1e-6){innerConverged=true;break;}
+    }
+  const samples=[];let time=0,energy=0,gross=0,regen=0,heat=0,temp=initialTemp,soc=initialSoc;const segments=track.closed?n:n-1;let availableChange=0;
+  for(let i=0;i<segments;i++){const j=(i+1)%n;const vm=(speeds[i]+speeds[j])/2;if(vm<0.02)throw new Error('Deze setup kan het circuit niet afleggen. Controleer grip, vermogen en weerstand.');const dt=ds/vm;const ax=(speeds[j]**2-speeds[i]**2)/(2*ds);const k=(track.points[i].k+track.points[j].k)/2;const f=forces(vm);const wheelForce=inertia*ax+f.drag+f.rolling;const wheelPower=wheelForce*vm;const inputPower=Math.max(0,wheelPower)/(v.efficiency/100)+v.auxKw*1000;const recovery=Math.min(v.regenKw*1000,Math.max(0,-wheelPower)*(v.efficiency/100));
+    let limitedRecovery=recovery;const volts=voltage(soc);if(electrical&&v.chargeCurrent!=null)limitedRecovery=Math.min(limitedRecovery,volts*v.chargeCurrent);
+    if(socModel&&soc>=1)limitedRecovery=0;const terminal=inputPower-limitedRecovery;
+    const res=electrical?(v.packResistance??0):0;const current=electrical?(res>0?(volts-Math.sqrt(Math.max(0,volts*volts-4*res*terminal)))/(2*res):terminal/volts):null;
+    const heatPower=electrical?current*current*res:0;const chemical=terminal+heatPower;
+    const limit=batteryLimit(soc,temp);availableChange=Math.max(availableChange,Math.abs(available[i]-limit));available[i]=limit;
+    samples.push({...track.points[i],speed:speeds[i]*3.6,time,energy:energy/3.6e6,ax:ax/G,ay:vm*vm*k/G,power:terminal/1000,downforce:f.down,drag:f.drag,dt,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:electrical?volts-current*res:null,current,lossKw:heatPower/1000,availablePower:limit/1000});
+    time+=dt;energy+=chemical*dt;gross+=(inputPower+heatPower)*dt;regen+=limitedRecovery*dt;heat+=heatPower*dt;
+    if(socModel){soc-=chemical*dt/(v.batteryKwh*3.6e6);if(soc<-.00001)throw new Error('Bruikbare accu-energie op vóór de finish. Pas capaciteit/start-SOC aan of kies een kortere test.');soc=Math.min(1,Math.max(0,soc));}
+    if(thermalModel){const capacity=v.heatCapacity*1000,coefficient=v.ambientTemp!=null?(v.cooling??0):0;if(coefficient>0){const decay=Math.exp(-coefficient*dt/capacity);temp=v.ambientTemp+(temp-v.ambientTemp)*decay+heatPower/coefficient*(1-decay);}else temp+=heatPower*dt/capacity;}
+  }
+  if(!track.closed)samples.push({...track.points.at(-1),speed:speeds.at(-1)*3.6,time,energy:energy/3.6e6,ax:0,ay:0,power:0,downforce:forces(speeds.at(-1)).down,drag:forces(speeds.at(-1)).drag,dt:0,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:voltage(soc),current:0,lossKw:0,availablePower:batteryLimit(soc,temp)/1000});
   if(!Number.isFinite(time)||!Number.isFinite(energy))throw new Error('Geen eindig simulatieresultaat.');
-  return {samples,time,energy:energy/3.6e6,gross: gross/3.6e6,regen:regen/3.6e6,maxSpeed:Math.max(...speeds)*3.6,minSpeed:Math.min(...speeds)*3.6,average:track.length/time*3.6,length:track.length,mass,iterations:iterations+1,converged,fallbacks,batteryPercent:v.batteryKwh?100*energy/3.6e6/v.batteryKwh:null};
+  const timeAt=s=>{if(s>=track.length)return time;const i=Math.min(samples.length-2,Math.floor(s/ds)),a=samples[i],b=samples[i+1];return a.time+(b.time-a.time)*(s-a.s)/(b.s-a.s);};
+  const timedLaps=track.event==='skidpad'?[timeAt(track.circleLength*2)-timeAt(track.circleLength),timeAt(track.circleLength*4)-timeAt(track.circleLength*3)]:null;
+  final={samples,time,scoreTime:timedLaps?(timedLaps[0]+timedLaps[1])/2:track.timingStart?time-timeAt(track.timingStart):time,timedLaps,energy:energy/3.6e6,gross:gross/3.6e6,regen:regen/3.6e6,heat:heat/3.6e6,maxSpeed:Math.max(...speeds)*3.6,minSpeed:Math.min(...speeds)*3.6,average:track.length/time*3.6,length:track.length,mass,iterations,converged:innerConverged,fallbacks,batteryPercent:v.batteryKwh?100*energy/3.6e6/v.batteryKwh:null,mode:advanced?'advanced':'basic',features,warnings,finalState:{soc,temp,startSpeed:speeds.at(-1)},finalSoc:socModel?soc*100:null,finalTemp:thermalModel?temp:null,maxTemp:thermalModel?Math.max(initialTemp,temp,...samples.map(p=>p.packTemp)):null,event:track.event??'lap',closed:track.closed};
+  converged=innerConverged;
+  if(!advanced||availableChange<Math.max(1,v.powerKw*1000*.0005)){feedbackConverged=true;break;}feedbackConverged=false;
+  }
+  final.converged=converged&&feedbackConverged;if(!feedbackConverged)warnings.push('Elektrische/thermische terugkoppeling bereikte de iteratielimiet; resultaat is een benadering.');
+  return final;
 }
 
-export function resultCSV(result){const columns=['distance_m','speed_kmh','time_s','energy_kwh','accel_g','lateral_g','battery_power_kw','downforce_n','drag_n','x_m','y_m'];return columns.join(',')+'\n'+result.samples.map(p=>[p.s,p.speed,p.time,p.energy,p.ax,p.ay,p.power,p.downforce,p.drag,p.x,p.y].map(v=>v.toFixed(6)).join(',')).join('\n')+'\n';}
+export function resultCSV(result){const columns=['distance_m','speed_kmh','time_s','energy_kwh','accel_g','lateral_g','battery_power_kw','downforce_n','drag_n','x_m','y_m','soc_percent','pack_temp_c','voltage_v','current_a','pack_loss_kw'];return columns.join(',')+'\n'+result.samples.map(p=>[p.s,p.speed,p.time,p.energy,p.ax,p.ay,p.power,p.downforce,p.drag,p.x,p.y,p.soc,p.packTemp,p.voltage,p.current,p.lossKw].map(v=>v==null?'':v.toFixed(6)).join(',')).join('\n')+'\n';}
+
+export function makeAcceleration(){const length=75.3,n=754,step=length/(n-1);return {points:Array.from({length:n},(_,i)=>({x:i*step,y:0,s:i*step,k:0})),length,step,closed:false,startFromRest:true,event:'acceleration',timingStart:.3,sourcePoints:n};}
+export function makeSkidpad(){const radius=9.125,circleLength=2*Math.PI*radius,perLap=240,n=perLap*4+1,step=circleLength/perLap;const points=Array.from({length:n},(_,i)=>{const lap=Math.min(3,Math.floor(i/perLap)),right=lap<2,t=(i-lap*perLap)/perLap,angle=right?Math.PI-2*Math.PI*t:2*Math.PI*t;return {x:(right?radius:-radius)+radius*Math.cos(angle),y:radius*Math.sin(angle),s:i*step,k:(right?-1:1)/radius};});return {points,length:circleLength*4,step,closed:false,startFromRest:true,event:'skidpad',circleLength,sourcePoints:n};}
+
+export function enduranceProjection(setup,track,first){
+  const laps=setup.mode==='advanced'?(setup.values.enduranceLaps??Math.max(1,Math.round(22000/track.length))):Math.max(1,Math.round(22000/track.length));const rows=[];let totalTime=0,totalEnergy=0,state={},failure=null;
+  for(let lap=1;lap<=laps;lap++){try{const r=lap===1?first:setup.mode==='advanced'?simulate(setup,track,state):first;totalTime+=r.time;totalEnergy+=r.energy;rows.push({lap,time:r.time,energy:r.energy,soc:r.finalSoc,temp:r.finalTemp});state=r.finalState;if(setup.mode!=='advanced'&&setup.values.batteryKwh&&totalEnergy>setup.values.batteryKwh){failure='Geprojecteerd verbruik overschrijdt de bruikbare capaciteit.';break;}}catch(e){failure=`Ronde ${lap}: ${e.message}`;break;}}
+  return {requestedLaps:laps,completedLaps:rows.length,distance:rows.length*track.length,totalTime,totalEnergy,rows,failure,includesDriverChange:false};
+}

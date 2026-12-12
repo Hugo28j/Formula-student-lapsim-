@@ -1,0 +1,316 @@
+{
+  "name": "2019 Lincoln Endurance - Perrin",
+  "source": "caltech-fsae/OpenLap",
+  "segments": [
+    {
+      "type": "Straight",
+      "length": 41.07637199999999,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 5.264117402223896,
+      "radius": 23.6948472
+    },
+    {
+      "type": "Left",
+      "length": 23.65584780285128,
+      "radius": 14.2978632
+    },
+    {
+      "type": "Straight",
+      "length": 12.361468799999999,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 11.584420996810923,
+      "radius": 19.587972
+    },
+    {
+      "type": "Straight",
+      "length": 23.5646976,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 56.56050285623668,
+      "radius": 17.72412
+    },
+    {
+      "type": "Straight",
+      "length": 10.312908,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 17.691661267478732,
+      "radius": 18.9055248
+    },
+    {
+      "type": "Right",
+      "length": 15.8658784303168,
+      "radius": 15.9431736
+    },
+    {
+      "type": "Straight",
+      "length": 14.9696424,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 12.978712639209297,
+      "radius": 8.659368
+    },
+    {
+      "type": "Right",
+      "length": 20.748145688527828,
+      "radius": 8.8248744
+    },
+    {
+      "type": "Straight",
+      "length": 64.904112,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 96.04702879910172,
+      "radius": 28.77312
+    },
+    {
+      "type": "Left",
+      "length": 11.194836757104342,
+      "radius": 17.455896
+    },
+    {
+      "type": "Right",
+      "length": 15.775441779505252,
+      "radius": 17.84604
+    },
+    {
+      "type": "Left",
+      "length": 11.529835972725408,
+      "radius": 16.0242504
+    },
+    {
+      "type": "Right",
+      "length": 8.395196365028097,
+      "radius": 9.1848432
+    },
+    {
+      "type": "Left",
+      "length": 11.795577068459057,
+      "radius": 12.722352
+    },
+    {
+      "type": "Right",
+      "length": 9.764447346776361,
+      "radius": 11.823192
+    },
+    {
+      "type": "Left",
+      "length": 13.934964467461475,
+      "radius": 21.7328496
+    },
+    {
+      "type": "Right",
+      "length": 18.709092636522062,
+      "radius": 21.574963200000003
+    },
+    {
+      "type": "Left",
+      "length": 32.82627055800973,
+      "radius": 10.35978624
+    },
+    {
+      "type": "Right",
+      "length": 32.65891652611421,
+      "radius": 10.413492
+    },
+    {
+      "type": "Left",
+      "length": 53.25218977609577,
+      "radius": 18.63852
+    },
+    {
+      "type": "Right",
+      "length": 40.2405484851037,
+      "radius": 18.330672
+    },
+    {
+      "type": "Left",
+      "length": 16.314417215435032,
+      "radius": 16.1931096
+    },
+    {
+      "type": "Straight",
+      "length": 31.586424,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 17.75259893562936,
+      "radius": 6.3703199999999995
+    },
+    {
+      "type": "Straight",
+      "length": 72.7354908,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 10.472289846113327,
+      "radius": 11.114532000000002
+    },
+    {
+      "type": "Left",
+      "length": 11.048124540612365,
+      "radius": 7.144512
+    },
+    {
+      "type": "Right",
+      "length": 16.27506998856494,
+      "radius": 11.5180872
+    },
+    {
+      "type": "Straight",
+      "length": 12.5751336,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 19.05530531206251,
+      "radius": 13.48636368
+    },
+    {
+      "type": "Straight",
+      "length": 11.311128,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 53.849823505124306,
+      "radius": 24.36114
+    },
+    {
+      "type": "Straight",
+      "length": 5.3489352,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 18.93400181310561,
+      "radius": 33.1476096
+    },
+    {
+      "type": "Left",
+      "length": 7.001937571216713,
+      "radius": 11.5388136
+    },
+    {
+      "type": "Straight",
+      "length": 5.77596,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 5.1698872280176555,
+      "radius": 10.8761784
+    },
+    {
+      "type": "Right",
+      "length": 5.769773376856107,
+      "radius": 5.2629816
+    },
+    {
+      "type": "Left",
+      "length": 30.197440677070244,
+      "radius": 23.712220800000004
+    },
+    {
+      "type": "Right",
+      "length": 15.442941619104257,
+      "radius": 11.2480344
+    },
+    {
+      "type": "Left",
+      "length": 11.652959699537243,
+      "radius": 10.1873304
+    },
+    {
+      "type": "Right",
+      "length": 9.540974102796765,
+      "radius": 11.046561599999999
+    },
+    {
+      "type": "Left",
+      "length": 19.050664302454827,
+      "radius": 14.4249648
+    },
+    {
+      "type": "Right",
+      "length": 8.9322666768582,
+      "radius": 10.405228872
+    },
+    {
+      "type": "Straight",
+      "length": 66.2324304,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 23.499389385854737,
+      "radius": 12.1276872
+    },
+    {
+      "type": "Left",
+      "length": 11.754974350789967,
+      "radius": 28.6807656
+    },
+    {
+      "type": "Right",
+      "length": 11.392788617021187,
+      "radius": 17.2687488
+    },
+    {
+      "type": "Left",
+      "length": 10.585171606099212,
+      "radius": 15.5572968
+    },
+    {
+      "type": "Right",
+      "length": 15.504676453824365,
+      "radius": 21.994368
+    },
+    {
+      "type": "Left",
+      "length": 45.610603068369244,
+      "radius": 37.3008144
+    },
+    {
+      "type": "Straight",
+      "length": 33.2969616,
+      "radius": 0
+    },
+    {
+      "type": "Right",
+      "length": 26.474675797955587,
+      "radius": 8.208264
+    },
+    {
+      "type": "Straight",
+      "length": 12.446508,
+      "radius": 0
+    },
+    {
+      "type": "Left",
+      "length": 12.644457697876003,
+      "radius": 12.030456
+    },
+    {
+      "type": "Straight",
+      "length": 33.866328,
+      "radius": 0
+    }
+  ]
+}

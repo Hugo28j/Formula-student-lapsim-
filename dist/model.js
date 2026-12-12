@@ -18,19 +18,72 @@ export const FIELDS = [
   {key:'efficiency',group:'elo',label:'Accu-naar-wiel rendement',unit:'%',min:30,max:100,step:0.1,fallback:90,hint:'Leeg = modelaanname 90%; gebruikt voor energie per ronde.'},
   {key:'regenKw',group:'elo',label:'Regeneratie naar de accu',unit:'kW',min:0,max:100,step:0.5,fallback:0,hint:'Leeg = geen regeneratie. Beperkt door het beschikbare remvermogen.'},
   {key:'batteryKwh',group:'elo',label:'Bruikbare accucapaciteit',unit:'kWh',min:0.1,max:30,step:0.1,hint:'Optioneel voor geschat verbruik in % per ronde.'},
-  {key:'auxKw',group:'elo',label:'Hulpverbruik',unit:'kW',min:0,max:10,step:0.05,fallback:0,hint:'Pompen, ventilatoren en elektronica. Leeg = 0 kW.'}
+  {key:'auxKw',group:'elo',label:'Hulpverbruik',unit:'kW',min:0,max:10,step:0.05,fallback:0,hint:'Pompen, ventilatoren en elektronica. Leeg = 0 kW.'},
+  ...[
+    ['windMs','aero','Constante tegenwind','m/s',-15,20,.1,'Langs de rijrichting, overal gelijk. Negatief = meewind. Leeg = windstil.'],
+    ['wheelbase','mech','Wielbasis','m',.8,3,.001,'Samen met zwaartepunthoogte voor longitudinale lastoverdracht.'],
+    ['cgHeight','mech','Zwaartepunthoogte','m',0,1.2,.001,'Lastoverdracht wordt alleen actief met bekende wielbasis.'],
+    ['frontTrack','mech','Spoorbreedte voor','m',.6,2.5,.001,'Samen met achterspoor, CG en rolstijfheidsverdeling voor laterale lastoverdracht.'],
+    ['rearTrack','mech','Spoorbreedte achter','m',.6,2.5,.001,'Laterale lastoverdracht; geen geometrisch ophangingsmodel.'],
+    ['rollFront','mech','Rolstijfheidsaandeel voor','%',1,99,.1,'Verdeling van het laterale rolmoment. Nodig voor laterale lastoverdracht.'],
+    ['loadSensitivity','mech','Bandenlastgevoeligheid exponent','',0,.5,.01,'μ(Fz) = μref × (Fz/Fzref)^−exponent. Leeg = geen lastgevoeligheid.'],
+    ['tyreReferenceLoad','mech','Referentiebelasting per band','N',100,5000,10,'Bijbehorende belasting van μ. Leeg = rijklaar gewicht × g / 4.'],
+    ['muLong','mech','Longitudinale bandengrip μx','',.2,3,.01,'Leeg = dezelfde μ als laterale grip.'],
+    ['rotatingMass','mech','Equivalente roterende massa','kg',0,100,.1,'Σ I/r² van wielen/aandrijving; verhoogt de longitudinale inertie. Leeg = 0.'],
+    ['brakeFront','mech','Remkrachtverdeling voor','%',1,99,.1,'Vaste rembalans beperkt de remkracht op beide assen. Leeg = ideale verdeling.'],
+    ['wheelRadius','mech','Dynamische wielstraal','m',.1,.5,.001,'Nodig met overbrenging voor motorkoppel- en toerentallimieten.'],
+    ['gearRatio','elo','Totale reductie','',1,30,.01,'Motortoerental / wieltoerental. Samen met wielstraal.'],
+    ['motorTorque','elo','Som maximaal motorkoppel','Nm',1,2000,1,'Som over alle motoren vóór reductie. Leeg = alleen de wielkrachtlimiet.'],
+    ['maxRpm','elo','Maximaal motortoerental','rpm',100,40000,100,'Samen met reductie en wielstraal begrenst dit de topsnelheid.'],
+    ['gearEfficiency','elo','Mechanisch transmissierendement','%',40,100,.1,'Voor omrekening motorkoppel naar wielkracht. Leeg = 100% (expliciete aanname).'],
+    ['packVoltage','elo','Pack-openklemspanning bij start','V',20,1000,1,'Voor stroom-/vermogenslimiet en I²R-verlies. Geen Arduino-sensorspanning.'],
+    ['emptyVoltage','elo','Openklemspanning bij 0% SOC','V',10,1000,1,'Met startspanning en accucapaciteit: lineaire OCV-benadering. Leeg = constante spanning.'],
+    ['packResistance','elo','Elektrische packweerstand','Ω',0,2,.001,'Elektrochemische packweerstand, NIET resistance_ohm uit de NTC-logs.'],
+    ['maxCurrent','elo','Maximale ontlaadstroom','A',1,1000,1,'BMS-/packlimiet; samen met packspanning voor beschikbaar wielvermogen.'],
+    ['chargeCurrent','elo','Maximale regeneratiestroom','A',0,500,1,'Samen met packspanning begrenst dit regeneratie naar de accu.'],
+    ['initialSoc','elo','SOC bij de start','%',1,100,.1,'Alleen actief met bruikbare accucapaciteit. Leeg = 100%.'],
+    ['ambientTemp','elo','Omgevingstemperatuur','°C',-20,60,.1,'Alleen voor het optionele geconcentreerde thermische packmodel.'],
+    ['initialTemp','elo','Packtemperatuur bij start','°C',-20,100,.1,'Geen automatische koppeling met losse celtests. Leeg = omgeving, anders 25 °C.'],
+    ['heatCapacity','elo','Thermische packcapaciteit','kJ/K',.1,1000,.1,'Gemeten/gekalibreerde warmtecapaciteit. Activeert thermiek met packspanning en weerstand.'],
+    ['cooling','elo','Koelingscoëfficiënt','W/K',0,5000,1,'Qkoeling = h × (Tpack − Tambient). Leeg = adiabatisch, geen koeling.'],
+    ['derateStart','elo','Begin thermisch vermogensverlies','°C',0,120,.1,'BMS-/testwaarde; niet afleiden uit de hoogste waargenomen NTC-temperatuur.'],
+    ['derateEnd','elo','Temperatuur vermogensuitschakeling','°C',1,150,.1,'Lineaire vermogensafname tussen beide ingevulde drempels.'],
+    ['enduranceLaps','elo','Endurance-ronden voor energieprognose','ronden',1,40,1,'Optionele herhaalde-rondeprognose. Leeg = ongeveer 22 km; geen pit-/rijderswisseltijd.']
+  ].map(([key,group,label,unit,min,max,step,hint])=>({key,group,label,unit,min,max,step,hint,advanced:true}))
 ];
+export const CURVES=[
+  {key:'aeroMap',group:'aero',label:'Aero-snelheidskaart',headers:['speed_kmh','downforce_n','drag_n'],hint:'CSV in oplopende km/u. Krachten op referentiedichtheid 1,225 kg/m³; vervangt de 60-krachten. Buiten bereik schaalt de dichtstbijzijnde rij met v².'},
+  {key:'powerCurve',group:'elo',label:'Wielvermogenscurve',headers:['speed_kmh','power_kw'],hint:'CSV, som van mechanisch vermogen aan de wielen. Wordt bovendien begrensd door het maximale wielvermogen en het pack.'},
+  {key:'torqueCurve',group:'elo',label:'Motorkoppelcurve',headers:['rpm','torque_nm'],hint:'CSV, som motorkoppel vóór reductie. Vereist wielstraal en reductie; transmissierendement wordt toegepast.'}
+];
+export function parseCurve(text,definition){
+  if(!text?.trim())return null;
+  if(text.length>20000)throw new Error('Gebruik maximaal 20 kB curve-data.');
+  const rows=text.trim().split(/\r?\n/).filter(s=>s.trim());const delim=rows[0].includes(';')?';':',';
+  const header=rows.shift().split(delim).map(s=>s.trim().toLowerCase());
+  if(header.join(',')!==definition.headers.join(','))throw new Error('Verwachte kolommen: '+definition.headers.join(','));
+  if(rows.length<2||rows.length>200)throw new Error('Gebruik 2 tot 200 curvepunten.');
+  let prev=-Infinity;
+  return rows.map(line=>{const parts=line.split(delim).map(s=>s.trim());const nums=parts.map(Number);if(parts.length!==header.length||parts.some(s=>!s)||nums.some(n=>!Number.isFinite(n)||n<0)||nums[0]<=prev)throw new Error('Curvepunten moeten eindig, positief en strikt oplopend in de eerste kolom zijn.');prev=nums[0];return nums;});
+}
 export const BASELINE = {
-  name:'Basis · FS 270',
+  name:'Basis · FS 270',mode:'basic',curves:{},
   values:{mass:270,driverMass:75,frontWeight:51,mu:1.65,maxSpeed:120,powerKw:60,driveForce:3200,downforce60:207,drag60:89,aeroBalance:null,density:null,cl:2.448,cd:1.054,rolling:null,brakeG:null,efficiency:null,regenKw:null,batteryKwh:null,auxKw:null,drive:'rwd'},
   sources:{mass:'provided',driverMass:'fictional',frontWeight:'assumption',mu:'fictional',maxSpeed:'fictional',powerKw:'fictional',driveForce:'fictional',downforce60:'cfd',drag60:'cfd',cl:'cfd',cd:'cfd',drive:'assumption'},
   notes:'Autogewicht: 270 kg. Gewichtsverdeling 51% voor / 49% achter is onzeker. Aero uit de aangeleverde analyse bij 60 km/u (iteratie 26138). Overige verplichte startwaarden zijn verzonnen en moeten worden vervangen door teamdata.'
 };
+for(const f of FIELDS)if(!Object.hasOwn(BASELINE.values,f.key))BASELINE.values[f.key]=null;
 export function clone(v){return JSON.parse(JSON.stringify(v));}
 export function validateSetup(setup){
   if(!setup || typeof setup!=='object' || !setup.values || typeof setup.values!=='object')return [{key:'setup',message:'Ongeldig setupbestand.'}];
   const errors=[];
-  for(const f of FIELDS){const v=setup.values[f.key];const empty=v===null||v===undefined||v==='';if(empty){if(f.required)errors.push({key:f.key,message:`${f.label} is verplicht.`});continue;}if(typeof v!=='number'||!Number.isFinite(v)||v<f.min||v>f.max)errors.push({key:f.key,message:`${f.label}: vul een getal tussen ${f.min} en ${f.max} in.`});}
+  for(const f of FIELDS){if(f.advanced&&setup.mode!=='advanced')continue;const v=setup.values[f.key];const empty=v===null||v===undefined||v==='';if(empty){if(f.required)errors.push({key:f.key,message:`${f.label} is verplicht.`});continue;}if(typeof v!=='number'||!Number.isFinite(v)||v<f.min||v>f.max||(f.key==='enduranceLaps'&&!Number.isInteger(v)))errors.push({key:f.key,message:`${f.label}: vul een ${f.key==='enduranceLaps'?'geheel ':''}getal tussen ${f.min} en ${f.max} in.`});}
+  if(setup.mode==='advanced'){
+    for(const c of CURVES)try{parseCurve(setup.curves?.[c.key],c);}catch(e){errors.push({key:c.key,message:c.label+': '+e.message});}
+    const v=setup.values;
+    if(v.derateStart!=null&&v.derateEnd!=null&&v.derateEnd<=v.derateStart)errors.push({key:'derateEnd',message:'Uitschakeltemperatuur moet boven het begin van derating liggen.'});
+    if(v.emptyVoltage!=null&&v.packVoltage!=null&&v.emptyVoltage>=v.packVoltage)errors.push({key:'emptyVoltage',message:'Spanning bij 0% SOC moet lager zijn dan de startspanning.'});
+  }
   if(!['rwd','fwd','awd'].includes(setup.values.drive))errors.push({key:'drive',message:'Kies een geldige aandrijving.'});
   if(typeof setup.name!=='string'||!setup.name.trim()||setup.name.length>100)errors.push({key:'name',message:'Geef de setup een naam van maximaal 100 tekens.'});
   return errors;
@@ -39,10 +92,11 @@ export function sanitizeSetup(input){
   const values={}; const sources={};
   for(const f of FIELDS){values[f.key]=input?.values?.[f.key]??null;sources[f.key]=Object.hasOwn(SOURCE_LABELS,input?.sources?.[f.key])?input.sources[f.key]:'manual';}
   values.drive=input?.values?.drive??'rwd';sources.drive=Object.hasOwn(SOURCE_LABELS,input?.sources?.drive)?input.sources.drive:'manual';
-  return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),values,sources,notes:String(input?.notes??'').slice(0,4000)};
+  const curves={};for(const c of CURVES)curves[c.key]=String(input?.curves?.[c.key]??'').slice(0,20001);
+  return {name:String(input?.name??'Geïmporteerde setup').slice(0,100),mode:input?.mode==='advanced'?'advanced':'basic',curves,values,sources,notes:String(input?.notes??'').slice(0,4000)};
 }
 export function effectiveValues(setup){
   const v={...setup.values};const fallbacks=[];
-  for(const f of FIELDS){if(v[f.key]===null||v[f.key]===undefined||v[f.key]===''){v[f.key]=f.key==='aeroBalance'?v.frontWeight:f.fallback??null;if(v[f.key]!==null)fallbacks.push({key:f.key,label:f.label,value:v[f.key],unit:f.unit});}}
+  for(const f of FIELDS){if(f.advanced&&setup.mode!=='advanced'){v[f.key]=null;continue;}if(v[f.key]===null||v[f.key]===undefined||v[f.key]===''){v[f.key]=f.key==='aeroBalance'?v.frontWeight:f.fallback??null;if(v[f.key]!==null)fallbacks.push({key:f.key,label:f.label,value:v[f.key],unit:f.unit});}}
   return {values:v,fallbacks};
 }
