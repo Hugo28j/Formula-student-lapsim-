@@ -1,5 +1,6 @@
 import {sanitizeSetup} from './model.js';
 import {applyCommonGrip} from './shared-grip.js';
+import {applyCommonEfficiency} from './shared-efficiency.js';
 import {applyCommonDriver,COMMON_DRIVER_MASS} from './shared-driver.js';
 
 export const CAR24_ID='car-24-v1';
@@ -38,11 +39,12 @@ export function createCar24(){
  s.sources.drive='legacy';s.sourceDetails.drive={season:PERIOD,file:FILE,detail:'Info!C36 · RWD.'};
  s.curves.torqueCurve='rpm,torque_nm\n'+[1,1000,2000,2500,2600,3000,4000,4300].map(r=>r+',30').join('\n');
  s.notes='24 car is het historische rekenmodel uit Lap time simulations, geen bevestigde reconstructie van een2024 raceauto. Totaalmassa367 kg, opgesplitst in292 kg auto + dezelfde75 kg rijder. Aero en aandrijfwaarden komen uit Car.xlsx; de grip is op gebruikerskeuze gelijkgezet aan alle andere auto’s. Geen nieuwe CFD, teststroom of inverterdata gebruikt. Brandstof-LHV is geen accucapaciteit. Accucapaciteit, packspanning/-weerstand, thermiek en echte wielvermogensmeting ontbreken. Onbekende aanvullende modellen blijven uit; rendement en geen regeneratie zijn expliciete modelaannames.';
- return sanitizeSetup(applyCommonGrip(applyCommonDriver(s)));
+ return sanitizeSetup(applyCommonEfficiency(applyCommonGrip(applyCommonDriver(s))));
 }
 export function car24Manifest(){
  const setup=createCar24();
  return {version:1,name:setup.name,sourceFile:FILE,sha256:HASH,yearCaveat:setup.configuration.description,setup,unmappedContext:[
+  'Oude modelrendement0,94×0,95³ blijft broncontext. De sim gebruikt op gebruikerskeuze85% DC-naar-wielrendement; het koppelafgeleide mechanische wielvermogen verandert daardoor niet.',
   'Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke gebruikerskeuze1,01/0,90.',
   'Info!C7: stuurverhouding4,9; geen stuurmodel in deze QSS-sim.',
   'Info!C15:C21: remschijf250 mm, blokhoogte25 mm, blokμ0,4,4 zuigers14 mm, hoofdcilinder14 mm, pedaalratio4; zonder pedaalkracht geen remvertraging afgeleid.',

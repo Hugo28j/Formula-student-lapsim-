@@ -89,9 +89,9 @@
         "detail": "Torque Curve!B2:B9; Info!C23,C38:C44 · Koppel × reductie × transmissierendement / wielstraal."
       },
       "efficiency": {
-        "season": "24 · oud lapsimmodel",
-        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
-        "detail": "Info!C34,C38:C40 · Oude thermische modelparameter0,94 × transmissierendement als equivalente energierendementsaanname. Geen gemeten elektrische efficiëntie."
+        "season": "gemeenschappelijk",
+        "file": "Gemeenschappelijk rendement · gebruikerskeuze",
+        "detail": "85% van elektrisch DC-ingangsvermogen naar de wielen voor alle auto’s op gebruikerskeuze. Geen rendementsmeting. Mechanisch transmissierendement voor koppelomrekening blijft een afzonderlijke invoer; pack-I²R-verlies wordt apart berekend als de nodige data bekend is."
       },
       "regenKw": {
         "season": "24 · oud lapsimmodel",
@@ -171,7 +171,7 @@
       "maxAcCurrent": null,
       "dcPowerKw": null,
       "driveForce": 339.7146226415094,
-      "efficiency": 80.59324999999998,
+      "efficiency": 85,
       "regenKw": 0,
       "batteryKwh": null,
       "auxKw": null,
@@ -275,6 +275,7 @@
     }
   },
   "unmappedContext": [
+    "Oude modelrendement0,94×0,95³ blijft broncontext. De sim gebruikt op gebruikerskeuze85% DC-naar-wielrendement; het koppelafgeleide mechanische wielvermogen verandert daardoor niet.",
     "Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke gebruikerskeuze1,01/0,90.",
     "Info!C7: stuurverhouding4,9; geen stuurmodel in deze QSS-sim.",
     "Info!C15:C21: remschijf250 mm, blokhoogte25 mm, blokμ0,4,4 zuigers14 mm, hoofdcilinder14 mm, pedaalratio4; zonder pedaalkracht geen remvertraging afgeleid.",

@@ -18,7 +18,7 @@ test('v10 past alleen grip en gripherkomst aan in alle bestaande opgeslagen auto
  for(const car of original){car.values.mu=1.44;car.values.muLong=1.28;car.sources.mu='manual';car.notes='Mijn notities';}
  const draft=clone(original[3]);draft.values.mass=300;
  const state={carSeasonsVersion:9,saved:original,draft,compareId:'eigen-kopie',customTracks:[{id:'mijn-baan'}]};const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,10);
+ assert.equal(next.carSeasonsVersion,11);
  for(const [i,car] of next.saved.entries()){
   assert.equal(car.values.mu,1.01);assert.equal(car.values.muLong,.90);
   for(const key of Object.keys(car.values))if(!['mu','muLong'].includes(key))assert.deepEqual(car.values[key],original[i].values[key],key);

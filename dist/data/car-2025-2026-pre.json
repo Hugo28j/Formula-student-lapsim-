@@ -287,11 +287,11 @@
     },
     {
       "key": "powerKw",
-      "value": 32.175,
+      "value": 30.3875,
       "source": "assumption",
       "season": "2025/2026",
       "file": "Afleiding uit gebruikerscorrectie",
-      "detail": "min(60 kW DC, 130 A × 275 V) × aangenomen 90% = wielplafond; geen gemeten wielvermogen."
+      "detail": "min(60 kW DC, 130 A × 275 V) × aangenomen 85% = wielplafond; geen gemeten wielvermogen."
     },
     {
       "key": "maxAcCurrent",
@@ -311,11 +311,11 @@
     },
     {
       "key": "efficiency",
-      "value": 90,
+      "value": 85,
       "source": "assumption",
-      "season": "2025/2026",
-      "file": "Modelaanname",
-      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. 90% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt."
+      "season": "gemeenschappelijk",
+      "file": "Gemeenschappelijk rendement · gebruikerskeuze",
+      "detail": "85% van elektrisch DC-ingangsvermogen naar de wielen voor alle auto’s op gebruikerskeuze. Geen rendementsmeting. Mechanisch transmissierendement voor koppelomrekening blijft een afzonderlijke invoer; pack-I²R-verlies wordt apart berekend als de nodige data bekend is."
     },
     {
       "key": "muLong",

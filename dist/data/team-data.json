@@ -147,9 +147,9 @@
     },
     {
       "key": "efficiency",
-      "value": 90,
-      "file": "Modelaanname",
-      "detail": "90% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt."
+      "value": 85,
+      "file": "Gemeenschappelijk rendement · gebruikerskeuze",
+      "detail": "85% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt."
     },
     {
       "key": "gearEfficiency",
@@ -177,9 +177,9 @@
     },
     {
       "key": "powerKw",
-      "value": 31.168799999999997,
+      "value": 29.437199999999997,
       "file": "FSG26_TVSD_VUB_Car43_Form.xlsx + CAN-teststatus",
-      "detail": "min(60 kW DC,130 A ×266,4 V) × aangenomen90% =31,1688 kW. Afgeleid scenario bij constante nominale spanning; geen gemeten wielvermogen. Ook Basis gebruikt dit plafond."
+      "detail": "min(60 kW DC,130 A ×266,4 V) × gekozen85% =29,4372 kW. Afgeleid scenario bij constante nominale spanning; geen gemeten wielvermogen. Ook Basis gebruikt dit plafond."
     },
     {
       "key": "driveForce",

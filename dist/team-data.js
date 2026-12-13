@@ -1,5 +1,6 @@
 import {FIELDS,clone,sanitizeSetup} from './model.js';
 import {applyCommonGrip} from './shared-grip.js';
+import {applyCommonEfficiency} from './shared-efficiency.js';
 
 // Every populated value comes from a reviewed input or a separately listed assumption.
 export function createTeamSetup(audit,{assumptions=false,mode='advanced',testCurrent=130}={}){
@@ -18,6 +19,7 @@ export function createTeamSetup(audit,{assumptions=false,mode='advanced',testCur
     setup.sourceDetails[entry.key]={season:entry.season??'modelaanname',file:entry.file,detail:entry.detail};
   }
   if(assumptions){
+    applyCommonEfficiency(setup);
     const profile=audit.testProfiles.find(p=>p.current===testCurrent);
     if(!profile)throw new Error('Onbekende testinstelling.');
     setup.name=`Teamdata · testinstelling ${profile.current} A`;
@@ -37,7 +39,7 @@ export function createLegacyModel(audit){
   for(const [key,value] of Object.entries(audit.legacy.values)){s.values[key]=value;s.sources[key]='legacy';s.sourceDetails[key]={season:'2025 model',file:audit.legacy.file,detail:audit.legacy.detail};}
   s.periods={mech:'2025 model',elo:'2025 model',aero:'2026'};
   s.notes=audit.legacy.detail+'\nDit is het oude rekenmodel met de huidige CFD-krachten; geen reconstructie van de circa 100 s gemeten ronde.';
-  return applyCommonGrip(s);
+  return applyCommonEfficiency(applyCommonGrip(s));
 }
 
 export function setupAssumptions(setup){

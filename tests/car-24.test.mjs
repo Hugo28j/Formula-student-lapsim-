@@ -21,7 +21,7 @@ test('24 car rekent zonder verzonnen packmodel op endurance, accel en skidpad',a
 test('Inverter-map hoort bij25/26 zonder benchwaarden als pack- of vermogenslimiet te gebruiken',()=>{
  const old=createSeasonCar(audit,{season:'old'}),updated=createSeasonCar(audit);
  assert.match(old.configuration.hardware,/BAMOCAR 700-100/);assert.match(updated.configuration.hardware,/DTI CAN/);assert.ok(!updated.configuration.hardware.includes('BAMOCAR'));
- assert.equal(old.values.maxCurrent,updated.values.maxCurrent);assert.ok(Math.abs(old.values.powerKw-130*275/1000*.9)<1e-10);assert.notEqual(old.values.busVoltage,93);assert.equal(folderPreManifest(audit).inverterReference.season,'2025/2026');
+ assert.equal(old.values.maxCurrent,updated.values.maxCurrent);assert.ok(Math.abs(old.values.powerKw-130*275/1000*.85)<1e-10);assert.notEqual(old.values.busVoltage,93);assert.equal(folderPreManifest(audit).inverterReference.season,'2025/2026');
 });
 test('v3-migratie voegt24 toe en wijzigt alleen hardwaremetadata van oude preset; eigen invoer blijft',()=>{
  const old={...createSeasonCar(audit,{season:'old'}),id:OLD_CAR_ID,createdAt:'2026-12-12'},updated={...createSeasonCar(audit),id:NEW_CAR_ID,createdAt:'2026-12-12'};old.values.mass=250;old.sources.mass='manual';old.configuration.hardware='Oude invertervermelding';

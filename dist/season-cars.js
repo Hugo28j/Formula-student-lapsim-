@@ -3,6 +3,7 @@ import {createTeamSetup} from './team-data.js';
 import {createFolderPre} from './folder-pre.js';
 import {applyCommonDriver} from './shared-driver.js';
 import {applyCommonGrip} from './shared-grip.js';
+import {applyCommonEfficiency} from './shared-efficiency.js';
 import {createCar24,CAR24_ID} from './car-24.js';
 
 export const OLD_SEASON='2025/2026';
@@ -65,7 +66,7 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
   assign(s,'maxAcCurrent',300,'measured',NEW_SEASON,'Testing Data · CAN 0x4A4','Geloggde inverter_max_ac_current = 300 A; door gebruiker bevestigd voor beide auto’s. Geen gemeten motorkoppel of DC-stroom.');
   wheelPower(s);
   s.notes=`Updated auto ${NEW_SEASON}. Nieuwe invoer:CFD sharp 9 december 2026: 335,7 N downforce / 131,8 N drag bij afgeleide 41,5 km/u; ClA 4,1154 m² / CdA 1,6163 m², balans 52,96% voor; referentieoppervlakte onbekend; DTI CAN-testinstelling${testCurrent} A DC. Rest van de voertuigdata is uit ${OLD_SEASON} overgenomen totdat actuele waarden beschikbaar zijn. Ook oude spanning/starttemperatuur zijn alleen overgenomen referenties. Nieuwe massa/aslasten, exact elektronica-type, rendement/koppel- en thermische curves ontbreken. De ${testCurrent} A hoort bij de gekozen test en is geen algemene hardwarelimiet. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
-  return sanitizeSetup(applyCommonGrip(applyCommonDriver(s)));
+  return sanitizeSetup(applyCommonEfficiency(applyCommonGrip(applyCommonDriver(s))));
 }
 
 function installLegacySeasonCars(state,audit,historical){
@@ -174,7 +175,7 @@ function createPlannedCar(audit,historical){
   set('regenKw',0,'assumption','Regeneratie nog niet definitief ingepland; standaard uit. Optioneel 10 kW als apart scenario testen.');
   wheelPower(s);
   s.notes='Planned 2026/2027: ontwerpbeslissingen van 30 augustus 2026. 251 kg is deelraming, 75 kg rijder. 357 V is maximale spanning, 3,62 kWh nominale ontwerp-capaciteit. Twee EMRAX 208 / DTI / tandwielkasten als RWD; somkoppel 108 Nm en totale DC-limiet 130 A zijn aannames. Reductie, grip, aslast, rendement en toerental overgenomen. Regen standaard uit; 10 kW is optioneel. Zelfde nieuwe CFD als updated auto. Geen kalibratie op rondetijd.';
-  return sanitizeSetup(applyCommonGrip(s));
+  return sanitizeSetup(applyCommonEfficiency(applyCommonGrip(s)));
 }
 function installPlannedCarsV7(state,audit,historical){
   if(state.carSeasonsVersion===7&&state.saved?.some(v=>v.id===PLANNED_CAR_ID))return state;
@@ -211,10 +212,18 @@ function installCarsV9(state,audit,historical){
  s.carSeasonsVersion=9;return s;
 }
 
-export function installSeasonCars(state,audit,historical){
+function installCarsV10(state,audit,historical){
  if(state.carSeasonsVersion===10)return state;
  const s=clone(installCarsV9(state,audit,historical));
  for(const car of s.saved??[])applyCommonGrip(car);
  if(s.draft)applyCommonGrip(s.draft);
  s.carSeasonsVersion=10;return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+ if(state.carSeasonsVersion===11)return state;
+ const s=clone(installCarsV10(state,audit,historical));
+ for(const car of s.saved??[])applyCommonEfficiency(car,{recalculatePower:true});
+ if(s.draft)applyCommonEfficiency(s.draft,{recalculatePower:true});
+ s.carSeasonsVersion=11;return s;
 }

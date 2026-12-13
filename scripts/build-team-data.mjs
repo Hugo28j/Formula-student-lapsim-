@@ -21,12 +21,12 @@ const assumptions=[
  {key:'mu',value:1.44,file:old,detail:'Oud model: laterale μ 1,8 × gripfactor 0,8 = 1,44. Ongekalibreerde modelaanname, geen bandmeting.'},
  {key:'muLong',value:1.28,file:old,detail:'Oud model: longitudinale μ 1,6 × gripfactor 0,8 = 1,28. Ongekalibreerde modelaanname.'},
  {key:'rolling',value:0.001,file:old,detail:'Absolute waarde van oude model-Crr −0,001; onze tekenconventie gebruikt positieve weerstand. Geen coastdownmeting.'},
- {key:'efficiency',value:90,file:'Modelaanname',detail:'90% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt.'},
+ {key:'efficiency',value:85,file:'Gemeenschappelijk rendement · gebruikerskeuze',detail:'85% DC-naar-wiel om elektrisch vermogen naar wielvermogen en energie om te rekenen. Gemeten rendement ontbreekt.'},
  {key:'gearEfficiency',value:95,file:old,detail:'95% voor één kettingoverbrenging aangenomen, ontleend aan oude modeltrap. Geen gemeten transmissierendement.'},
  {key:'wheelRadius',value:0.2032,file:tvsd,detail:'16 inch buitendiameter / 2 = 0,2032 m onbelast nominaal uit Vehicle Performance!D15. Dynamische rolstraal ontbreekt.'},
  {key:'maxSpeed',value:6000/4.8*2*Math.PI*0.2032/60*3.6,file:tvsd+' + '+knowledge,detail:'Afgeleid uit 6000 rpm, 4,8 en nominale straal 0,2032 m. Geometrisch plafond, geen voorspelde werkelijk haalbare topsnelheid.'},
  {key:'busVoltage',value:266.4,file:tvsd,detail:'Nominale 72s-spanning als constante klemspanningsbenadering. Geen gemeten startspanning of OCV; geen spanningsval zonder packweerstand.'},
- {key:'powerKw',value:130*266.4/1000*.9,file:tvsd+' + CAN-teststatus',detail:'min(60 kW DC,130 A ×266,4 V) × aangenomen90% =31,1688 kW. Afgeleid scenario bij constante nominale spanning; geen gemeten wielvermogen. Ook Basis gebruikt dit plafond.'},
+ {key:'powerKw',value:130*266.4/1000*.85,file:tvsd+' + CAN-teststatus',detail:'min(60 kW DC,130 A ×266,4 V) × gekozen85% =29,4372 kW. Afgeleid scenario bij constante nominale spanning; geen gemeten wielvermogen. Ook Basis gebruikt dit plafond.'},
  {key:'driveForce',value:54*4.8*.95/.2032,file:tvsd+' + '+knowledge,detail:'54 Nm continu × 4,8 × aangenomen 95% / nominale 0,2032 m. Geen gemeten wielkracht.'},
  {key:'aeroBalance',value:42.7,file:tvsd,detail:'Vehicle Performance!B6: 42,7% voor op de andere 80-km/u-aerokaart. Alleen als aanname in dit gemengde scenario, niet bewezen bij de huidige CFD.'}
 ];

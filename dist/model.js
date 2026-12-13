@@ -21,7 +21,7 @@ export const FIELDS = [
   {key:'maxAcCurrent',group:'elo',label:'Maximale AC-stroom (motor/inverter)',unit:'A',min:0,max:2000,step:'any',hint:'AC-limiet uit inverterinstelling. Alleen documentatie: zonder koppel-/stroomkaart en definitie van fasestroom kan deze niet betrouwbaar naar wielkracht worden omgerekend. Niet hetzelfde als DC-packstroom.'},
   {key:'dcPowerKw',group:'elo',label:'Elektrische DC-vermogenslimiet',unit:'kW',min:0.1,max:200,step:0.1,hint:'Optionele limiet vóór accu-naar-wiel rendement. Werkt ook in Basis. Een opgegeven elektrisch vermogen wordt zo geen wielvermogen.'},
   {key:'driveForce',group:'elo',label:'Maximale aandrijfkracht',unit:'N',required:true,min:100,max:20000,step:10,hint:'Som aan de aangedreven wielen bij lage snelheid.'},
-  {key:'efficiency',group:'elo',label:'Accu-naar-wiel rendement',unit:'%',min:30,max:100,step:0.1,fallback:90,hint:'Leeg = modelaanname 90%; gebruikt voor energie per ronde.'},
+  {key:'efficiency',group:'elo',label:'Accu-naar-wiel rendement',unit:'%',min:30,max:100,step:0.1,fallback:85,hint:'Leeg = gekozen modelaanname 85%; gebruikt voor energie per ronde.'},
   {key:'regenKw',group:'elo',label:'Regeneratie naar de accu',unit:'kW',min:0,max:100,step:0.5,fallback:0,hint:'Leeg = geen regeneratie. Beperkt door het beschikbare remvermogen.'},
   {key:'batteryKwh',group:'elo',label:'Bruikbare accucapaciteit',unit:'kWh',min:0.1,max:30,step:0.1,hint:'Optioneel voor geschat verbruik in % per ronde.'},
   {key:'auxKw',group:'elo',label:'Hulpverbruik',unit:'kW',min:0,max:10,step:0.05,fallback:0,hint:'Pompen, ventilatoren en elektronica. Leeg = 0 kW.'},
