@@ -111,7 +111,9 @@
     "sourceLengthMeters": null,
     "videoSource": "https://www.youtube.com/watch?v=y27TfrV3kEA&t=2701s",
     "traceFile": "data/tracks/fsg-endurance-germany-2026-v1-trace.json",
-    "quality": "Voorlopig; schaal en lokale geometrie niet geverifieerd"
+    "quality": "Voorlopig; schaal en lokale geometrie niet geverifieerd",
+    "archived": true,
+    "archiveReason": "Nieuwere GitHub-reconstructie bewaard; de standaard Germany-kaart is op verzoek vervangen door de huidige gebruikersafbeelding."
   },
   {
     "id": "fsg-endurance-germany-2026-v2",
@@ -133,6 +135,8 @@
     "traceFile": "data/tracks/fsg-endurance-germany-2026-v2-trace.json",
     "quality": "Voorlopig · V2 · start volgens gebruikersmarkering · infield-locatie onzeker",
     "parentTrack": "fsg-endurance-germany-2026-v1",
-    "referenceLapSeconds": 100
+    "referenceLapSeconds": 100,
+    "archived": true,
+    "archiveReason": "Nieuwere GitHub-reconstructie bewaard; de standaard Germany-kaart is op verzoek vervangen door de huidige gebruikersafbeelding."
   }
 ]
