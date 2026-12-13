@@ -54,7 +54,8 @@ function markDirty(){dirty=true;$('#dirty-note').hidden=false;$('#result-state')
 function renderActiveSetup(){
   const draft=JSON.stringify(sanitizeSetup(state.draft));
   const active=state.saved.find(s=>JSON.stringify(sanitizeSetup(s))===draft);
-  $('#setup-name').innerHTML=(active?'':`<option value="">${esc(state.draft.name)} · werksetup</option>`)+sortCars(state.saved).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  const choices=sortCars([...(active?[]:[{...state.draft,id:"",name:state.draft.name+" · werksetup"}]),...state.saved]);
+  $('#setup-name').innerHTML=choices.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
   $('#setup-name').value=active?.id??'';
 }
 function sourceTag(source){return `<span class="source ${esc(source)}">${esc(SOURCE_LABELS[source]??'Ingevoerd')}</span>`;}
