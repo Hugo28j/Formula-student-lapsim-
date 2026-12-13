@@ -424,6 +424,8 @@
   "pixelsPerimeter": 1540.0550328998036,
   "metersPerPixel": 0.6837417998091166,
   "defaultLengthMeters": 1053,
+  "lengthRevision": 1,
+  "lengthSource": "approximate",
   "scaleBasis": "Circa1053 m volgens informatie van de gebruiker; representatieve lengte, geen bevestigde eventmeting of jaargang.",
   "scaleVerified": false,
   "directionVerified": false,

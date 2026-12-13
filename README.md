@@ -99,7 +99,7 @@ Nieuwe tests verifiëren dat bronzuivere invoer geen onbekende kritieke waarden 
 ## Uitbreiding: endurance, FS-tests en geavanceerde invoer
 
 - FSAE Lincoln 2019 Endurance (Perrin): 1406,7 m, met rijder. Caltech OpenLap, GPL-3.0.
-- FS Germany2026: de door gebruiker aangeleverde kaart vervangt de oude GitHub-geometrie van1423,6 m. Jaar2026 door gebruiker bevestigd. Voorlopig1000 m volgens de algemene circa1-km-richtlijn van FS Rules2026 D7.1.2; geen gemeten schaal.
+- FS Germany2026: de door gebruiker aangeleverde kaart vervangt de oude GitHub-geometrie van1423,6 m. Jaar2026 door gebruiker bevestigd. Rondelengte1.100 m op gebruikersopgave. De hele middenlijn is uniform geschaald; lokale bochtstralen zijn niet ingemeten. Lengterevisie2 vervangt eenmalig de oude opgeslagen schaallengte; eigen latere aanpassingen blijven bewaard.
 - FS Spain Endurance: de witte route uit de tweede teamafbeelding, standaard circa1053 m volgens gebruiker. Montmeló, Circuit de Barcelona-Catalunya; opgegeven breedte3–4 m alleen als context. Geen bevestigde jaargang.
 - Beide kaarten hebben een afgeleide middenlijn, geen ingemeten kegel- of race-lijn. Bronafbeeldingen, pixelankers, hashes en schaalbasis staan in `dist/data/tracks/maps/` en de `*-trace.json`-manifesten. `node scripts/build-image-tracks.mjs` bouwt CSV en catalogus uit de gebundelde bronnen.
 - Rondelengte en rijrichting zijn in de simulator aanpasbaar en worden lokaal per circuit bewaard. Beide auto’s rekenen steeds met dezelfde actuele baan. Rijrichting/start-finish zijn onbevestigd: de marker heet Referentie. Hoogte, helling, banking en niet zichtbare slaloms zijn niet verzonnen of berekend.

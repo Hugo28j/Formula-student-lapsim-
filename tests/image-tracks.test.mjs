@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {parseTrackCSV,prepareTrack,simulate} from '../dist/sim.js';
-import {calibrateImageTrack} from '../dist/track-calibration.js';
+import {calibrateImageTrack,resolveTrackCalibration} from '../dist/track-calibration.js';
 import {createSeasonCar} from '../dist/season-cars.js';
 import {createCar24} from '../dist/car-24.js';
 const root=new URL('../dist/',import.meta.url);
@@ -22,6 +22,16 @@ test('Germany is vervangen door de teamkaart; Spain bewaart bron en onzekere sch
   assert.ok(trace.anchorsPixels.length>70);assert.ok(!trace.elevationModeled&&!trace.bankingModeled&&!trace.conePositionsKnown);
  }
  assert.equal(catalog.find(t=>t.id==='fss-endurance-spain').defaultLengthMeters,1053);
+ const germany=catalog.find(t=>t.id==='fsg-endurance-germany');assert.equal(germany.defaultLengthMeters,1100);assert.equal(germany.sourceLengthMeters,1100);assert.equal(germany.lengthSource,'provided');
+});
+
+test('nieuwe Germany-lengte vervangt de oude schaalaanname eenmaal en bewaart latere eigen invoer',()=>{
+ const germany=catalog.find(t=>t.id==='fsg-endurance-germany'),spain=catalog.find(t=>t.id==='fss-endurance-spain');
+ assert.deepEqual(resolveTrackCalibration(germany,{lengthMeters:1000,reverse:true}),{lengthMeters:1100,reverse:true,lengthRevision:2});
+ assert.deepEqual(resolveTrackCalibration(germany,undefined),{lengthMeters:1100,reverse:false,lengthRevision:2});
+ assert.equal(resolveTrackCalibration(germany,{lengthMeters:1200,lengthRevision:2}).lengthMeters,1200);
+ assert.equal(resolveTrackCalibration(germany,{lengthMeters:NaN,lengthRevision:2}).lengthMeters,1100);
+ assert.equal(resolveTrackCalibration(spain,{lengthMeters:1070,reverse:true}).lengthMeters,1070);
 });
 test('alle drie auto’s simuleren beide kaartroutes in beide niveaus en rijrichtingen',async()=>{
  for(const t of catalog.filter(t=>t.imageTrace)){
