@@ -35,6 +35,9 @@ export const FIELDS = [
     ['rollFront','mech','Rolstijfheidsaandeel voor','%',1,99,.1,'Verdeling van het laterale rolmoment. Nodig voor laterale lastoverdracht.'],
     ['loadSensitivity','mech','Bandenlastgevoeligheid exponent','',0,.5,.01,'μ(Fz) = μref × (Fz/Fzref)^−exponent. Leeg = geen lastgevoeligheid.'],
     ['tyreReferenceLoad','mech','Referentiebelasting per band','N',100,5000,10,'Bijbehorende belasting van μ. Leeg = rijklaar gewicht × g / 4.'],
+    ['tyreGripGain','mech','Gripstijging warme banden Δμ','',0,.5,.01,'Optioneel opwarmscenario, geen meting. Bestaande μy en μx zijn de koude startwaarden; dezelfde absolute Δμ komt bij beide. Leeg/0 = constant.'],
+    ['tyreWarmupDistance','mech','Afstand tot warme grip','m',1,22000,1,'Lineaire opbouw over gereden afstand, ook over rondegrenzen. Vereist Δμ. Geen temperatuur-, slijtage- of afkoelmodel.'],
+    ['driverChangeSeconds','elo','Rijderswissel op de tijdgrafiek','s',0,1800,1,'Optionele pauze halverwege, uitsluitend in verstreken tijd. Leeg = 0 s. Geen schatting van pitenergie, bandenafkoeling of herstart.'],
     ['muLong','mech','Longitudinale bandengrip μx','',.2,3,.01,'Leeg = dezelfde μ als laterale grip.'],
     ['rotatingMass','mech','Equivalente roterende massa','kg',0,100,.1,'Σ I/r² van wielen/aandrijving; verhoogt de longitudinale inertie. Leeg = 0.'],
     ['brakeFront','mech','Remkrachtverdeling voor','%',1,99,.1,'Vaste rembalans beperkt de remkracht op beide assen. Leeg = ideale verdeling.'],
@@ -56,7 +59,7 @@ export const FIELDS = [
     ['cooling','elo','Koelingscoëfficiënt','W/K',0,5000,1,'Qkoeling = h × (Tpack − Tambient). Leeg = adiabatisch, geen koeling.'],
     ['derateStart','elo','Begin thermisch vermogensverlies','°C',0,120,.1,'BMS-/testwaarde; niet afleiden uit de hoogste waargenomen NTC-temperatuur.'],
     ['derateEnd','elo','Temperatuur vermogensuitschakeling','°C',1,150,.1,'Lineaire vermogensafname tussen beide ingevulde drempels.'],
-    ['enduranceLaps','elo','Endurance-ronden voor energieprognose','ronden',1,40,1,'Optionele herhaalde-rondeprognose. Leeg = ongeveer 22 km; geen pit-/rijderswisseltijd.']
+    ['enduranceLaps','elo','Endurance-ronden voor energieprognose','ronden',1,40,1,'Optionele herhaalde-rondeprognose. Leeg = het rondengetal van de track, anders ongeveer 22 km. Rijderswissel is apart optioneel.']
   ].map(([key,group,label,unit,min,max,step,hint])=>({key,group,label,unit,min,max,step,hint,advanced:true}))
 ];
 export const CURVES=[
@@ -89,6 +92,9 @@ export function validateSetup(setup){
   if(setup.mode==='advanced'){
     for(const c of CURVES)try{parseCurve(setup.curves?.[c.key],c);}catch(e){errors.push({key:c.key,message:c.label+': '+e.message});}
     const v=setup.values;
+    if(v.tyreGripGain>0&&!(v.tyreWarmupDistance>0))errors.push({key:'tyreWarmupDistance',message:'Vul de opwarmafstand in bij een gripstijging.'});
+    if(v.tyreWarmupDistance>0&&v.tyreGripGain==null)errors.push({key:'tyreGripGain',message:'Vul Δμ in of maak de opwarmafstand leeg.'});
+    if(v.mu+(v.tyreGripGain??0)>3||(v.muLong??v.mu)+(v.tyreGripGain??0)>3)errors.push({key:'tyreGripGain',message:'Warme grip mag niet boven μ=3 komen.'});
     if(v.derateStart!=null&&v.derateEnd!=null&&v.derateEnd<=v.derateStart)errors.push({key:'derateEnd',message:'Uitschakeltemperatuur moet boven het begin van derating liggen.'});
     if(v.emptyVoltage!=null&&v.packVoltage!=null&&v.emptyVoltage>=v.packVoltage)errors.push({key:'emptyVoltage',message:'Spanning bij 0% SOC moet lager zijn dan de startspanning.'});
   }

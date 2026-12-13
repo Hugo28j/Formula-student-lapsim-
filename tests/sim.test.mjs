@@ -53,7 +53,7 @@ test('regeneratie is begrensd door remwerk en verlaagt netto energie',async()=>{
 });
 test('CSV export sluit aan bij de berekende kanalen',async()=>{
   const r=simulate(BASELINE,await fileTrack('fsg19'));const csv=resultCSV(r).trim().split('\n');
-  assert.equal(csv.length,r.samples.length+1);assert.equal(csv[0].split(',').length,16);assert.ok(!csv.join('').includes('NaN'));assert.ok(csv[0].includes('pack_temp_c'));
+  assert.equal(csv.length,r.samples.length+1);assert.equal(csv[0].split(',').length,18);assert.ok(!csv.join('').includes('NaN'));assert.ok(csv[0].includes('pack_temp_c'));
 });
 test('circuitimport weigert lege getallen, verkeerde headers, sprongen en te kleine banen',()=>{
   assert.throws(()=>parseTrackCSV('lat,lon\n'+Array(9).fill('1,2').join('\n')));
