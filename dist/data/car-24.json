@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "name": "24 car",
+  "name": "2024 auto sim",
   "sourceFile": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
   "sha256": "c436e06631b666eabf91381301012ce724e58147fedf7217c72fefba01ae2e9c",
-  "yearCaveat": "Historisch voertuigmodel uit de map Lap time simulations. Naam 24 car op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
+  "yearCaveat": "Historisch voertuigmodel uit de map Lap time simulations. Naam 2024 auto sim op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
   "setup": {
-    "name": "24 car",
+    "name": "2024 auto sim",
     "mode": "advanced",
     "curves": {
       "aeroMap": "",
@@ -282,7 +282,7 @@
     "configuration": {
       "kind": "car-24",
       "season": "24 · oud lapsimmodel",
-      "description": "Historisch voertuigmodel uit de map Lap time simulations. Naam 24 car op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
+      "description": "Historisch voertuigmodel uit de map Lap time simulations. Naam 2024 auto sim op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
       "hardware": "Geen bevestigd fysiek motor-/invertertype in dit model. Koppelcurve 30 Nm tot4300 rpm; geen BAMOCAR- of DTI-hardwarelimieten afgeleid.",
       "testCurrent": null
     }

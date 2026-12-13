@@ -10,7 +10,7 @@ const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',impo
 test('v14 actualiseert koude grip zonder opwarming, limiter of andere opgeslagen data te wijzigen',()=>{
  const draft=clone(createSeasonCar(audit,{season:'old'}));Object.assign(draft.values,{mu:1.01,muLong:.9,maxSpeed:56,tyreGripGain:.1,tyreWarmupDistance:1220});
  const state={carSeasonsVersion:13,draft,saved:[clone(draft)],compareId:'eigen'};
- const next=installSeasonCars(state,audit,null);assert.equal(next.carSeasonsVersion,14);
+ const next=installSeasonCars(state,audit,null);assert.equal(next.carSeasonsVersion,15);
  for(const car of [...next.saved,next.draft]){
   assert.equal(car.values.mu,1.05);assert.equal(car.values.muLong,.95);
   for(const key of Object.keys(car.values))if(!['mu','muLong'].includes(key))assert.deepEqual(car.values[key],draft.values[key],key);
@@ -30,7 +30,7 @@ test('v10 past alleen grip en gripherkomst aan in alle bestaande opgeslagen auto
  for(const car of original){car.values.mu=1.44;car.values.muLong=1.28;car.sources.mu='manual';car.notes='Mijn notities';}
  const draft=clone(original[3]);draft.values.mass=300;
  const state={carSeasonsVersion:9,saved:original,draft,compareId:'eigen-kopie',customTracks:[{id:'mijn-baan'}]};const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,14);
+ assert.equal(next.carSeasonsVersion,15);
  for(const [i,car] of next.saved.entries()){
   assert.equal(car.values.mu,1.05);assert.equal(car.values.muLong,.95);
   for(const key of Object.keys(car.values))if(!['mu','muLong'].includes(key))assert.deepEqual(car.values[key],original[i].values[key],key);

@@ -1,3 +1,4 @@
+import {CAR_NAMES,renameDefaultCar} from './display-order.js';
 import {applyCommonRideHeight} from './shared-ride-height.js';
 import {clone,sanitizeSetup} from './model.js';
 import {createTeamSetup} from './team-data.js';
@@ -45,7 +46,7 @@ export function createSeasonCar(audit,{season='new',testCurrent=130,historical=n
   wheelPower(s);
   s.notes=`Volledige beschikbare auto ${OLD_SEASON}, volgens de door de gebruiker bevestigde bronindeling. Alles in de map 2025-2026 en alle overige oude bronnen behoren tot vorig seizoen, ook wanneer een bestandsnaam of formulier 2026 vermeldt. Oude aero:386,4375/173,25 N bij41,5 km/u (gebruikerscorrectie). Geen nieuwe CFD of nieuwe CAN-instellingen. 243 kg zonder rijder; 43,21% voor. 90 A is een onzekere documentaanname, geen bevestigde race-instelling. Rijder75 kg, grip en rendement blijven aannames. De circa100 s in Duitsland is niet als kalibratie gebruikt.`;
 
-  s.name=`FS ${NEW_SEASON} · updated auto`;
+  s.name=CAR_NAMES['season-new'];
   s.configuration={kind:'season-new',season:NEW_SEASON,description:`Nieuwe aero-screenshots en nieuwe Testing Data (${testCurrent} A DC). Overige bruikbare voertuigdata is expliciet overgenomen uit ${OLD_SEASON}.`,hardware:'Nieuwe logs bevestigen DTI CAN-protocol en instellingen, geen exact inverter-/motortype of hardwarerevisie. Oude EMRAX-/aandrijflijngegevens zijn overgenomen; nieuw componentrendement, koppelcurve en thermiek ontbreken.',testCurrent};
   s.periods={mech:`${OLD_SEASON} overgenomen`,elo:NEW_SEASON,aero:NEW_SEASON};
   for(const [key,value] of Object.entries(s.values)){
@@ -162,7 +163,7 @@ function createPlannedCar(audit,historical){
   const s=createSeasonCar(audit,{season:'new',historical,testCurrent:130});
   const file='Design Meeting 30 augustus 2026 · ontwerpbeslissingen';
   const set=(key,value,source,detail)=>assign(s,key,value,source,NEW_SEASON,file,detail);
-  s.name='FS 2026/2027 · Planned';
+  s.name=CAR_NAMES['season-planned'];
   s.configuration={kind:'season-planned',season:NEW_SEASON,description:'Ontwerpscenario: nieuwe CFD, 357 V / 3,62 kWh batterij, twee luchtgekoelde motoren, twee inverters en twee tandwielkasten. Geen gemeten complete wagen.',hardware:'Gepland: 2 × EMRAX 208 luchtgekoeld, 2 × DTI, 2 × gearbox, 5 × 17S1P accu, 24 V LV. RWD. Stroom, koppel, reductie en rendement moeten nog worden bevestigd.',testCurrent:130};
   s.periods={mech:NEW_SEASON+' gepland',elo:NEW_SEASON+' gepland',aero:NEW_SEASON};
   set('mass',251,'assumption','243 kg oude auto + 8 kg uit geplande powertrain (34 → 42 kg). Batterij-, koeling-, bekabeling- en overige massaverschillen nog onbekend.');
@@ -244,10 +245,18 @@ function installCarsV13(state,audit,historical){
  s.carSeasonsVersion=13;return s;
 }
 
-export function installSeasonCars(state,audit,historical){
+function installCarsV14(state,audit,historical){
  if(state.carSeasonsVersion===14)return state;
  const s=clone(installCarsV13(state,audit,historical));
  for(const car of s.saved??[])applyCommonGrip(car);
  if(s.draft)applyCommonGrip(s.draft);
  s.carSeasonsVersion=14;return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+ if(state.carSeasonsVersion===15)return state;
+ const s=clone(installCarsV14(state,audit,historical));
+ for(const car of s.saved??[])renameDefaultCar(car);
+ if(s.draft)renameDefaultCar(s.draft);
+ s.carSeasonsVersion=15;return s;
 }

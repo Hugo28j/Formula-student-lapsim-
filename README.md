@@ -169,3 +169,6 @@ FSG 2023 en endurance
 
 
 Nieuwste gebruikerscorrectie: Germany-kaart heet FS Germany2025 en is1.220 m; Spain is ook1.220 m. Germany-lengterevisie3 en Spain-revisie2 vervangen eerdere lokale schalen eenmalig. FSG2023 blijft1.220 m. Alle auto’s en bestaande setups krijgen koude μy1,05 en μx0,95 (migratiev14); optionele Δμ0,10 geeft warm1,15 en1,05. Dit zijn gekozen scenario’s, geen bandenmetingen. Warmte-instellingen, vermogens, rijhoogte en de56-km/u-testlimiet blijven behouden. Ook het basisremmodel gebruikt nu expliciet de longitudinale μx als deze is ingevuld.
+
+
+Weergavenamen op gebruikersverzoek:2024 auto sim →2026 auto →2026-2027 progressie auto →2027 geplande auto. Dit zijn namen; bronseizoenen blijven intact. Migratiev15 hernoemt alleen bekende standaardnamen en behoudt eigen namen, IDs en alle simulatiedata. Keuzelijsten, voertuigkaarten en vergelijking volgen datumvolgorde. Circuits: acceleratie, skidpad, endurance met rijder alfabetisch, driverless-banen alfabetisch, overige eigen banen.

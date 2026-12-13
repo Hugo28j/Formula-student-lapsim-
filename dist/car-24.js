@@ -1,3 +1,4 @@
+import {CAR_NAMES} from './display-order.js';
 import {applyCommonRideHeight} from './shared-ride-height.js';
 import {sanitizeSetup} from './model.js';
 import {applyCommonGrip} from './shared-grip.js';
@@ -9,7 +10,7 @@ const FILE='Lap time simulations/Openlap/a__Cars/Car.xlsx';
 const HASH='c436e06631b666eabf91381301012ce724e58147fedf7217c72fefba01ae2e9c';
 const PERIOD='24 · oud lapsimmodel';
 export function createCar24(){
- const s=sanitizeSetup({name:'24 car',mode:'advanced',values:{drive:'rwd'},periods:{mech:PERIOD,aero:PERIOD,elo:PERIOD},configuration:{kind:'car-24',season:PERIOD,description:'Historisch voertuigmodel uit de map Lap time simulations. Naam 24 car op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.',hardware:'Geen bevestigd fysiek motor-/invertertype in dit model. Koppelcurve 30 Nm tot4300 rpm; geen BAMOCAR- of DTI-hardwarelimieten afgeleid.'}});
+ const s=sanitizeSetup({name:CAR_NAMES['car-24'],mode:'advanced',values:{drive:'rwd'},periods:{mech:PERIOD,aero:PERIOD,elo:PERIOD},configuration:{kind:'car-24',season:PERIOD,description:'Historisch voertuigmodel uit de map Lap time simulations. Naam 2024 auto sim op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.',hardware:'Geen bevestigd fysiek motor-/invertertype in dit model. Koppelcurve 30 Nm tot4300 rpm; geen BAMOCAR- of DTI-hardwarelimieten afgeleid.'}});
  const put=(key,value,cells,detail,source='legacy')=>{s.values[key]=value;s.sources[key]=source;s.sourceDetails[key]={season:PERIOD,file:FILE,detail:cells+' · '+detail};};
  put('mass',367-COMMON_DRIVER_MASS,'Info!C4','Modeltotaal367 kg behouden door de gemeenschappelijke rijder75 kg apart te zetten:292+75=367 kg. Deze splitsing is een modelkeuze, geen gemeten chassisgewicht.','assumption');
  put('frontWeight',60,'Info!C5','60% statisch voor uit het oude model.');

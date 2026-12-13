@@ -9,7 +9,7 @@ const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',impo
 test('pre heeft controleerbare bronpaden binnen de aangewezen map; externe getallen lekken niet in',()=>{
  const polluted=clone(audit);polluted.inputs.push({key:'mu',value:1.9,source:'documented',file:'FSG26_TVSD_VUB_Car43_Form.xlsx'},{key:'driverMass',value:90,source:'measured',file:'Testing Data/test.csv'});
  const pre=createFolderPre(polluted),manifest=folderPreManifest(polluted);
- assert.equal(pre.name,'FS 2025/2026 · pre');assert.equal(pre.values.mu,null);assert.equal(pre.values.driverMass,null);
+ assert.equal(pre.name,'2026 auto');assert.equal(pre.values.mu,null);assert.equal(pre.values.driverMass,null);
  assert.ok(manifest.inputs.every(i=>i.file.startsWith('2025-2026/')));assert.ok(manifest.context.every(i=>i.file.split('; ').every(f=>f.startsWith('2025-2026/'))));assert.equal(manifest.missingRequired.length,5);
  assert.equal(pre.values.mass,243);assert.equal(pre.values.gearRatio,4.8);assert.equal(pre.values.motorTorque,54);assert.equal(pre.values.batteryKwh,2.13);
  assert.deepEqual(sanitizeSetup(JSON.parse(JSON.stringify(pre))),pre);
@@ -20,7 +20,7 @@ test('bestaande automatische oude preset wordt vervangen terwijl nieuwe auto en 
  const copy={...clone(old),id:'mijn-eigen-kopie',name:'Mijn eigen auto'};
  const state={carSeasonsVersion:1,saved:[old,updated,copy],draft:sanitizeSetup(old),compareId:OLD_CAR_ID};
  const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,14);assert.equal(next.saved.find(s=>s.id===OLD_CAR_ID).values.driverMass,75);assert.equal(next.draft.name,'FS 2025/2026 · pre');assert.deepEqual(next.saved.find(s=>s.id===NEW_CAR_ID).values,updated.values);assert.deepEqual(next.saved.find(s=>s.id===copy.id).values,copy.values);assert.equal(state.carSeasonsVersion,1);assert.deepEqual(installSeasonCars(next,audit,null),next);
+ assert.equal(next.carSeasonsVersion,15);assert.equal(next.saved.find(s=>s.id===OLD_CAR_ID).values.driverMass,75);assert.equal(next.draft.name,'2026 auto');assert.deepEqual(next.saved.find(s=>s.id===NEW_CAR_ID).values,updated.values);assert.deepEqual(next.saved.find(s=>s.id===copy.id).values,copy.values);assert.equal(state.carSeasonsVersion,1);assert.deepEqual(installSeasonCars(next,audit,null),next);
  const ownDraft=clone(old);ownDraft.name='Eigen bewerking';ownDraft.values.mass=250;ownDraft.sources.mass='manual';
  const kept=installSeasonCars({...state,draft:ownDraft},audit,null).draft;assert.deepEqual(kept.values,ownDraft.values);assert.equal(kept.name,ownDraft.name);assert.equal(kept.sources.mass,'manual');
 });
@@ -34,5 +34,5 @@ test('aanvullen verandert alleen ontbrekende invoer en houdt de nieuwe CFD uit d
 test('v2-migratie vult de bestaande pre en zet één rijdermassa op alle opgeslagen setups',()=>{
  const pre={...createFolderPre(audit),id:OLD_CAR_ID,createdAt:'2026-12-12'},other={...createSeasonCar(audit),id:'eigen',createdAt:'2026-12-12'};other.values.driverMass=90;
  const s={carSeasonsVersion:2,saved:[pre,other],draft:sanitizeSetup(pre),compareId:'eigen'};
- const next=installSeasonCars(s,audit,null);assert.equal(next.carSeasonsVersion,14);assert.deepEqual(validateSetup(next.draft),[]);assert.ok(next.saved.every(v=>v.values.driverMass===75));assert.equal(other.values.driverMass,90);assert.equal(next.saved.find(v=>v.id==='eigen').values.mass,other.values.mass);
+ const next=installSeasonCars(s,audit,null);assert.equal(next.carSeasonsVersion,15);assert.deepEqual(validateSetup(next.draft),[]);assert.ok(next.saved.every(v=>v.values.driverMass===75));assert.equal(other.values.driverMass,90);assert.equal(next.saved.find(v=>v.id==='eigen').values.mass,other.values.mass);
 });

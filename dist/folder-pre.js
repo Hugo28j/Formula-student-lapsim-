@@ -2,6 +2,7 @@ import {FIELDS,sanitizeSetup} from './model.js';
 import {applyCommonDriver} from './shared-driver.js';
 import {commonGripInput} from './shared-grip.js';
 import {commonEfficiencyInput} from './shared-efficiency.js';
+import {CAR_NAMES} from './display-order.js';
 import {commonRideHeightInput} from './shared-ride-height.js';
 
 const ROOT='2025-2026/';
@@ -49,7 +50,7 @@ export function folderPreManifest(audit,{supplement=null}={}){
  }
  if(supplement)supplements.push({key:'driverMass',value:75,source:'assumption',season:'gemeenschappelijk',file:'Gemeenschappelijke siminvoer',detail:'75 kg rijdermassa op verzoek overal gelijk; geen gemeten rijdermassa.'});
  const completed=new Set([...populated,...supplements.map(i=>i.key)]);
- return {version:supplement?2:1,name:'FS 2025/2026 · pre',sourceRoot:'2025-2026',inverterReference:OLD_INVERTER_REFERENCE,policy:supplement?'Map2025-2026 vormt de oude voertuigbasis. Alleen ontbrekende invoer is op verzoek aangevuld uit de actuele configuratie; aanvullingen hebben een eigen bron en label. Rijdermassa overal75 kg.':'Uitsluitend beoordeelde documenten uit de map2025-2026. Geen externe waarden toegevoegd.',inputs,context,supplementInputs:supplements,missingFromFolder:missingRequired,missingRequired:missingRequired.filter(f=>!completed.has(f.key)),notes:supplement?['Oorspronkelijke voertuigwaarden en de oude aero blijven behouden.','Oude spanning 275 V en AC-limiet 300 A op gebruikersopgave; DC-stroom, rendement, grip en wielkracht/-vermogen blijven een vergelijkingsscenario.','Er is geen nieuwe geometrie, packweerstand, thermiek of motorcurve verzonnen.']:['Nominale packspanning266,4 V is documentcontext, geen gemeten klemspanning of OCV.','90 A zekeringopgave en ESF-stroomratings bewijzen geen ingestelde DC-stroomlimiet; maxCurrent blijft leeg.','Band16inch geeft een onbelaste nominale straal0,2032 m, geen gemeten dynamische rolstraal; wheelRadius blijft leeg.']};
+ return {version:supplement?2:1,name:CAR_NAMES['season-old'],sourceRoot:'2025-2026',inverterReference:OLD_INVERTER_REFERENCE,policy:supplement?'Map2025-2026 vormt de oude voertuigbasis. Alleen ontbrekende invoer is op verzoek aangevuld uit de actuele configuratie; aanvullingen hebben een eigen bron en label. Rijdermassa overal75 kg.':'Uitsluitend beoordeelde documenten uit de map2025-2026. Geen externe waarden toegevoegd.',inputs,context,supplementInputs:supplements,missingFromFolder:missingRequired,missingRequired:missingRequired.filter(f=>!completed.has(f.key)),notes:supplement?['Oorspronkelijke voertuigwaarden en de oude aero blijven behouden.','Oude spanning 275 V en AC-limiet 300 A op gebruikersopgave; DC-stroom, rendement, grip en wielkracht/-vermogen blijven een vergelijkingsscenario.','Er is geen nieuwe geometrie, packweerstand, thermiek of motorcurve verzonnen.']:['Nominale packspanning266,4 V is documentcontext, geen gemeten klemspanning of OCV.','90 A zekeringopgave en ESF-stroomratings bewijzen geen ingestelde DC-stroomlimiet; maxCurrent blijft leeg.','Band16inch geeft een onbelaste nominale straal0,2032 m, geen gemeten dynamische rolstraal; wheelRadius blijft leeg.']};
 }
 
 export function createFolderPre(audit,{supplement=null}={}){
