@@ -16,7 +16,7 @@
       "rideHeight": {
         "season": "gemeenschappelijk",
         "file": "Rijhoogte · gebruikersopgave",
-        "detail": "50,1 mm voor alle auto’s volgens de gebruiker. Meetpunt, voor-/achteras en belastingstoestand zijn niet gespecificeerd. Dit is chassisrijhoogte, geen zwaartepunthoogte. Zonder aero-rijhoogtekaart wordt hieruit geen verandering in krachten of rondetijd afgeleid."
+        "detail": "50,1 mm voor alle auto’s volgens de gebruiker. Meetpunt, voor-/achteras en belastingstoestand zijn niet gespecificeerd. Dit is chassisrijhoogte, geen zwaartepunthoogte. De gebruiker bevestigt dat de bestaande downforce- en dragwaarden al bij deze rijhoogte horen. De simulatie gebruikt deze waarden dus al voor 50,1 mm; geen extra correctie. Alleen voor een andere rijhoogte is aanvullende aero-data nodig."
       },
       "downforce60": {
         "season": "24 · oud lapsimmodel",

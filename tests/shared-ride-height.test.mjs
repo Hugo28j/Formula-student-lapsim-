@@ -21,7 +21,7 @@ test('v12 vult alleen rijhoogte en herkomst aan, met behoud van de 56-km/u-werks
  const car=clone(createSeasonCar(audit,{season:'old'}));delete car.values.rideHeight;delete car.sources.rideHeight;delete car.sourceDetails.rideHeight;
  const draft=clone(car);draft.values.maxSpeed=56;draft.notes='Mijn werksetup';
  const state={carSeasonsVersion:11,saved:[car],draft,compareId:car.id};
- const next=installSeasonCars(state,audit,null);assert.equal(next.carSeasonsVersion,12);
+ const next=installSeasonCars(state,audit,null);assert.equal(next.carSeasonsVersion,13);
  for(const [before,after]of [[car,next.saved[0]],[draft,next.draft]]){
   assert.equal(after.values.rideHeight,50.1);assert.equal(after.sources.rideHeight,'provided');
   const restored=clone(after);delete restored.values.rideHeight;delete restored.sources.rideHeight;delete restored.sourceDetails.rideHeight;
