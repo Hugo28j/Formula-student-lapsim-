@@ -118,7 +118,7 @@ export function simulate(setup,track,initialState={}){
     if(socModel){soc-=chemical*dt/(v.batteryKwh*3.6e6);if(soc<-.00001)throw new Error('Bruikbare accu-energie op vóór de finish. Pas capaciteit/start-SOC aan of kies een kortere test.');soc=Math.min(1,Math.max(0,soc));}
     if(thermalModel){const capacity=v.heatCapacity*1000,coefficient=v.ambientTemp!=null?(v.cooling??0):0;if(coefficient>0){const decay=Math.exp(-coefficient*dt/capacity);temp=v.ambientTemp+(temp-v.ambientTemp)*decay+heatPower/coefficient*(1-decay);}else temp+=heatPower*dt/capacity;}
   }
-  if(!track.closed)samples.push({...track.points.at(-1),speed:speeds.at(-1)*3.6,time,energy:energy/3.6e6,ax:0,ay:0,power:0,downforce:forces(speeds.at(-1)).down,drag:forces(speeds.at(-1)).drag,dt:0,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:voltage(soc),current:0,lossKw:0,availablePower:batteryLimit(soc,temp)/1000});
+  if(!track.closed)samples.push({...track.points.at(-1),speed:speeds.at(-1)*3.6,time,energy:energy/3.6e6,ax:0,ay:0,power:0,downforce:forces(speeds.at(-1)).down,drag:forces(speeds.at(-1)).drag,dt:0,soc:socModel?soc*100:null,packTemp:thermalModel?temp:null,voltage:voltage(soc),current:electrical?0:null,lossKw:0,availablePower:batteryLimit(soc,temp)/1000});
   if(!Number.isFinite(time)||!Number.isFinite(energy))throw new Error('Geen eindig simulatieresultaat.');
   const timeAt=s=>{if(s>=track.length)return time;const i=Math.min(samples.length-2,Math.floor(s/ds)),a=samples[i],b=samples[i+1];return a.time+(b.time-a.time)*(s-a.s)/(b.s-a.s);};
   const timedLaps=track.event==='skidpad'?[timeAt(track.circleLength*2)-timeAt(track.circleLength),timeAt(track.circleLength*4)-timeAt(track.circleLength*3)]:null;

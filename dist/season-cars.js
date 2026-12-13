@@ -2,6 +2,7 @@ import {clone,sanitizeSetup} from './model.js';
 import {createTeamSetup} from './team-data.js';
 import {createFolderPre} from './folder-pre.js';
 import {applyCommonDriver} from './shared-driver.js';
+import {createCar24,CAR24_ID} from './car-24.js';
 
 export const OLD_SEASON='2025/2026';
 export const NEW_SEASON='2026/2027';
@@ -174,7 +175,7 @@ function createPlannedCar(audit,historical){
   s.notes='Planned 2026/2027: ontwerpbeslissingen van 30 augustus 2026. 251 kg is deelraming, 75 kg rijder. 357 V is maximale spanning, 3,62 kWh nominale ontwerp-capaciteit. Twee EMRAX 208 / DTI / tandwielkasten als RWD; somkoppel 108 Nm en totale DC-limiet 130 A zijn aannames. Reductie, grip, aslast, rendement en toerental overgenomen. Regen standaard uit; 10 kW is optioneel. Zelfde nieuwe CFD als updated auto. Geen kalibratie op rondetijd.';
   return sanitizeSetup(s);
 }
-export function installSeasonCars(state,audit,historical){
+function installPlannedCarsV7(state,audit,historical){
   if(state.carSeasonsVersion===7&&state.saved?.some(v=>v.id===PLANNED_CAR_ID))return state;
   const s=clone(state.carSeasonsVersion>=6?state:installEloV6(state,audit,historical));
   s.saved??=[];
@@ -183,4 +184,14 @@ export function installSeasonCars(state,audit,historical){
   }
   s.carSeasonsVersion=7;
   return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+ if(state.carSeasonsVersion===8)return state;
+ const s=clone(installPlannedCarsV7(state,audit,historical));s.saved??=[];
+ const hardware=createSeasonCar(audit,{season:'old',historical}).configuration.hardware;
+ for(const c of s.saved)if(c.id===OLD_CAR_ID)c.configuration={...c.configuration,hardware};
+ if(s.draft?.configuration?.kind==='season-old')s.draft.configuration.hardware=hardware;
+ if(!s.saved.some(c=>c.id===CAR24_ID)&&s.saved.length<100)s.saved.push({...createCar24(),id:CAR24_ID,createdAt:new Date().toISOString()});
+ s.carSeasonsVersion=8;return s;
 }

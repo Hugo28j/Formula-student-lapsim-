@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sourceFile": "Testen_ETEC_Koeling_inverter.xlsx",
   "sheet": "Bamocar test 25-02",
-  "season": 2025,
-  "seasonBasis": "Vorig jaar volgens gebruiker; aero komt uit het huidige seizoen 2026.",
+  "season": "2025/2026",
+  "seasonBasis": "Door gebruiker expliciet toegewezen aan de auto2025/2026. De nieuwe Testing Data en aero-screenshots behoren tot2026/2027.",
   "device": {
     "value": "BAMOCAR 700-100",
     "sourceCell": "R1"
@@ -209,5 +209,6 @@
   "referenceManual": {
     "url": "https://www.unitek-industrie-elektronik.de/wp-content/uploads/FAQ_EN.pdf",
     "purpose": "UNITEK beschrijft dat CAN-koppel/stroom/toerental conversie configuratieafhankelijk is. De benodigde controllerinstellingen zijn niet meegeleverd; geen voorbeeldconstanten overgenomen."
-  }
+  },
+  "vehicleAssignment": "BAMOCAR 700-100 voor2025/2026 volgens gebruiker; het oude TVSD-formulier noemt DTI HV-550. Seizoentoewijzing bepaalt geen ontbrekende CAN-/rendementsconversies."
 }

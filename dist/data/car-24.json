@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "name": "24 car",
+  "sourceFile": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+  "sha256": "c436e06631b666eabf91381301012ce724e58147fedf7217c72fefba01ae2e9c",
+  "yearCaveat": "Historisch voertuigmodel uit de map Lap time simulations. Naam 24 car op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
+  "setup": {
+    "name": "24 car",
+    "mode": "advanced",
+    "curves": {
+      "aeroMap": "",
+      "powerCurve": "",
+      "torqueCurve": "rpm,torque_nm\n1,30\n1000,30\n2000,30\n2500,30\n2600,30\n3000,30\n4000,30\n4300,30"
+    },
+    "sourceDetails": {
+      "downforce60": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C8,C10,C13,C14 · ½ρv²ACl, v=60 km/u, A=1,13 m², schaalfactor1. Geen huidige CFD."
+      },
+      "drag60": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C9,C11,C13,C14 · ½ρv²ACd bij60 km/u, schaalfactor1."
+      },
+      "aeroRefSpeed": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Modelreferentie · Krachten hierboven zijn berekend bij60 km/u."
+      },
+      "aeroBalance": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C12 · 60% voor uit het oude aeromodel."
+      },
+      "density": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C14 · Luchtdichtheid uit het oude model."
+      },
+      "cl": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C8 · Bron −1,77: neerwaartse lift hier als positieve downforcecoëfficiënt."
+      },
+      "cd": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C9 · Bron −0,85 volgens de oude tekenconventie; positieve luchtweerstand in deze simulator."
+      },
+      "mass": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C4 · Modeltotaal367 kg behouden door de gemeenschappelijke rijder75 kg apart te zetten:292+75=367 kg. Deze splitsing is een modelkeuze, geen gemeten chassisgewicht."
+      },
+      "driverMass": {
+        "season": "gemeenschappelijk",
+        "file": "Gemeenschappelijke siminvoer",
+        "detail": "75 kg als dezelfde rijdermassa voor alle setups, op verzoek van de gebruiker. Dit is een gekozen vergelijkingswaarde, geen rijderweging."
+      },
+      "frontWeight": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C5 · 60% statisch voor uit het oude model."
+      },
+      "mu": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C22,C28 · Laterale modelgrip1,8 × gripfactor0,8. Geen bandenmeting."
+      },
+      "maxSpeed": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C23,C41:C44; Torque Curve!A9 · Geometrische bovengrens uit modeltoerental, reductie en wielstraal."
+      },
+      "rolling": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C24 · Bron −0,001 als positieve rolweerstand ingevoerd."
+      },
+      "powerKw": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Torque Curve!A9:B9; Info!C38:C40 · Mechanisch wielvermogen bij het laatste curvepunt."
+      },
+      "driveForce": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Torque Curve!B2:B9; Info!C23,C38:C44 · Koppel × reductie × transmissierendement / wielstraal."
+      },
+      "efficiency": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C34,C38:C40 · Oude thermische modelparameter0,94 × transmissierendement als equivalente energierendementsaanname. Geen gemeten elektrische efficiëntie."
+      },
+      "regenKw": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Modelkeuze · Geen elektrische regeneratie gereconstrueerd uit het oude model."
+      },
+      "wheelbase": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C6 · 1550 mm /1000."
+      },
+      "tyreReferenceLoad": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C26,C29 · Referentiemassa85 kg per band omgerekend naar N. Lineaire oude lastgevoeligheid is geen exponent en blijft ongemapt."
+      },
+      "muLong": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C22,C25 · Longitudinale modelgrip1,6 × gripfactor0,8."
+      },
+      "wheelRadius": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C23 · 265 mm /1000; oude modelstraal, geen actuele dynamische meting."
+      },
+      "gearRatio": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C41:C44 · 1 ×3,5 ×1 =3,5. Geen schakeltijden toegevoegd."
+      },
+      "motorTorque": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Torque Curve!A2:B9 · 30 Nm op alle8 opgegeven curvepunten."
+      },
+      "maxRpm": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Torque Curve!A9 · Eindpunt van de modelcurve, geen bewezen hardwarelimiet."
+      },
+      "gearEfficiency": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C38:C40 · Drie rendementen0,95 vermenigvuldigd."
+      },
+      "drive": {
+        "season": "24 · oud lapsimmodel",
+        "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
+        "detail": "Info!C36 · RWD."
+      }
+    },
+    "periods": {
+      "elo": "24 · oud lapsimmodel",
+      "aero": "24 · oud lapsimmodel",
+      "mech": "24 · oud lapsimmodel"
+    },
+    "values": {
+      "downforce60": 340.29479166666675,
+      "drag60": 163.4184027777778,
+      "aeroRefSpeed": 60,
+      "clA": null,
+      "cdA": null,
+      "aeroArea": null,
+      "aeroBalance": 60,
+      "density": 1.225,
+      "cl": 1.77,
+      "cd": 0.85,
+      "mass": 292,
+      "driverMass": 75,
+      "frontWeight": 60,
+      "mu": 1.4400000000000002,
+      "maxSpeed": 122.73753698624813,
+      "rolling": 0.001,
+      "brakeG": null,
+      "powerKw": 11.58214890589766,
+      "maxAcCurrent": null,
+      "dcPowerKw": null,
+      "driveForce": 339.7146226415094,
+      "efficiency": 80.59324999999998,
+      "regenKw": 0,
+      "batteryKwh": null,
+      "auxKw": null,
+      "windMs": null,
+      "wheelbase": 1.55,
+      "cgHeight": null,
+      "frontTrack": null,
+      "rearTrack": null,
+      "rollFront": null,
+      "loadSensitivity": null,
+      "tyreReferenceLoad": 833.56525,
+      "muLong": 1.2800000000000002,
+      "rotatingMass": null,
+      "brakeFront": null,
+      "wheelRadius": 0.265,
+      "gearRatio": 3.5,
+      "motorTorque": 30,
+      "maxRpm": 4300,
+      "gearEfficiency": 85.73749999999998,
+      "packVoltage": null,
+      "busVoltage": null,
+      "emptyVoltage": null,
+      "packResistance": null,
+      "maxCurrent": null,
+      "chargeCurrent": null,
+      "initialSoc": null,
+      "ambientTemp": null,
+      "initialTemp": null,
+      "heatCapacity": null,
+      "cooling": null,
+      "derateStart": null,
+      "derateEnd": null,
+      "enduranceLaps": null,
+      "drive": "rwd"
+    },
+    "sources": {
+      "downforce60": "legacy",
+      "drag60": "legacy",
+      "aeroRefSpeed": "legacy",
+      "clA": "manual",
+      "cdA": "manual",
+      "aeroArea": "manual",
+      "aeroBalance": "legacy",
+      "density": "legacy",
+      "cl": "legacy",
+      "cd": "legacy",
+      "mass": "assumption",
+      "driverMass": "assumption",
+      "frontWeight": "legacy",
+      "mu": "legacy",
+      "maxSpeed": "legacy",
+      "rolling": "legacy",
+      "brakeG": "manual",
+      "powerKw": "legacy",
+      "maxAcCurrent": "manual",
+      "dcPowerKw": "manual",
+      "driveForce": "legacy",
+      "efficiency": "assumption",
+      "regenKw": "assumption",
+      "batteryKwh": "manual",
+      "auxKw": "manual",
+      "windMs": "manual",
+      "wheelbase": "legacy",
+      "cgHeight": "manual",
+      "frontTrack": "manual",
+      "rearTrack": "manual",
+      "rollFront": "manual",
+      "loadSensitivity": "manual",
+      "tyreReferenceLoad": "legacy",
+      "muLong": "legacy",
+      "rotatingMass": "manual",
+      "brakeFront": "manual",
+      "wheelRadius": "legacy",
+      "gearRatio": "legacy",
+      "motorTorque": "legacy",
+      "maxRpm": "legacy",
+      "gearEfficiency": "legacy",
+      "packVoltage": "manual",
+      "busVoltage": "manual",
+      "emptyVoltage": "manual",
+      "packResistance": "manual",
+      "maxCurrent": "manual",
+      "chargeCurrent": "manual",
+      "initialSoc": "manual",
+      "ambientTemp": "manual",
+      "initialTemp": "manual",
+      "heatCapacity": "manual",
+      "cooling": "manual",
+      "derateStart": "manual",
+      "derateEnd": "manual",
+      "enduranceLaps": "manual",
+      "drive": "legacy"
+    },
+    "notes": "24 car is het historische rekenmodel uit Lap time simulations, geen bevestigde reconstructie van een2024 raceauto. Totaalmassa367 kg, opgesplitst in292 kg auto + dezelfde75 kg rijder. Alle aero en aandrijfwaarden komen uit Car.xlsx. Geen nieuwe CFD, teststroom of inverterdata gebruikt. Brandstof-LHV is geen accucapaciteit. Accucapaciteit, packspanning/-weerstand, thermiek en echte wielvermogensmeting ontbreken. Onbekende aanvullende modellen blijven uit; rendement en geen regeneratie zijn expliciete modelaannames.",
+    "configuration": {
+      "kind": "car-24",
+      "season": "24 · oud lapsimmodel",
+      "description": "Historisch voertuigmodel uit de map Lap time simulations. Naam 24 car op verzoek; de map bewijst geen werkelijk racejaar of gemeten auto. Eigen oude aero en aandrijving, zonder nieuwe CFD of Testing Data.",
+      "hardware": "Geen bevestigd fysiek motor-/invertertype in dit model. Koppelcurve 30 Nm tot4300 rpm; geen BAMOCAR- of DTI-hardwarelimieten afgeleid.",
+      "testCurrent": null
+    }
+  },
+  "unmappedContext": [
+    "Info!C7: stuurverhouding4,9; geen stuurmodel in deze QSS-sim.",
+    "Info!C15:C21: remschijf250 mm, blokhoogte25 mm, blokμ0,4,4 zuigers14 mm, hoofdcilinder14 mm, pedaalratio4; zonder pedaalkracht geen remvertraging afgeleid.",
+    "Info!C27,C30: lineaire bandlastgevoeligheid0,0001 /N; niet gelijk aan de exponent in deze sim.",
+    "Info!C31:C32: bochtstijfheid800 N/deg; geen dynamisch zijslipmodel.",
+    "Info!C35: brandstof-LHV1300000 J/kg; geen bruikbare batterijcapaciteit.",
+    "Hulpverbruik en niet-onderbouwde thermische/lastoverdrachtmodellen blijven op zichtbare standaardterugval of uit."
+  ]
+}

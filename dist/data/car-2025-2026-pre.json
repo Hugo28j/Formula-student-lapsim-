@@ -2,6 +2,16 @@
   "version": 2,
   "name": "FS 2025/2026 · pre",
   "sourceRoot": "2025-2026",
+  "inverterReference": {
+    "file": "Inverter/Testen_ETEC_Koeling_inverter.xlsx",
+    "sheet": "Bamocar test 25-02",
+    "cell": "R1",
+    "device": "BAMOCAR 700-100",
+    "season": "2025/2026",
+    "assignment": "Seizoentoewijzing expliciet bevestigd door gebruiker.",
+    "audit": "elo-previous-season-inverter.json",
+    "limits": "93 V is benchvoeding,14,85–43,85 A rms is fasestroom. Ruw koppel en temperatuur missen een bevestigde schaal. Geen nieuwe race-limieten of rendement afgeleid."
+  },
   "policy": "Map2025-2026 vormt de oude voertuigbasis. Alleen ontbrekende invoer is op verzoek aangevuld uit de actuele configuratie; aanvullingen hebben een eigen bron en label. Rijdermassa overal75 kg.",
   "inputs": [
     {
@@ -192,7 +202,7 @@
       "value": "687 N downforce /308 N drag bij80 km/u;42,7% voor",
       "file": "2025-2026/EDE/FSG26_TVSD_VUB_Car43_Form.xlsx",
       "locator": "Vehicle Performance!B5:B6",
-      "effect": "Historische formulierinterpretatie; voor de actieve oude preset geldt de gebruikerscorrectie: 386,4375/173,25 N bij 41,5 km/u.",
+      "effect": "Historische formulierinterpretatie; voor de actieve oude preset geldt de gebruikerscorrectie: 386,4375/173,25 N bij 41,5 km/u. Nieuwe auto heeft eigen CFD en balans.",
       "season": "2025/2026"
     },
     {
@@ -284,6 +294,14 @@
       "detail": "min(60 kW DC, 130 A × 275 V) × aangenomen 90% = wielplafond; geen gemeten wielvermogen."
     },
     {
+      "key": "maxAcCurrent",
+      "value": 300,
+      "source": "provided",
+      "season": "2025/2026",
+      "file": "Gebruikerscorrectie 12 december 2026",
+      "detail": "Zelfde AC-stroomlimiet als nieuwe auto: 300 A. Documentatie, geen zelfstandig koppelmodel."
+    },
+    {
       "key": "driveForce",
       "value": 1211.8110236220473,
       "source": "assumption",
@@ -354,14 +372,6 @@
       "season": "gemeenschappelijk",
       "file": "Gemeenschappelijke siminvoer",
       "detail": "75 kg rijdermassa op verzoek overal gelijk; geen gemeten rijdermassa."
-    },
-    {
-      "key": "maxAcCurrent",
-      "value": 300,
-      "source": "provided",
-      "season": "2025/2026",
-      "file": "Gebruikerscorrectie 12 december 2026",
-      "detail": "Zelfde AC-stroomlimiet als nieuwe auto: 300 A. Documentatie, geen zelfstandig koppelmodel."
     }
   ],
   "missingFromFolder": [
