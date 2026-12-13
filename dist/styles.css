@@ -20,3 +20,4 @@
 .track-calibration{padding:18px 22px;margin-bottom:18px;border-color:#6d5737}.track-calibration-fields{display:flex;flex-wrap:wrap;gap:18px;align-items:end}.track-calibration-fields label{font-size:.875rem;flex:0 1 270px}.track-calibration-fields input,.track-calibration-fields select{display:block;width:100%;margin-top:7px}.track-calibration-fields a{font-size:.875rem;color:var(--teal);padding-bottom:12px}.track-calibration>p{font-size:.875rem;line-height:1.75;color:var(--muted);margin:14px 0 0}
 
 #endurance-detail{margin-top:24px}#endurance-detail svg{display:block;width:100%;height:auto;margin:22px 0}#endurance-detail p{line-height:1.75}#endurance-detail a{color:var(--teal)}#warm-tyre-scenario{margin:8px 0 8px 10px}.event-panel>.footnote{margin-top:12px}
+#endurance-detail svg .chart-label{font-size:26px}
