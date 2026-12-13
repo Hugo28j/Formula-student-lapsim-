@@ -263,11 +263,11 @@
   "supplementInputs": [
     {
       "key": "mu",
-      "value": 1.44,
+      "value": 1.01,
       "source": "assumption",
       "season": "2025/2026",
-      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
-      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Oud model: laterale μ 1,8 × gripfactor 0,8 = 1,44. Ongekalibreerde modelaanname, geen bandmeting."
+      "file": "Gebruikerskeuze · gripscenario 13 december 2026",
+      "detail": "Gekozen zijwaartse μ1,01 voor de25/26-auto. Voorlopig afstemmingsscenario na vergelijking met100 s Germany en5,7 s skidpad; geen bandenmeting."
     },
     {
       "key": "maxSpeed",
@@ -319,11 +319,11 @@
     },
     {
       "key": "muLong",
-      "value": 1.28,
+      "value": 0.9,
       "source": "assumption",
       "season": "2025/2026",
-      "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
-      "detail": "Ontbrekende pre-invoer op verzoek aangevuld uit FS 2026/2027 · updated auto. Geen bewezen oude racewaarde. Overgenomen uit de auto 2025/2026; nog niet opnieuw gemeten voor 2026/2027. Oud model: longitudinale μ 1,6 × gripfactor 0,8 = 1,28. Ongekalibreerde modelaanname."
+      "file": "Gebruikerskeuze · gripscenario 13 december 2026",
+      "detail": "Gekozen longitudinale μ0,90 voor remmen en accelereren, ook bij gecombineerd bochtenwerk. Voorlopige modelkeuze, geen gemeten rem-/tractiegrip."
     },
     {
       "key": "wheelRadius",

@@ -186,7 +186,7 @@ function installPlannedCarsV7(state,audit,historical){
   return s;
 }
 
-export function installSeasonCars(state,audit,historical){
+function installCarsV8(state,audit,historical){
  if(state.carSeasonsVersion===8)return state;
  const s=clone(installPlannedCarsV7(state,audit,historical));s.saved??=[];
  const hardware=createSeasonCar(audit,{season:'old',historical}).configuration.hardware;
@@ -194,4 +194,18 @@ export function installSeasonCars(state,audit,historical){
  if(s.draft?.configuration?.kind==='season-old')s.draft.configuration.hardware=hardware;
  if(!s.saved.some(c=>c.id===CAR24_ID)&&s.saved.length<100)s.saved.push({...createCar24(),id:CAR24_ID,createdAt:new Date().toISOString()});
  s.carSeasonsVersion=8;return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+ if(state.carSeasonsVersion===9)return state;
+ const s=clone(installCarsV8(state,audit,historical));
+ const fresh=createSeasonCar(audit,{season:'old',historical});
+ function updateGrip(car){
+  car.sourceDetails??={};
+  for(const key of ['mu','muLong']){car.values[key]=fresh.values[key];car.sources[key]=fresh.sources[key];car.sourceDetails[key]=clone(fresh.sourceDetails[key]);}
+  return car;
+ }
+ s.saved=s.saved.map(car=>car.id===OLD_CAR_ID?updateGrip(car):car);
+ if(s.draft?.configuration?.kind==='season-old')updateGrip(s.draft);
+ s.carSeasonsVersion=9;return s;
 }

@@ -148,3 +148,5 @@ Samenvattingen met bron-/celverwijzingen: `dist/data/elo-previous-season-telemet
 ## FS 2026/2027 · Planned
 
 Derde, onafhankelijk selecteerbare ontwerpauto op basis van Design Meeting 30 augustus 2026. Nieuwe CFD blijft gelijk aan updated; 251 kg zonder rijder (alleen +8 kg aandrijflijn), 75 kg rijder, 357 V maximum als constante referentie, 3,62 kWh ontwerp-capaciteit voorlopig als bruikbaar, 2 × EMRAX 208/DTI/gearbox. Aannames: 130 A totaal DC, 300 A AC per inverter (documentatie), 108 Nm somkoppel, 4,8 reductie, 90% accu-naar-wielrendement, 95% transmissie, 41,769 kW wielplafond. Regeneratie standaard 0 kW, optioneel 10 kW. Geen gemeten complete auto; aslasten en overige massaverschillen onbekend. Beide eerdere auto's blijven ongewijzigd.
+
+De25/26-pre gebruikt sinds gebruikerskeuze13 december2026 zijwaartse μ1,01 en longitudinale μ0,90. Dit is een voorlopig afstemmingsscenario met bronlabel Aanname. Migratiev9 past alleen deze twee velden van de ingebouwde25/26-preset en de actieve25/26-werksetup aan; eigen opgeslagen kopieën en andere auto’s blijven behouden.

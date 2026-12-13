@@ -7,6 +7,19 @@ import {sanitizeSetup,validateSetup,clone} from '../dist/model.js';
 import {simulate,makeAcceleration,makeSkidpad,prepareTrack,parseTrackCSV} from '../dist/sim.js';
 const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',import.meta.url)));
 const historical=JSON.parse(await readFile(new URL('../dist/data/elo-previous-season-telemetry.json',import.meta.url)));
+
+test('gripkeuzev9 past alleen standaard25/26 en actieve25/26-grip aan',()=>{
+ const old={...createSeasonCar(audit,{season:'old',historical}),id:OLD_CAR_ID};old.values.mu=1.44;old.values.muLong=1.28;
+ const updated={...createSeasonCar(audit,{historical}),id:NEW_CAR_ID},copy={...clone(old),id:'eigen-kopie'};
+ const draft=clone(old);draft.values.mass=260;
+ const state={carSeasonsVersion:8,saved:[old,updated,copy],draft,compareId:NEW_CAR_ID};
+ const next=installSeasonCars(state,audit,historical);
+ assert.deepEqual(next.saved[0].values,{...old.values,mu:1.01,muLong:.90});
+ assert.deepEqual(next.draft.values,{...draft.values,mu:1.01,muLong:.90});
+ assert.deepEqual(next.saved[1],updated);assert.deepEqual(next.saved[2],copy);assert.equal(next.compareId,NEW_CAR_ID);
+ assert.equal(next.saved[0].sources.mu,'assumption');assert.match(next.saved[0].sourceDetails.mu.file,/Gebruikerskeuze/);
+ assert.deepEqual(installSeasonCars(next,audit,historical),next);assert.equal(state.carSeasonsVersion,8);
+});
 test('aangevulde oude pre behoudt de oude mapwaarden en is direct simuleerbaar',()=>{
  const s=createSeasonCar(audit,{season:'old',historical});assert.deepEqual(validateSetup(s),[]);
  assert.equal(s.values.mass,243);assert.equal(s.values.downforce60,386.4375);assert.equal(s.values.drag60,173.25);assert.equal(s.values.aeroRefSpeed,41.5);assert.equal(s.values.aeroBalance,42.7);
