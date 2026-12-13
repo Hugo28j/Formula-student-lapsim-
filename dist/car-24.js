@@ -1,3 +1,4 @@
+import {applyCommonRideHeight} from './shared-ride-height.js';
 import {sanitizeSetup} from './model.js';
 import {applyCommonGrip} from './shared-grip.js';
 import {applyCommonEfficiency} from './shared-efficiency.js';
@@ -39,7 +40,7 @@ export function createCar24(){
  s.sources.drive='legacy';s.sourceDetails.drive={season:PERIOD,file:FILE,detail:'Info!C36 · RWD.'};
  s.curves.torqueCurve='rpm,torque_nm\n'+[1,1000,2000,2500,2600,3000,4000,4300].map(r=>r+',30').join('\n');
  s.notes='24 car is het historische rekenmodel uit Lap time simulations, geen bevestigde reconstructie van een2024 raceauto. Totaalmassa367 kg, opgesplitst in292 kg auto + dezelfde75 kg rijder. Aero en aandrijfwaarden komen uit Car.xlsx; de grip is op gebruikerskeuze gelijkgezet aan alle andere auto’s. Geen nieuwe CFD, teststroom of inverterdata gebruikt. Brandstof-LHV is geen accucapaciteit. Accucapaciteit, packspanning/-weerstand, thermiek en echte wielvermogensmeting ontbreken. Onbekende aanvullende modellen blijven uit; rendement en geen regeneratie zijn expliciete modelaannames.';
- return sanitizeSetup(applyCommonEfficiency(applyCommonGrip(applyCommonDriver(s))));
+ return sanitizeSetup(applyCommonRideHeight(applyCommonEfficiency(applyCommonGrip(applyCommonDriver(s)))));
 }
 export function car24Manifest(){
  const setup=createCar24();

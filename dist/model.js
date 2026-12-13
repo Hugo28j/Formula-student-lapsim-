@@ -1,5 +1,6 @@
 export const SOURCE_LABELS = { provided:'Opgegeven', cfd:'CFD', assumption:'Aanname', fictional:'Verzonnen', manual:'Ingevoerd', measured:'Gemeten', derived:'Afgeleid', documented:'Document', legacy:'Oud model', inherited:'Overgenomen' };
 export const FIELDS = [
+  {key:'rideHeight',group:'mech',label:'Rijhoogte chassis',unit:'mm',min:0,max:300,step:0.1,hint:'Opgegeven grondspeling, los van de zwaartepunthoogte. Meetpunt en belasting nog te specificeren. Wordt vastgelegd; voor een aero-effect is een rijhoogtekaart nodig.'},
   {key:'downforce60',group:'aero',label:'Downforce bij referentiesnelheid',unit:'N',min:0,max:20000,step:'any',fallback:0,hint:'CFD-bronkracht bij de gekozen snelheid (referentiedichtheid 1,225). ClA heeft voorrang indien ingevuld.'},
   {key:'drag60',group:'aero',label:'Drag bij referentiesnelheid',unit:'N',min:0,max:10000,step:'any',fallback:0,hint:'CFD-bronkracht bij de gekozen snelheid (referentiedichtheid 1,225). CdA heeft voorrang indien ingevuld.'},
   {key:'aeroRefSpeed',group:'aero',label:'CFD-referentiesnelheid',unit:'km/u',min:1,max:400,step:'any',fallback:60,hint:'Snelheid van de opgegeven CFD-krachten; leeg = 60 km/u voor oudere setups. Geen snelheidslimiet.'},

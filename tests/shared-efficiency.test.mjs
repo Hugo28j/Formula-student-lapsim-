@@ -22,7 +22,7 @@ test('v11 herberekent DC-scenario’s, behoudt onafhankelijk wielvermogen en een
  const legacy={...createCar24(),id:'historisch'};legacy.values.efficiency=80.59325;
  const draft=clone(old);draft.values.maxSpeed=56;draft.sources.maxSpeed='manual';
  const state={carSeasonsVersion:10,saved:[old,measured,legacy],draft,compareId:'oud'};const next=installSeasonCars(state,audit,historical);
- assert.equal(next.carSeasonsVersion,11);assert.ok(Math.abs(next.saved[0].values.powerKw-30.3875)<1e-10);
+ assert.equal(next.carSeasonsVersion,12);assert.ok(Math.abs(next.saved[0].values.powerKw-30.3875)<1e-10);
  assert.equal(next.saved[1].values.powerKw,18);assert.equal(next.saved[1].sources.powerKw,'measured');
  assert.equal(next.saved[2].values.powerKw,legacy.values.powerKw);assert.equal(next.draft.values.maxSpeed,56);assert.equal(next.compareId,'oud');
  for(const c of [...next.saved,next.draft])assert.equal(c.values.efficiency,85);

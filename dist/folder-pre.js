@@ -2,6 +2,7 @@ import {FIELDS,sanitizeSetup} from './model.js';
 import {applyCommonDriver} from './shared-driver.js';
 import {commonGripInput} from './shared-grip.js';
 import {commonEfficiencyInput} from './shared-efficiency.js';
+import {commonRideHeightInput} from './shared-ride-height.js';
 
 const ROOT='2025-2026/';
 const TVSD='FSG26_TVSD_VUB_Car43_Form.xlsx';
@@ -37,6 +38,7 @@ export function folderPreManifest(audit,{supplement=null}={}){
  if(supplement)for(const f of FIELDS){
   // Keep the 2025/26 aeromap internally consistent; new CFD coefficients belong to a different package.
   if(populated.has(f.key)||f.group==='aero'||f.key==='driverMass'||supplement.values[f.key]==null)continue;
+  if(f.key==='rideHeight'){supplements.push(commonRideHeightInput());continue;}
   if(f.key==='efficiency'){supplements.push(commonEfficiencyInput());continue;}
   if(['mu','muLong'].includes(f.key)){supplements.push(commonGripInput(f.key));continue;}
   if(f.key==='busVoltage'){supplements.push({key:f.key,value:275,source:'provided',season:'2025/2026',file:'Gebruikerscorrectie 12 december 2026',detail:'Opgegeven maximale spanning 275 V; gebruikt als constante klemspanningsreferentie voor de oude auto. Werkelijke spanning onder belasting kan lager zijn. Geen OCV-curve.'});continue;}

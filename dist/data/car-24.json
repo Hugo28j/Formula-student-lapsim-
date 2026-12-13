@@ -13,6 +13,11 @@
       "torqueCurve": "rpm,torque_nm\n1,30\n1000,30\n2000,30\n2500,30\n2600,30\n3000,30\n4000,30\n4300,30"
     },
     "sourceDetails": {
+      "rideHeight": {
+        "season": "gemeenschappelijk",
+        "file": "Rijhoogte · gebruikersopgave",
+        "detail": "50,1 mm voor alle auto’s volgens de gebruiker. Meetpunt, voor-/achteras en belastingstoestand zijn niet gespecificeerd. Dit is chassisrijhoogte, geen zwaartepunthoogte. Zonder aero-rijhoogtekaart wordt hieruit geen verandering in krachten of rondetijd afgeleid."
+      },
       "downforce60": {
         "season": "24 · oud lapsimmodel",
         "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
@@ -150,6 +155,7 @@
       "mech": "24 · oud lapsimmodel"
     },
     "values": {
+      "rideHeight": 50.1,
       "downforce60": 340.29479166666675,
       "drag60": 163.4184027777778,
       "aeroRefSpeed": 60,
@@ -208,6 +214,7 @@
       "drive": "rwd"
     },
     "sources": {
+      "rideHeight": "provided",
       "downforce60": "legacy",
       "drag60": "legacy",
       "aeroRefSpeed": "legacy",

@@ -1,3 +1,4 @@
+import {applyCommonRideHeight} from './shared-ride-height.js';
 import {FIELDS,clone,sanitizeSetup} from './model.js';
 import {applyCommonGrip} from './shared-grip.js';
 import {applyCommonEfficiency} from './shared-efficiency.js';
@@ -29,7 +30,7 @@ export function createTeamSetup(audit,{assumptions=false,mode='advanced',testCur
     setup.sourceDetails.powerKw.detail=`min(${setup.values.dcPowerKw} kW DC, ${profile.current} A × ${setup.values.busVoltage} V) × aangenomen ${setup.values.efficiency}% = ${setup.values.powerKw} kW. Testscenario, geen gemeten wielvermogen.`;
   }
   setup.notes=audit.summary+'\n'+(assumptions?`Samengesteld scenario met gelogde ${testCurrent} A DC-instelling, documentvoertuig en huidige aero. Geen replay van één gemeten rit. Noodzakelijke aannames staan bij de velden en het resultaat.`:'Geen ontbrekende voertuigwaarden geschat. Vul de resterende verplichte velden in, of laad het expliciete aannamescenario.')+'\n100 s per ronde in Duitsland is uitsluitend een door de gebruiker opgegeven richtlijn. Circuitjaar, baan en omstandigheden zijn niet gekoppeld; er is niet op gekalibreerd.';
-  return assumptions?applyCommonGrip(setup):setup;
+  return assumptions?applyCommonRideHeight(applyCommonGrip(setup)):setup;
 }
 
 export function createLegacyModel(audit){
@@ -39,7 +40,7 @@ export function createLegacyModel(audit){
   for(const [key,value] of Object.entries(audit.legacy.values)){s.values[key]=value;s.sources[key]='legacy';s.sourceDetails[key]={season:'2025 model',file:audit.legacy.file,detail:audit.legacy.detail};}
   s.periods={mech:'2025 model',elo:'2025 model',aero:'2026'};
   s.notes=audit.legacy.detail+'\nDit is het oude rekenmodel met de huidige CFD-krachten; geen reconstructie van de circa 100 s gemeten ronde.';
-  return applyCommonEfficiency(applyCommonGrip(s));
+  return applyCommonRideHeight(applyCommonEfficiency(applyCommonGrip(s)));
 }
 
 export function setupAssumptions(setup){

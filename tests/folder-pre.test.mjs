@@ -20,7 +20,7 @@ test('bestaande automatische oude preset wordt vervangen terwijl nieuwe auto en 
  const copy={...clone(old),id:'mijn-eigen-kopie',name:'Mijn eigen auto'};
  const state={carSeasonsVersion:1,saved:[old,updated,copy],draft:sanitizeSetup(old),compareId:OLD_CAR_ID};
  const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,11);assert.equal(next.saved.find(s=>s.id===OLD_CAR_ID).values.driverMass,75);assert.equal(next.draft.name,'FS 2025/2026 · pre');assert.deepEqual(next.saved.find(s=>s.id===NEW_CAR_ID).values,updated.values);assert.deepEqual(next.saved.find(s=>s.id===copy.id).values,copy.values);assert.equal(state.carSeasonsVersion,1);assert.deepEqual(installSeasonCars(next,audit,null),next);
+ assert.equal(next.carSeasonsVersion,12);assert.equal(next.saved.find(s=>s.id===OLD_CAR_ID).values.driverMass,75);assert.equal(next.draft.name,'FS 2025/2026 · pre');assert.deepEqual(next.saved.find(s=>s.id===NEW_CAR_ID).values,updated.values);assert.deepEqual(next.saved.find(s=>s.id===copy.id).values,copy.values);assert.equal(state.carSeasonsVersion,1);assert.deepEqual(installSeasonCars(next,audit,null),next);
  const ownDraft=clone(old);ownDraft.name='Eigen bewerking';ownDraft.values.mass=250;ownDraft.sources.mass='manual';
  const kept=installSeasonCars({...state,draft:ownDraft},audit,null).draft;assert.deepEqual(kept.values,ownDraft.values);assert.equal(kept.name,ownDraft.name);assert.equal(kept.sources.mass,'manual');
 });
@@ -34,5 +34,5 @@ test('aanvullen verandert alleen ontbrekende invoer en houdt de nieuwe CFD uit d
 test('v2-migratie vult de bestaande pre en zet één rijdermassa op alle opgeslagen setups',()=>{
  const pre={...createFolderPre(audit),id:OLD_CAR_ID,createdAt:'2026-12-12'},other={...createSeasonCar(audit),id:'eigen',createdAt:'2026-12-12'};other.values.driverMass=90;
  const s={carSeasonsVersion:2,saved:[pre,other],draft:sanitizeSetup(pre),compareId:'eigen'};
- const next=installSeasonCars(s,audit,null);assert.equal(next.carSeasonsVersion,11);assert.deepEqual(validateSetup(next.draft),[]);assert.ok(next.saved.every(v=>v.values.driverMass===75));assert.equal(other.values.driverMass,90);assert.equal(next.saved.find(v=>v.id==='eigen').values.mass,other.values.mass);
+ const next=installSeasonCars(s,audit,null);assert.equal(next.carSeasonsVersion,12);assert.deepEqual(validateSetup(next.draft),[]);assert.ok(next.saved.every(v=>v.values.driverMass===75));assert.equal(other.values.driverMass,90);assert.equal(next.saved.find(v=>v.id==='eigen').values.mass,other.values.mass);
 });

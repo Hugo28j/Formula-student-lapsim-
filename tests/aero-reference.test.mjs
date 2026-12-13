@@ -26,7 +26,7 @@ test('v4 actualiseert nieuwe preset, niet oude auto of eigen snapshot',()=>{
  const custom={...clone(previous),id:'my-copy'};
  const state={carSeasonsVersion:3,saved:[old,previous,custom],draft:clone(previous)};
  const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,11);assert.deepEqual(next.saved[0],old);assert.deepEqual(next.saved[2],custom);
+ assert.equal(next.carSeasonsVersion,12);assert.deepEqual(next.saved[0],old);assert.deepEqual(next.saved[2],custom);
  assert.equal(next.draft.values.clA,4.1154);assert.equal(next.saved[1].values.aeroBalance,52.96);
  assert.deepEqual(installSeasonCars(next,audit,null),next);
 });
@@ -49,7 +49,7 @@ test('v6 wijzigt oude spanningsreferentie en wielvermogen, behoudt nieuwe spanni
  const snapshot={...clone(old),id:'old-copy'};
  const state={carSeasonsVersion:5,saved:[old,fresh,snapshot],draft:clone(old)};
  const next=installSeasonCars(state,audit,null);
- assert.equal(next.carSeasonsVersion,11);assert.equal(next.saved[0].values.busVoltage,275);assert.equal(next.saved[0].values.maxAcCurrent,300);
+ assert.equal(next.carSeasonsVersion,12);assert.equal(next.saved[0].values.busVoltage,275);assert.equal(next.saved[0].values.maxAcCurrent,300);
  assert.ok(Math.abs(next.saved[0].values.powerKw-30.3875)<1e-10);
  assert.equal(next.saved[1].values.busVoltage,fresh.values.busVoltage);assert.equal(next.saved[1].values.powerKw,fresh.values.powerKw);
  assert.equal(next.saved[1].values.maxAcCurrent,300);assert.deepEqual(next.saved[2],snapshot);
