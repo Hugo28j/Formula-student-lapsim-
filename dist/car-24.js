@@ -46,7 +46,7 @@ export function car24Manifest(){
  const setup=createCar24();
  return {version:1,name:setup.name,sourceFile:FILE,sha256:HASH,yearCaveat:setup.configuration.description,setup,unmappedContext:[
   'Oude modelrendement0,94×0,95³ blijft broncontext. De sim gebruikt op gebruikerskeuze85% DC-naar-wielrendement; het koppelafgeleide mechanische wielvermogen verandert daardoor niet.',
-  'Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke gebruikerskeuze1,01/0,90.',
+  'Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke koude gebruikerskeuze1,05/0,95.',
   'Info!C7: stuurverhouding4,9; geen stuurmodel in deze QSS-sim.',
   'Info!C15:C21: remschijf250 mm, blokhoogte25 mm, blokμ0,4,4 zuigers14 mm, hoofdcilinder14 mm, pedaalratio4; zonder pedaalkracht geen remvertraging afgeleid.',
   'Info!C27,C30: lineaire bandlastgevoeligheid0,0001 /N; niet gelijk aan de exponent in deze sim.',

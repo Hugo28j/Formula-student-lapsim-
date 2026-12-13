@@ -93,7 +93,7 @@ export function simulate(setup,track,initialState={}){
   function acceleration(speed,k,braking,index){let estimate=0;for(let it=0;it<(longitudinal?8:1);it++){
     const f=forces(speed,k,estimate,index);const lateral=mass*speed*speed*Math.abs(k);const combined=Math.sqrt(Math.max(0,1-(lateral/Math.max(1,f.lat))**2));
     let accel;
-    if(braking){let grip;if(advanced){const front=Math.sqrt(Math.max(0,1-(lateral*fw/Math.max(1,f.frontLat))**2))*f.frontLong;const rear=Math.sqrt(Math.max(0,1-(lateral*(1-fw)/Math.max(1,f.rearLat))**2))*f.rearLong;grip=v.brakeFront!=null?Math.min(front/(v.brakeFront/100),rear/(1-v.brakeFront/100)):front+rear;}else grip=v.mu*f.normal*combined;const brake=Math.min(grip,v.brakeG===null?Infinity:mass*v.brakeG*G);accel=-(brake+f.drag+f.rolling)/inertia;
+    if(braking){let grip;if(advanced){const front=Math.sqrt(Math.max(0,1-(lateral*fw/Math.max(1,f.frontLat))**2))*f.frontLong;const rear=Math.sqrt(Math.max(0,1-(lateral*(1-fw)/Math.max(1,f.rearLat))**2))*f.rearLong;grip=v.brakeFront!=null?Math.min(front/(v.brakeFront/100),rear/(1-v.brakeFront/100)):front+rear;}else grip=(v.muLong??v.mu)*f.normal*combined;const brake=Math.min(grip,v.brakeG===null?Infinity:mass*v.brakeG*G);accel=-(brake+f.drag+f.rolling)/inertia;
     }else{
       const curvePower=curves.powerCurve?lookup(curves.powerCurve,speed*3.6)*1000:Infinity;let torqueForce=Infinity;
       if(geared){const rpm=speed/v.wheelRadius*v.gearRatio*60/(2*Math.PI);const torque=curves.torqueCurve?lookup(curves.torqueCurve,rpm):v.motorTorque; if(torque!=null)torqueForce=torque*v.gearRatio*(v.gearEfficiency??100)/100/v.wheelRadius;}

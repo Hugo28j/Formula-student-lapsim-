@@ -271,11 +271,19 @@
     },
     {
       "key": "mu",
-      "value": 1.01,
+      "value": 1.05,
       "source": "assumption",
       "season": "gemeenschappelijk",
       "file": "Gemeenschappelijke grip · gebruikerskeuze",
-      "detail": "Zijwaartse μ1,01 voor alle auto’s op verzoek van de gebruiker. Dezelfde gekozen vergelijkingsconditie, geen bandenmeting."
+      "detail": "Koude zijwaartse μ1,05 voor alle auto’s op verzoek van de gebruiker. Dezelfde gekozen vergelijkingsconditie, geen bandenmeting."
+    },
+    {
+      "key": "muLong",
+      "value": 0.95,
+      "source": "assumption",
+      "season": "gemeenschappelijk",
+      "file": "Gemeenschappelijke grip · gebruikerskeuze",
+      "detail": "Koude longitudinale μ0,95 voor remmen en accelereren voor alle auto’s, ook bij gecombineerd bochtenwerk. Gekozen vergelijkingsconditie, geen gemeten rem-/tractiegrip."
     },
     {
       "key": "maxSpeed",
@@ -324,14 +332,6 @@
       "season": "gemeenschappelijk",
       "file": "Gemeenschappelijk rendement · gebruikerskeuze",
       "detail": "85% van elektrisch DC-ingangsvermogen naar de wielen voor alle auto’s op gebruikerskeuze. Geen rendementsmeting. Mechanisch transmissierendement voor koppelomrekening blijft een afzonderlijke invoer; pack-I²R-verlies wordt apart berekend als de nodige data bekend is."
-    },
-    {
-      "key": "muLong",
-      "value": 0.9,
-      "source": "assumption",
-      "season": "gemeenschappelijk",
-      "file": "Gemeenschappelijke grip · gebruikerskeuze",
-      "detail": "Longitudinale μ0,90 voor remmen en accelereren voor alle auto’s, ook bij gecombineerd bochtenwerk. Gekozen vergelijkingsconditie, geen gemeten rem-/tractiegrip."
     },
     {
       "key": "wheelRadius",

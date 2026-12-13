@@ -6,6 +6,12 @@ import {G,parseTrackCSV,prepareTrack,simulate,resultCSV} from '../dist/sim.js';
 const circle=(radius=30,n=1200)=>prepareTrack(Array.from({length:n},(_,i)=>({x:radius*Math.cos(2*Math.PI*i/n),y:radius*Math.sin(2*Math.PI*i/n)})),{spacing:.4});
 const fileTrack=async id=>prepareTrack(parseTrackCSV(await readFile(new URL(`../dist/data/tracks/${id}.csv`,import.meta.url),'utf8')));
 
+test('basisremmen respecteert afzonderlijke longitudinale grip, ook bij hogere bochtengrip',async()=>{
+ const setup=clone(BASELINE);Object.assign(setup.values,{mu:1.05,muLong:.3,downforce60:0,drag60:0,rolling:0,powerKw:200,driveForce:10000,maxSpeed:150});
+ const r=simulate(setup,await fileTrack('fsg23'));
+ assert.ok(r.samples.some(p=>p.ax<-.1));assert.ok(r.samples.every(p=>p.ax>=-.301));
+});
+
 test('cirkel zonder weerstand volgt v = sqrt(mu*g*R) en 2πR/v',()=>{
   const setup=clone(BASELINE);Object.assign(setup.values,{downforce60:0,drag60:0,rolling:0,maxSpeed:200});
   const r=simulate(setup,circle());const expected=Math.sqrt(setup.values.mu*G*30);

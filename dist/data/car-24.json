@@ -71,7 +71,12 @@
       "mu": {
         "season": "gemeenschappelijk",
         "file": "Gemeenschappelijke grip · gebruikerskeuze",
-        "detail": "Zijwaartse μ1,01 voor alle auto’s op verzoek van de gebruiker. Dezelfde gekozen vergelijkingsconditie, geen bandenmeting."
+        "detail": "Koude zijwaartse μ1,05 voor alle auto’s op verzoek van de gebruiker. Dezelfde gekozen vergelijkingsconditie, geen bandenmeting."
+      },
+      "muLong": {
+        "season": "gemeenschappelijk",
+        "file": "Gemeenschappelijke grip · gebruikerskeuze",
+        "detail": "Koude longitudinale μ0,95 voor remmen en accelereren voor alle auto’s, ook bij gecombineerd bochtenwerk. Gekozen vergelijkingsconditie, geen gemeten rem-/tractiegrip."
       },
       "maxSpeed": {
         "season": "24 · oud lapsimmodel",
@@ -112,11 +117,6 @@
         "season": "24 · oud lapsimmodel",
         "file": "Lap time simulations/Openlap/a__Cars/Car.xlsx",
         "detail": "Info!C26,C29 · Referentiemassa85 kg per band omgerekend naar N. Lineaire oude lastgevoeligheid is geen exponent en blijft ongemapt."
-      },
-      "muLong": {
-        "season": "gemeenschappelijk",
-        "file": "Gemeenschappelijke grip · gebruikerskeuze",
-        "detail": "Longitudinale μ0,90 voor remmen en accelereren voor alle auto’s, ook bij gecombineerd bochtenwerk. Gekozen vergelijkingsconditie, geen gemeten rem-/tractiegrip."
       },
       "wheelRadius": {
         "season": "24 · oud lapsimmodel",
@@ -169,7 +169,8 @@
       "mass": 292,
       "driverMass": 75,
       "frontWeight": 60,
-      "mu": 1.01,
+      "mu": 1.05,
+      "muLong": 0.95,
       "maxSpeed": 122.73753698624813,
       "rolling": 0.001,
       "brakeG": null,
@@ -192,7 +193,6 @@
       "tyreGripGain": null,
       "tyreWarmupDistance": null,
       "driverChangeSeconds": null,
-      "muLong": 0.9,
       "rotatingMass": null,
       "brakeFront": null,
       "wheelRadius": 0.265,
@@ -232,6 +232,7 @@
       "driverMass": "assumption",
       "frontWeight": "legacy",
       "mu": "assumption",
+      "muLong": "assumption",
       "maxSpeed": "legacy",
       "rolling": "legacy",
       "brakeG": "manual",
@@ -254,7 +255,6 @@
       "tyreGripGain": "manual",
       "tyreWarmupDistance": "manual",
       "driverChangeSeconds": "manual",
-      "muLong": "assumption",
       "rotatingMass": "manual",
       "brakeFront": "manual",
       "wheelRadius": "legacy",
@@ -289,7 +289,7 @@
   },
   "unmappedContext": [
     "Oude modelrendement0,94×0,95³ blijft broncontext. De sim gebruikt op gebruikerskeuze85% DC-naar-wielrendement; het koppelafgeleide mechanische wielvermogen verandert daardoor niet.",
-    "Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke gebruikerskeuze1,01/0,90.",
+    "Oude modelgripμy1,44/μx1,28 blijft broncontext. De simulatie gebruikt de gemeenschappelijke koude gebruikerskeuze1,05/0,95.",
     "Info!C7: stuurverhouding4,9; geen stuurmodel in deze QSS-sim.",
     "Info!C15:C21: remschijf250 mm, blokhoogte25 mm, blokμ0,4,4 zuigers14 mm, hoofdcilinder14 mm, pedaalratio4; zonder pedaalkracht geen remvertraging afgeleid.",
     "Info!C27,C30: lineaire bandlastgevoeligheid0,0001 /N; niet gelijk aan de exponent in deze sim.",

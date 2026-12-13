@@ -21,10 +21,10 @@ test('FSG 2023 gebruikt de gevraagde naam, 1220 m, startmarker en rijrichting ui
 
 test('opwarming is optioneel, begrensd en verandert beide griphypothesen met dezelfde absolute Δμ',()=>{
  const s=car();Object.assign(s.values,{tyreGripGain:.1,tyreWarmupDistance:1220});
- assert.deepEqual(tyreGrip(s.values,'basic',1220),{mu:1.01,muLong:.9,gain:0,active:false});
- assert.equal(tyreGrip(s.values,'advanced',0).mu,1.01);
- assert.ok(Math.abs(tyreGrip(s.values,'advanced',610).mu-1.06)<1e-12);
- assert.equal(tyreGrip(s.values,'advanced',5000).muLong,1);
+ assert.deepEqual(tyreGrip(s.values,'basic',1220),{mu:1.05,muLong:.95,gain:0,active:false});
+ assert.equal(tyreGrip(s.values,'advanced',0).mu,1.05);
+ assert.ok(Math.abs(tyreGrip(s.values,'advanced',610).mu-1.10)<1e-12);
+ assert.equal(tyreGrip(s.values,'advanced',5000).muLong,1.05);
  assert.deepEqual(sanitizeSetup(JSON.parse(JSON.stringify(s))),sanitizeSetup(s));
  s.values.tyreWarmupDistance=null;assert.ok(validateSetup(s).some(e=>e.key==='tyreWarmupDistance'));
 });
@@ -32,8 +32,8 @@ test('opwarming is optioneel, begrensd en verandert beide griphypothesen met dez
 test('nulscenario behoudt bestaande resultaten; opwarming loopt door over de rondegrens zonder gripreset',()=>{
  const s=car(),cold=simulate(s,track);s.values.tyreGripGain=0;s.values.tyreWarmupDistance=1220;assert.deepEqual(simulate(s,track),cold);
  s.values.tyreGripGain=.1;const first=simulate(s,track),next=simulate(s,track,first.finalState);
- assert.ok(first.converged&&next.converged);assert.equal(first.samples.length,cold.samples.length);assert.ok(Math.abs(next.samples[0].mu-1.11)<1e-10);
- assert.ok(first.samples.at(-1).mu>1.109);assert.ok(next.samples.every(p=>Math.abs(p.mu-1.11)<1e-10));assert.ok(next.time<first.time);
+ assert.ok(first.converged&&next.converged);assert.equal(first.samples.length,cold.samples.length);assert.ok(Math.abs(next.samples[0].mu-1.15)<1e-10);
+ assert.ok(first.samples.at(-1).mu>1.149);assert.ok(next.samples.every(p=>Math.abs(p.mu-1.15)<1e-10));assert.ok(next.time<first.time);
  assert.ok(first.time<cold.time);assert.ok(Math.abs(first.finalState.distance-1220)<.001);assert.ok(Math.abs(next.finalState.distance-2440)<.001);
 });
 

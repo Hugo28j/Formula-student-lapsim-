@@ -237,9 +237,17 @@ function installCarsV12(state,audit,historical){
  s.carSeasonsVersion=12;return s;
 }
 
-export function installSeasonCars(state,audit,historical){
+function installCarsV13(state,audit,historical){
  if(state.carSeasonsVersion===13)return state;
  const s=clone(installCarsV12(state,audit,historical));
  for(const car of [...(s.saved??[]),...(s.draft?[s.draft]:[])])if(car.values.rideHeight===50.1)applyCommonRideHeight(car);
  s.carSeasonsVersion=13;return s;
+}
+
+export function installSeasonCars(state,audit,historical){
+ if(state.carSeasonsVersion===14)return state;
+ const s=clone(installCarsV13(state,audit,historical));
+ for(const car of s.saved??[])applyCommonGrip(car);
+ if(s.draft)applyCommonGrip(s.draft);
+ s.carSeasonsVersion=14;return s;
 }

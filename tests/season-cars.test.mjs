@@ -15,8 +15,8 @@ test('gripmigratie bewaart overige25/26-invoer en past ook de opgeslagen kopie a
  const draft=clone(old);draft.values.mass=260;
  const state={carSeasonsVersion:8,saved:[old,updated,copy],draft,compareId:NEW_CAR_ID};
  const next=installSeasonCars(state,audit,historical);
- assert.deepEqual(next.saved[0].values,{...old.values,mu:1.01,muLong:.90});
- assert.deepEqual(next.draft.values,{...draft.values,mu:1.01,muLong:.90});
+ assert.deepEqual(next.saved[0].values,{...old.values,mu:1.05,muLong:.95});
+ assert.deepEqual(next.draft.values,{...draft.values,mu:1.05,muLong:.95});
  assert.deepEqual(next.saved[1],updated);assert.deepEqual(next.saved[2],applyCommonGrip(clone(copy)));assert.equal(next.compareId,NEW_CAR_ID);
  assert.equal(next.saved[0].sources.mu,'assumption');assert.match(next.saved[0].sourceDetails.mu.file,/gebruikerskeuze/i);
  assert.deepEqual(installSeasonCars(next,audit,historical),next);assert.equal(state.carSeasonsVersion,8);

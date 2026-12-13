@@ -12,7 +12,7 @@ const audit=JSON.parse(await readFile(new URL('data/team-data.json',root)));
 
 test('Germany is vervangen door de teamkaart; Spain bewaart bron en onzekere schaal',async()=>{
  const imageTracks=catalog.filter(t=>t.imageTrace);assert.equal(imageTracks.length,2);
- assert.equal(catalog.filter(t=>t.id==='fsg-endurance-germany').length,1);assert.equal(catalog.find(t=>t.id==='fsg-endurance-germany').year,2026);
+ assert.equal(catalog.filter(t=>t.id==='fsg-endurance-germany').length,1);assert.equal(catalog.find(t=>t.id==='fsg-endurance-germany').year,2025);
  for(const t of imageTracks){
   assert.equal(t.driverless,false);assert.equal(t.scaleVerified,false);assert.equal(t.directionVerified,false);assert.equal(t.startFinishVerified,false);
   const trace=JSON.parse(await readFile(new URL(t.traceFile,root)));const image=await readFile(new URL(t.source.replace('./',''),root));
@@ -21,17 +21,20 @@ test('Germany is vervangen door de teamkaart; Spain bewaart bron en onzekere sch
   assert.ok(Math.abs(prepared.length-t.defaultLengthMeters)<.02);assert.ok(Math.hypot(points[0].x-points.at(-1).x,points[0].y-points.at(-1).y)<1);
   assert.ok(trace.anchorsPixels.length>70);assert.ok(!trace.elevationModeled&&!trace.bankingModeled&&!trace.conePositionsKnown);
  }
- assert.equal(catalog.find(t=>t.id==='fss-endurance-spain').defaultLengthMeters,1053);
- const germany=catalog.find(t=>t.id==='fsg-endurance-germany');assert.equal(germany.defaultLengthMeters,1100);assert.equal(germany.sourceLengthMeters,1100);assert.equal(germany.lengthSource,'provided');
+ assert.equal(catalog.find(t=>t.id==='fss-endurance-spain').defaultLengthMeters,1220);
+ const germany=catalog.find(t=>t.id==='fsg-endurance-germany');assert.equal(germany.defaultLengthMeters,1220);assert.equal(germany.sourceLengthMeters,1220);assert.equal(germany.lengthSource,'provided');
 });
 
 test('nieuwe Germany-lengte vervangt de oude schaalaanname eenmaal en bewaart latere eigen invoer',()=>{
  const germany=catalog.find(t=>t.id==='fsg-endurance-germany'),spain=catalog.find(t=>t.id==='fss-endurance-spain');
- assert.deepEqual(resolveTrackCalibration(germany,{lengthMeters:1000,reverse:true}),{lengthMeters:1100,reverse:true,lengthRevision:2});
- assert.deepEqual(resolveTrackCalibration(germany,undefined),{lengthMeters:1100,reverse:false,lengthRevision:2});
- assert.equal(resolveTrackCalibration(germany,{lengthMeters:1200,lengthRevision:2}).lengthMeters,1200);
- assert.equal(resolveTrackCalibration(germany,{lengthMeters:NaN,lengthRevision:2}).lengthMeters,1100);
- assert.equal(resolveTrackCalibration(spain,{lengthMeters:1070,reverse:true}).lengthMeters,1070);
+ assert.deepEqual(resolveTrackCalibration(germany,{lengthMeters:1000,reverse:true}),{lengthMeters:1220,reverse:true,lengthRevision:3});
+ assert.deepEqual(resolveTrackCalibration(germany,undefined),{lengthMeters:1220,reverse:false,lengthRevision:3});
+ assert.equal(resolveTrackCalibration(germany,{lengthMeters:1200,lengthRevision:3}).lengthMeters,1200);
+ assert.equal(resolveTrackCalibration(germany,{lengthMeters:NaN,lengthRevision:2}).lengthMeters,1220);
+ assert.equal(resolveTrackCalibration(spain,{lengthMeters:1070,reverse:true}).lengthMeters,1220);
+ assert.equal(resolveTrackCalibration(spain,{lengthMeters:1070,reverse:true,lengthRevision:2}).lengthMeters,1070);
+ assert.equal(resolveTrackCalibration(germany,{lengthMeters:1100,lengthRevision:2}).lengthMeters,1220);
+ assert.equal(resolveTrackCalibration(spain,{lengthMeters:1053,lengthRevision:1}).lengthMeters,1220);
 });
 test('alle drie auto’s simuleren beide kaartroutes in beide niveaus en rijrichtingen',async()=>{
  for(const t of catalog.filter(t=>t.imageTrace)){
