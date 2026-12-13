@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createSeasonCar,installSeasonCars,OLD_CAR_ID,NEW_CAR_ID} from '../dist/season-cars.js';
 import {createTeamSetup} from '../dist/team-data.js';
+import {applyCommonGrip} from '../dist/shared-grip.js';
 import {sanitizeSetup,validateSetup,clone} from '../dist/model.js';
 import {simulate,makeAcceleration,makeSkidpad,prepareTrack,parseTrackCSV} from '../dist/sim.js';
 const audit=JSON.parse(await readFile(new URL('../dist/data/team-data.json',import.meta.url)));
 const historical=JSON.parse(await readFile(new URL('../dist/data/elo-previous-season-telemetry.json',import.meta.url)));
 
-test('gripkeuzev9 past alleen standaard25/26 en actieve25/26-grip aan',()=>{
+test('gripmigratie bewaart overige25/26-invoer en past ook de opgeslagen kopie aan',()=>{
  const old={...createSeasonCar(audit,{season:'old',historical}),id:OLD_CAR_ID};old.values.mu=1.44;old.values.muLong=1.28;
  const updated={...createSeasonCar(audit,{historical}),id:NEW_CAR_ID},copy={...clone(old),id:'eigen-kopie'};
  const draft=clone(old);draft.values.mass=260;
@@ -16,8 +17,8 @@ test('gripkeuzev9 past alleen standaard25/26 en actieve25/26-grip aan',()=>{
  const next=installSeasonCars(state,audit,historical);
  assert.deepEqual(next.saved[0].values,{...old.values,mu:1.01,muLong:.90});
  assert.deepEqual(next.draft.values,{...draft.values,mu:1.01,muLong:.90});
- assert.deepEqual(next.saved[1],updated);assert.deepEqual(next.saved[2],copy);assert.equal(next.compareId,NEW_CAR_ID);
- assert.equal(next.saved[0].sources.mu,'assumption');assert.match(next.saved[0].sourceDetails.mu.file,/Gebruikerskeuze/);
+ assert.deepEqual(next.saved[1],updated);assert.deepEqual(next.saved[2],applyCommonGrip(clone(copy)));assert.equal(next.compareId,NEW_CAR_ID);
+ assert.equal(next.saved[0].sources.mu,'assumption');assert.match(next.saved[0].sourceDetails.mu.file,/gebruikerskeuze/i);
  assert.deepEqual(installSeasonCars(next,audit,historical),next);assert.equal(state.carSeasonsVersion,8);
 });
 test('aangevulde oude pre behoudt de oude mapwaarden en is direct simuleerbaar',()=>{

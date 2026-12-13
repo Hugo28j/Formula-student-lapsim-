@@ -265,9 +265,9 @@
       "key": "mu",
       "value": 1.01,
       "source": "assumption",
-      "season": "2025/2026",
-      "file": "Gebruikerskeuze · gripscenario 13 december 2026",
-      "detail": "Gekozen zijwaartse μ1,01 voor de25/26-auto. Voorlopig afstemmingsscenario na vergelijking met100 s Germany en5,7 s skidpad; geen bandenmeting."
+      "season": "gemeenschappelijk",
+      "file": "Gemeenschappelijke grip · gebruikerskeuze",
+      "detail": "Zijwaartse μ1,01 voor alle auto’s op verzoek van de gebruiker. Dezelfde gekozen vergelijkingsconditie, geen bandenmeting."
     },
     {
       "key": "maxSpeed",
@@ -321,9 +321,9 @@
       "key": "muLong",
       "value": 0.9,
       "source": "assumption",
-      "season": "2025/2026",
-      "file": "Gebruikerskeuze · gripscenario 13 december 2026",
-      "detail": "Gekozen longitudinale μ0,90 voor remmen en accelereren, ook bij gecombineerd bochtenwerk. Voorlopige modelkeuze, geen gemeten rem-/tractiegrip."
+      "season": "gemeenschappelijk",
+      "file": "Gemeenschappelijke grip · gebruikerskeuze",
+      "detail": "Longitudinale μ0,90 voor remmen en accelereren voor alle auto’s, ook bij gecombineerd bochtenwerk. Gekozen vergelijkingsconditie, geen gemeten rem-/tractiegrip."
     },
     {
       "key": "wheelRadius",

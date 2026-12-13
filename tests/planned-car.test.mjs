@@ -19,5 +19,5 @@ test('v7 appends only the planned car and preserves existing presets, drafts and
  const old={...createSeasonCar(audit,{season:'old'}),id:OLD_CAR_ID},n={...createSeasonCar(audit),id:NEW_CAR_ID};
  const s={carSeasonsVersion:6,saved:[old,n,{...clone(n),id:'my-copy'}],draft:clone(n),compareId:OLD_CAR_ID,customTracks:[{id:'my-track'}]};
  s.draft.values.mass=260;
- const r=installSeasonCars(s,audit,null);assert.equal(r.carSeasonsVersion,9);assert.equal(r.saved.length,5);assert.deepEqual(r.saved.slice(0,3),s.saved);assert.deepEqual(r.draft,s.draft);assert.deepEqual(r.customTracks,s.customTracks);assert.equal(r.compareId,s.compareId);assert.equal(r.saved[3].id,PLANNED_CAR_ID);assert.deepEqual(installSeasonCars(r,audit,null),r);
+ const r=installSeasonCars(s,audit,null);assert.equal(r.carSeasonsVersion,10);assert.equal(r.saved.length,5);assert.deepEqual(r.saved.slice(0,3),s.saved);assert.deepEqual(r.draft,s.draft);assert.deepEqual(r.customTracks,s.customTracks);assert.equal(r.compareId,s.compareId);assert.equal(r.saved[3].id,PLANNED_CAR_ID);assert.deepEqual(installSeasonCars(r,audit,null),r);
 });

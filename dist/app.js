@@ -89,7 +89,7 @@ function syncMode(){const mode=state.draft.mode??'basic';$$('[data-mode]').forEa
 function updateContext(){
   const c=state.draft.configuration,old=c?.kind==='season-old';
   if(c?.kind==='car-24'){
-    const text={aero:'Eigen oude aeromodel:Cl1,77, Cd0,85, oppervlak1,13 m² en60% balans voor. Krachten bij60 km/u zijn uit dit model berekend.',mech:'Oud lapsimmodel:367 kg totaal, opgesplitst in292 kg auto +75 kg rijder. 60% voor, wielbasis1,55 m, modelwielstraal0,265 m en modelgripμy1,44/μx1,28.',elo:'Eigen oude koppelcurve30 Nm tot4300 rpm en reductie3,5. Geen huidige Testing Data of inverterfolder gebruikt. Packeigenschappen en thermische kalibratie ontbreken.'};
+    const text={aero:'Eigen oude aeromodel:Cl1,77, Cd0,85, oppervlak1,13 m² en60% balans voor. Krachten bij60 km/u zijn uit dit model berekend.',mech:'Oud lapsimmodel:367 kg totaal, opgesplitst in292 kg auto +75 kg rijder. 60% voor, wielbasis1,55 m, modelwielstraal0,265 m en gemeenschappelijke gripμy1,01/μx0,90.',elo:'Eigen oude koppelcurve30 Nm tot4300 rpm en reductie3,5. Geen huidige Testing Data of inverterfolder gebruikt. Packeigenschappen en thermische kalibratie ontbreken.'};
     $('#data-context').innerHTML=`<h3>24 car · Lap time simulations</h3><p>${text[currentGroup]}</p><p>Naam op verzoek; geen bevestigd racejaar. <a href="./data/car-24.json">Alle broncellen en modelkeuzes</a></p>`;
     $('#thermal-section').hidden=true;$('#historical-section').hidden=true;return;
   }
